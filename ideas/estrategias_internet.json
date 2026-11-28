@@ -41926,6 +41926,987 @@
         "pyr": 0,
         "shrink": false
       }
+    },
+    {
+      "nombre": "Riesgo activado: sobre la media de 200 días, volatilidad tranquila e impulso de 100 días positivo (TASC 2026.07, Di Prima y Baruffa, aproximado)",
+      "fuente": "PineCodersTASC, 'TASC 2026.07 Risk-On, Risk-Off, Or Caution' en TradingView (https://www.tradingview.com/script/wu1VhNpf-TASC-2026-07-Risk-On-Risk-Off-Or-Caution/), artículo de Gaetano Di Prima y Fabio Baruffa (TASC, julio de 2026): tres condiciones semanales (SPX sobre su media de 200 días, VIX bajo VIX3M y media de 100 del z-score de HYG/IEF positiva); con las tres, 100 % invertido. Traducido a cripto con la media de 200, volatilidad baja y subida de 100 días.",
+      "idea": "En velas diarias, estar comprado solo cuando el precio está sobre su media de 200 días, la volatilidad está tranquila y el impulso de 100 días es positivo.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "vol_baja",
+            60,
+            0.6
+          ],
+          [
+            "impulso_sube",
+            100,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.8,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Pendiente del canal de regresión de 40 días: comprar mientras sube (Kaufman, Trading The Channel, regla 1)",
+      "fuente": "PineCodersTASC, 'TASC 2025.05 Trading The Channel' en TradingView (https://in.tradingview.com/script/nTdxANi4-TASC-2025-05-Trading-The-Channel), basado en el artículo de Perry Kaufman en Technical Analysis of Stocks & Commodities (mayo de 2025): canal de regresión lineal de 40 velas; regla 1 (tendencia): largo cuando la pendiente se vuelve positiva y fuera cuando se vuelve negativa (para y gira). Pendiente aproximada con el cambio de precio en 40 velas.",
+      "idea": "En velas diarias, estar comprado mientras el canal de regresión de 40 días apunta hacia arriba y salir cuando se gira.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            40,
+            0.0
+          ],
+          [
+            "en_tendencia",
+            40,
+            0.15
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            40,
+            0.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Pendiente del canal de regresión de 40 días hacia abajo (Kaufman, Trading The Channel, regla 1, corto)",
+      "fuente": "PineCodersTASC, 'TASC 2025.05 Trading The Channel' en TradingView (https://in.tradingview.com/script/nTdxANi4-TASC-2025-05-Trading-The-Channel), basado en el artículo de Perry Kaufman en Technical Analysis of Stocks & Commodities (mayo de 2025): canal de regresión lineal de 40 velas; regla 1 en corto: vender cuando la pendiente se vuelve negativa y cubrir cuando vuelve a ser positiva. Stop opcional del 5 % (aquí 3 ATR).",
+      "idea": "En velas diarias, estar vendido en corto mientras el canal de regresión de 40 días apunta hacia abajo.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            40,
+            0.0
+          ],
+          [
+            "en_tendencia",
+            40,
+            0.15
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            40,
+            0.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Comprar en la zona baja del canal de regresión con pendiente a favor (Kaufman, Trading The Channel, regla 3)",
+      "fuente": "PineCodersTASC, 'TASC 2025.05 Trading The Channel' en TradingView (https://in.tradingview.com/script/nTdxANi4-TASC-2025-05-Trading-The-Channel), basado en el artículo de Perry Kaufman en Technical Analysis of Stocks & Commodities (mayo de 2025): canal de regresión lineal de 40 velas; regla 3 (dentro del canal): largo cuando el precio está en el 20 % inferior del rango del canal, con filtro opcional de pendiente positiva; venta en la zona alta. Aproximado con z-score de 40 velas.",
+      "idea": "Con el canal de 40 días subiendo, comprar cuando el precio cae a su parte baja y vender cuando llega a la parte alta.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            40,
+            1.2
+          ],
+          [
+            "impulso_sube",
+            40,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            40,
+            1.2
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Pérdida del canal de regresión de 40 días con giro al recuperarlo (Kaufman, Trading The Channel, regla 2, corto)",
+      "fuente": "PineCodersTASC, 'TASC 2025.05 Trading The Channel' en TradingView (https://in.tradingview.com/script/nTdxANi4-TASC-2025-05-Trading-The-Channel), basado en el artículo de Perry Kaufman en Technical Analysis of Stocks & Commodities (mayo de 2025): canal de regresión lineal de 40 velas; regla 2 (ruptura): corto cuando el precio sale por debajo del canal y largo cuando sale por encima. Aproximado con mínimo y máximo de 40 velas.",
+      "idea": "En velas diarias, vender en corto cuando el precio rompe por debajo del canal de 40 días y cubrir si vuelve a romper por arriba.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            40
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: Donchian 55/20 diario solo con la EMA 50 sobre la 200 y stop de 2 ATR (CTA-min D1)",
+      "fuente": "fausto-soldatelli, 'CTA-min D1, Donchian 55/20 Trend Breakout (ATR Risk)' en TradingView (https://in.tradingview.com/script/fVg6KT1K): diario; entrada al cerrar fuera del Donchian de 55, salida con el Donchian de 20 del lado contrario, stop inicial de 2 ATR(20), riesgo del 0,5-1 % por operación y filtro opcional EMA 50 > EMA 200. Aquí con el filtro activado (medias simples) y aplicado a altcoins.",
+      "idea": "En altcoins y velas diarias, comprar la ruptura del máximo de 55 días solo si la media de 50 está sobre la de 200, y salir al perder el mínimo de 20.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            55
+          ],
+          [
+            "cruce_alcista",
+            50,
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Un 1 % a la semana: comprar el lunes y cerrar el viernes con objetivo del 7 % (TASC 2026.06, Kurczek, aproximado)",
+      "fuente": "PineCodersTASC, 'TASC 2026.06 One Percent A Week - Adaptive' en TradingView (https://www.tradingview.com/script/CSGmHoik-TASC-2026-06-One-Percent-A-Week-Adaptive/), artículo de Dion Kurczek (TASC, junio de 2026): compra en la apertura del lunes, stop del 1,5 %, objetivo del 7 % (que se adapta) y cierre al final de la semana. Pensado para TQQQ; aquí en cripto, con stop de 2 ATR y sin el ajuste adaptativo.",
+      "idea": "En velas de 1 h o 4 h, comprar al empezar el lunes, poner un objetivo amplio y cerrar como tarde el viernes.",
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              0
+            ]
+          ],
+          [
+            "franja_horaria",
+            0,
+            4
+          ]
+        ],
+        "exit": [
+          [
+            "dia_semana",
+            [
+              5
+            ]
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.07,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "completo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Vender en corto lo estirado sobre la media de 40 días y cubrir en la media (Kaufman, Ag Selling Model, TASC 2026.08, corto)",
+      "fuente": "PineCodersTASC, 'TASC 2026.08 An Ag Selling Model' en TradingView (https://www.tradingview.com/script/VFzCk3HX-TASC-2026-08-An-Ag-Selling-Model/), modelo de Perry J. Kaufman (TASC, agosto de 2026): vender cuando el precio llega a la media de 40 días más 2,5-3,5 ATR, sin dos ventas en el mismo tirón. Pensado para cereales; aquí en cripto, aproximado con z-score de 40 sobre 2,5 y cobertura al volver a la media.",
+      "idea": "En velas diarias, vender en corto cuando el precio se aleja mucho por encima de su media de 40 días y recomprar cuando vuelve a ella.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            40,
+            2.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            40,
+            0.0
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 60,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "RSI(10) que se gira desde sobreventa en tendencia, con salida a los 30 días o al +25 % (TASC 2026.10, Katsanos, aproximado)",
+      "fuente": "PineCodersTASC, 'TASC 2026.10 A Low-Risk ETF-Trading Strategy' en TradingView (https://www.tradingview.com/script/2S4BqQzQ-TASC-2026-10-A-Low-Risk-ETF-Trading-Strategy/), basado en Markos Katsanos: fuerza relativa positiva, RSI(10) bajo 35 en los últimos 20 días y subiendo 3 días, EMA 5 sobre la media de 15; salida a los 30 días, con +25 % o si pierde fuerza relativa. Aproximado sin la comparación con el SPY.",
+      "idea": "En velas diarias, comprar cuando el RSI de 10 días sale de la zona baja con el precio por encima de su media de 50, y salir a los 30 días o con un 25 % de ganancia.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            10,
+            45
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.0
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.25,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "RSI(11) bajo 31 con salida en 77 y objetivo del 12 % (RSI Mean Reversion Bot, Solutions1978)",
+      "fuente": "Solutions1978, 'RSI Mean Reversion Bot Strategy' en TradingView (https://www.tradingview.com/script/PhfmO5kT-RSI-Mean-Reversion-Bot-Strategy/): RSI de 11, sobreventa 31, sobrecompra 77, stop del 2,27 % y objetivo del 12,18 %; ejemplo en EOS de 30 min. Aquí en 1 h, con stop de 2 ATR.",
+      "idea": "Comprar cuando el RSI de 11 velas cae bajo 31 y vender cuando supera 77 o se gana un 12 %.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            11,
+            31
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            11,
+            77
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "RSI(11) sobre 77 en corto con salida en 31 (RSI Mean Reversion Bot, Solutions1978, corto)",
+      "fuente": "Solutions1978, 'RSI Mean Reversion Bot Strategy' en TradingView (https://www.tradingview.com/script/PhfmO5kT-RSI-Mean-Reversion-Bot-Strategy/), modo corto: vender con RSI(11) sobre 77 y cerrar en 31, stop del 2,27 % y objetivo del 12,18 %. Aquí con stop de 2 ATR.",
+      "idea": "Vender en corto cuando el RSI de 11 velas supera 77 y recomprar cuando baja de 31.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            11,
+            23
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            11,
+            69
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC 1 h: RSI bajo 30 tocando la Bollinger inferior, fuera con RSI sobre 70 (Market Masters)",
+      "fuente": "Market Masters, 'Algorithmic Trading in Crypto: A Simple Python Mean Reversion Strategy That Works' en DEV Community (https://dev.to/marketmastersai/algorithmic-trading-in-crypto-a-simple-python-mean-reversion-strategy-that-works-1bk5): BTC/USDT en 1 h; compra con RSI(14) < 30 y cierre bajo la Bollinger (20, 2) inferior +1 %; salida con RSI > 70 o stop del 2 %. Aproximado con z-score de 20 bajo -1,9.",
+      "idea": "En BTC de 1 h, comprar cuando el RSI está en sobreventa y el precio toca la banda baja de Bollinger, y vender cuando el RSI llega a sobrecompra.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            30
+          ],
+          [
+            "z_bajo",
+            20,
+            1.9
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH y SOL: salida de un squeeze con vela fuerte y volumen de 1,8 veces (ETH Momentum Breakout, grinaypps, aproximado)",
+      "fuente": "grinaypps, 'ETH Momentum Breakout Strategy [geektrade.online]' en TradingView (https://www.tradingview.com/script/T3t4yoJx-ETH-Momentum-Breakout-Strategy-geektrade-online/): ETH (también SOL), 1-8 h; squeeze de Bollinger dentro de Keltner, cierre sobre la banda superior, volumen > 1,8 veces la media de 20, RSI(14) < 75; objetivo 3,5 ATR, trailing 2,5 ATR, stop 2 ATR, break-even tras 1,2 ATR, salida por estancamiento y tiempo máximo de 100 velas. Aproximado con volatilidad baja, z-score de 20 sobre 2 y porcentajes fijos.",
+      "idea": "En ETH y SOL de 1 a 4 h, comprar cuando el precio sale con fuerza de una fase de poca volatilidad, con mucho volumen y sin sobrecompra extrema.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "vol_baja",
+            60,
+            0.7
+          ],
+          [
+            "z_alto",
+            20,
+            2.0
+          ],
+          [
+            "volumen_alto",
+            1.8
+          ],
+          [
+            "rsi_bajo",
+            14,
+            75
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0.05,
+        "hold": 8,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.025,
+        "stall": 2,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL 4 h: calificación técnica muy alcista sobre la EMA 150 con trailing (Hash Ratings Engine, aproximado)",
+      "fuente": "Hash_Capital, 'Hash Ratings Engine' (SOLUSDT 4 h; ficha en https://quanttradingpro.com/strategy/yq0cDVGO-Hash-Ratings-Engine): entra cuando la calificación técnica 'All' de TradingView supera 0,5 a favor de una EMA de 150, con stop de 2-4 ATR y trailing por ATR. Calificación aproximada con MACD positivo, impulso de 10 velas y precio sobre la EMA 150.",
+      "idea": "En SOL de 4 h, comprar cuando casi todos los indicadores son alcistas y el precio está sobre la EMA de 150, y dejar correr con un stop que sigue al precio.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            150
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            150
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC 4 h: cruce sobre la banda de Bollinger 50 con RSI(10) sobre 55 (Volatility Capture RSI-Bollinger, presentTrading, aproximado)",
+      "fuente": "PresentTrading, 'Volatility Capture RSI-Bollinger Strategy [presentTrading]' en TradingView (https://cn.tradingview.com/script/Xr2xrNAY-Volatility-Capture-RSI-Bollinger-Strategy-presentTrading): BTC 4 h; banda dinámica de Bollinger (50, 2,718, hlc3) que hace de línea de tendencia; largo al cruzarla hacia arriba con RSI(10) sobre 55 y salida al perderla. Aproximado con z-score de 50.",
+      "idea": "En BTC de 4 h, comprar cuando el precio supera con fuerza su banda de Bollinger lenta y el RSI confirma, y salir cuando la pierde.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            50,
+            1.0
+          ],
+          [
+            "rsi_alto",
+            10,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            50,
+            0.5
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC 4 h: pérdida de la banda de Bollinger 50 con RSI(10) bajo 45 (Volatility Capture RSI-Bollinger, presentTrading, corto)",
+      "fuente": "PresentTrading, 'Volatility Capture RSI-Bollinger Strategy [presentTrading]' en TradingView (https://cn.tradingview.com/script/Xr2xrNAY-Volatility-Capture-RSI-Bollinger-Strategy-presentTrading), lado corto: venta al cruzar hacia abajo la banda dinámica de Bollinger (50, 2,718) y cierre al recuperarla. Aproximado con z-score de 50.",
+      "idea": "En BTC de 4 h, vender en corto cuando el precio cae con fuerza bajo su banda de Bollinger lenta y cubrir cuando la recupera.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            50,
+            1.0
+          ],
+          [
+            "rsi_alto",
+            10,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            50,
+            0.5
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH 4 h: medias 4 > 16 > 32 sobre la de 200 con volumen de 2,5 veces (Quatro SMA, wielkieef)",
+      "fuente": "wielkieef, 'Quatro SMA Strategy [4h]' en TradingView (https://in.tradingview.com/script/lZpeRqJA/): ETHUSD 4 h; largo con SMA 4 > SMA 16 > SMA 32, cierre sobre la SMA 200 y volumen > 2,5 veces la media de 40 velas; salida cuando se deshace el orden de las medias. Valores de stop y objetivos no publicados.",
+      "idea": "En ETH de 4 h, comprar cuando las medias cortas están ordenadas al alza sobre la media de 200 y entra mucho volumen, y salir cuando la más rápida cae bajo la siguiente.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            4,
+            16
+          ],
+          [
+            "cruce_alcista",
+            16,
+            32
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "volumen_alto",
+            2.5
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            4,
+            16
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH 4 h: medias 4 < 16 < 32 bajo la de 200 con volumen de 2,5 veces (Quatro SMA, wielkieef, corto)",
+      "fuente": "wielkieef, 'Quatro SMA Strategy [4h]' en TradingView (https://in.tradingview.com/script/lZpeRqJA/): lado corto simétrico; SMA 4 < SMA 16 < SMA 32, cierre bajo la SMA 200 y volumen > 2,5 veces la media de 40 velas.",
+      "idea": "En ETH de 4 h, vender en corto cuando las medias cortas están ordenadas a la baja bajo la media de 200 con mucho volumen.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            4,
+            16
+          ],
+          [
+            "cruce_alcista",
+            16,
+            32
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "volumen_alto",
+            2.5
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            4,
+            16
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH 4 h: confianza de tendencia alta en la regresión de 30 velas (Trend Confidence, carefulCamel61097, aproximado)",
+      "fuente": "carefulCamel61097, 'Trend Following based on Trend Confidence' en TradingView (https://in.tradingview.com/script/AZYfvGxf-Trend-Following-based-on-Trend-Confidence/): BTC-USD 4 h (también ETH); confianza = pendiente de la regresión lineal de 30 cierres dividida por la desviación típica; largo sobre un umbral positivo, salida bajo otro; stop del 10 %. Aproximado con eficiencia de Kaufman de 30 y subida de 30 velas.",
+      "idea": "En BTC y ETH de 4 h, comprar cuando la subida de las últimas 30 velas es limpia y consistente, y salir cuando deja de serlo.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.35
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            10,
+            0.02
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH 4 h: confianza de tendencia bajista en la regresión de 30 velas (Trend Confidence, carefulCamel61097, corto)",
+      "fuente": "carefulCamel61097, 'Trend Following based on Trend Confidence' en TradingView (https://in.tradingview.com/script/AZYfvGxf-Trend-Following-based-on-Trend-Confidence/), lado corto: venta cuando la confianza (pendiente / desviación de 30 velas) baja de un umbral negativo; stop del 10 %. Aproximado con eficiencia de Kaufman.",
+      "idea": "En BTC y ETH de 4 h, vender en corto cuando la bajada de las últimas 30 velas es limpia y consistente.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.35
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            10,
+            0.02
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH: cierre sobre la Keltner de 50 con stop de 2 ATR que sigue al precio (DinhChienFX Corner, aproximado)",
+      "fuente": "dinhchien, 'ETHUSD signal [DinhChienFX Corner] Ver 1.0' en TradingView (https://in.tradingview.com/script/CxfJYCaS-ETHUSD-signal-DinhChienFX-Corner-Ver-1-0/): canal de Keltner de base 50; largo cuando el cierre cruza la banda superior 1 con el contador de color positivo; stop en el cierre anterior menos ATR(20) × 2 × 0,9, movido cada hora; sin entrada si la vela es casi toda cuerpo (> 93 %). Aproximado con z-score de 50 sobre 1.",
+      "idea": "En ETH de 1 h o 4 h, comprar cuando el precio cierra por encima de la banda alta de su canal de 50 velas y proteger con un stop que sube con el precio.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            50,
+            1.0
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            50,
+            1.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.04,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Momento de medias de hl2 a favor con pendiente de la media de 65 (Trend Vector Pro, mbedaiwi, diario, aproximado)",
+      "fuente": "mbedaiwi, 'Trend Vector Pro v2.0' en TradingView (https://www.tradingview.com/script/csOouivq-Trend-Vector-Pro-v2-0/): para diario o semanal; momento = media rápida menos lenta de hl2 suavizada; pendiente de la SMA 65 en 15 velas; ruptura de máximos de 40 como banner de tendencia; salida al girar las barras. Aproximado con MACD, media de 65 y ruptura de 40 días.",
+      "idea": "En velas diarias, comprar cuando el momento de las medias se vuelve alcista con el precio sobre una media de 65 que sube, y salir cuando el momento se gira.",
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "sobre_media",
+            65
+          ],
+          [
+            "impulso_sube",
+            15,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP y SOL: RSI(14) bajo 31 y venta con RSI sobre 69 solo si ya gana un 2,4 % (3Commas Pullback Sniper, sin promediar)",
+      "fuente": "3Commas, '[3Commas] Pullback Sniper Strategy' en TradingView (https://in.tradingview.com/script/XbtQXDMb-3Commas-Pullback-Sniper-Strategy/): probado en ADA; entrada cuando el RSI(14) cruza a la baja 31; salida cuando el RSI cruza sobre 69 y la ganancia es de al menos un 2,4 %. El original promedia con órdenes de seguridad (martingala ×1,25); aquí una sola entrada, nunca martingala, y llevado a altcoins en 1 h.",
+      "idea": "En XRP y SOL, comprar el retroceso cuando el RSI entra en sobreventa y vender en sobrecompra solo si la operación ya va un 2,4 % arriba.",
+      "activos": [
+        "XRP-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            31
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            69
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.024
+      }
+    },
+    {
+      "nombre": "RSI que cruza 29 al alza con salida en la banda superior de Bollinger (RSI+BOLLINGER, gpsrosario)",
+      "fuente": "gpsrosario, 'RSI+BOLLINGER (LONG & SHORT)' en TradingView (https://it.tradingview.com/script/5VupZDbT): largo cuando el RSI cruza al alza 29; salida cuando el precio vuelve a cruzar hacia abajo la banda superior de Bollinger. Longitudes no publicadas; aquí RSI 14 y Bollinger 20/2 (z-score).",
+      "idea": "Comprar cuando el RSI sale de la sobreventa y mantener hasta que el precio llega a la banda alta de Bollinger.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            33
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            2.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "RSI que cruza 71 a la baja con cierre en la banda inferior de Bollinger (RSI+BOLLINGER, gpsrosario, corto)",
+      "fuente": "gpsrosario, 'RSI+BOLLINGER (LONG & SHORT)' en TradingView (https://it.tradingview.com/script/5VupZDbT), lado corto: venta cuando el RSI cruza a la baja 71; cierre cuando el precio cruza hacia arriba la banda inferior de Bollinger. Aquí RSI 14 y Bollinger 20/2.",
+      "idea": "Vender en corto cuando el RSI sale de la sobrecompra y recomprar cuando el precio llega a la banda baja de Bollinger.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            33
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            2.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
     }
   ]
 }
