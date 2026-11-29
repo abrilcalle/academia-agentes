@@ -20,3 +20,12 @@
 3. **Equipo de corto plazo:** reserva fija de caja (probar 30 / 50 / 70 % como máximo en juego), operaciones de pocos días, dar dinero al lado que va con la lectura del mercado, reparto por probabilidad con prudencias. Se compara con los equipos actuales en 2018–23.
 4. **Integrar** solo lo que mejore de forma clara y estable; si en 2018–23 no aparece ninguna ventaja de corto plazo, decírselo a Abril claramente en vez de forzar operaciones que pierden.
 5. **Cada día (vuelta de las 10:00):** leer en internet cómo se entrenan hoy los agentes de trading con IA (métodos, papers, librerías) y elegir de ahí la prueba del día si es mejor que la del plan.
+
+## Ampliación (29/11/2026, Abril): libertad total
+Abril autoriza a cambiar **cualquier cosa** (también USDC, condiciones del equipo, cortos, órdenes limitadas, mercados, podio, fábrica, exámenes…) si hay un buen razonamiento con datos de que acerca a la **máxima rentabilidad**. Cada cambio de este tipo se explica en el registro (por qué, con qué datos) y en el resumen de las 21:00.
+
+Se mantienen solo estos límites, porque protegen el objetivo en vez de frenarlo:
+- **Medir con 2018–23 y dejar 2026 y el simulado en vivo como juez.** Si se ajusta con el juez, los resultados engañan y se pierde dinero cuando sea real.
+- **Sin apalancamiento ni martingala:** una racha mala lo puede llevar todo a cero, y la caída máxima del 25 % dejaría de tener sentido.
+- **Nada pasa a dinero real ni se conectan claves de Bitvavo** sin que Abril lo decida.
+- Todo tiene que poder hacerse por la API de Bitvavo (los cortos, en simulación, aunque aún no estén en la API).
