@@ -58,6 +58,13 @@ details summary{cursor:pointer;font-weight:600;font-size:.9rem}
 .wk .track i{position:absolute;top:0;height:100%;border-radius:3px}
 .wk .track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--line)}
 .alert{background:var(--wait-soft);border:1px solid var(--wait);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.cambios{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.cambios .t{color:var(--accent);font-weight:700}
+.cambios ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+details.item{padding:10px 14px}
+details.item summary{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+details.item p{margin:8px 0 0}
+.plegar{display:flex;flex-direction:column;gap:8px}
 .alert .t{font-weight:600}.alert p{font-size:.88rem;max-width:64ch}
 .team{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .team.lead{border-color:var(--up);box-shadow:0 0 0 1px var(--up) inset}
@@ -375,23 +382,39 @@ def build(root, ac):
     guardado = [x for x in todos if x["tipo"] in ("idea", "recordatorio")]
     futuros = [x for x in (json.load(open(avp))["avisos"] if os.path.exists(avp) else [])
                if x.get("estado") == "pendiente" and x.get("desde", "") > hoy]
+    # 0. cambios del sistema (en azul, arriba del todo): experimentos/cambios.json = [{"fecha": "AAAA-MM-DD", "texto": ...}]
+    cbp = os.path.join(root, "experimentos", "cambios.json")
+    try:
+        cambios = json.load(open(cbp)) if os.path.exists(cbp) else []
+    except Exception:  # noqa: BLE001
+        cambios = []
+    if cambios:
+        ult = max(c.get("fecha", "") for c in cambios)
+        del_dia = [c for c in cambios if c.get("fecha") == ult]
+        sections.append(f'<section><div class="cambios"><span class="t">🔵 Cambios del {ult[8:10]}/{ult[5:7]}</span><ul>'
+                        + "".join(f"<li>{e(c.get('texto', ''))}</li>" for c in del_dia) + "</ul></div></section>")
+
+    def plegable(cls, icono, titulo, texto, pie=""):
+        return (f'<details class="{cls} item"><summary><span>{icono} {e(titulo)}</span>{pie}</summary>'
+                f'<p class="desc">{e(texto)}</p></details>')
+
+    fecha_pie = lambda f: f'<span class="muted mono" style="font-size:.72rem">{e(f[8:10] + "/" + f[5:7]) if len(f) >= 10 else e(f)}</span>'  # noqa: E731
     if avisos:
-        sections.append('<section><h2>Avisos para Abril</h2>' + "".join(
-            f'<div class="alert"><span class="t">{"🟡 Decide" if x["tipo"] == "decidir" else "🔵 Tarea"} · {e(x["titulo"])}</span><p>{e(x["texto"])}</p>'
-            f'<span class="muted mono" style="font-size:.72rem">{e(x["fecha"])}</span></div>' for x in avisos) + "</section>")
+        sections.append(f'<section><h2>Avisos para Abril ({len(avisos)})</h2><div class="plegar">' + "".join(
+            plegable("alert", "🟡 Decide ·" if x["tipo"] == "decidir" else "🔵 Tarea ·", x["titulo"], x["texto"], fecha_pie(x.get("fecha", "")))
+            for x in avisos) + "</div></section>")
 
     recs = [x for x in guardado if x["tipo"] == "recordatorio"]
     ideas = [x for x in guardado if x["tipo"] == "idea"]
     if recs or futuros:
-        sections.append('<section><h2>Recordatorios</h2>'
-                        + "".join(f'<div class="card"><strong>📌 {e(x["titulo"])}</strong><p class="desc">{e(x["texto"])}</p></div>' for x in recs)
-                        + "".join(f'<div class="card"><strong>⏰ A partir del {x["desde"][8:10]}/{x["desde"][5:7]} · {e(x["titulo"])}</strong><p class="desc">{e(x["texto"])}</p></div>' for x in futuros)
-                        + '</section>')
+        sections.append(f'<section><details class="plegar"><summary><h2 style="display:inline">Recordatorios ({len(recs) + len(futuros)})</h2></summary>'
+                        + "".join(plegable("card", "📌", x["titulo"], x["texto"]) for x in recs)
+                        + "".join(plegable("card", f'⏰ A partir del {x["desde"][8:10]}/{x["desde"][5:7]} ·', x["titulo"], x["texto"]) for x in futuros)
+                        + '</details></section>')
     if ideas:
-        sections.append('<section><h2>Ideas pendientes</h2>'
-                        + "".join(f'<div class="card"><strong>💡 {e(x["titulo"])}</strong><p class="desc">{e(x["texto"])}</p>'
-                                  f'<span class="muted mono" style="font-size:.72rem">apuntada el {x["fecha"][8:10]}/{x["fecha"][5:7]}</span></div>' for x in ideas)
-                        + '</section>')
+        sections.append(f'<section><details class="plegar"><summary><h2 style="display:inline">Ideas pendientes ({len(ideas)})</h2></summary>'
+                        + "".join(plegable("card", "💡", x["titulo"], x["texto"], fecha_pie(x.get("fecha", ""))) for x in ideas)
+                        + '</details></section>')
 
     lab = os.path.join(root, "experimentos", "resumen.json")
     if os.path.exists(lab):
