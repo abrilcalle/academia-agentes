@@ -1,0 +1,22 @@
+# Dirección del laboratorio (decidida por Abril el 29/11/2026)
+
+## Lo que quiere Abril
+- **Siempre que el mercado se mueva más que la comisión, es una oportunidad.** Que el dinero trabaje cuando el mercado se mueve, no 100 € parados.
+- **Hacia arriba y hacia abajo:** agentes especializados por activo y por dirección (alza y corto). Cada día se analiza el mercado; si lo más probable es que baje, actúan los de corto; si sube, los de alza.
+- **Operaciones analizadas, no apuestas:** solo se entra cuando la probabilidad de éxito es mayor que la de fracaso, y eso tiene que demostrarse fuera del entreno (2022–23), no por suerte.
+- **Corto plazo:** nada de comprar y mantener semanas. Operaciones de unos días (3–4 como referencia) para aprovechar la volatilidad.
+- **Siempre caja disponible:** nunca debe pasar que haya una oportunidad muy buena y no haya dinero. Nunca casi todo en juego a la vez.
+- **Cada equipo con su combinación de rentabilidad y riesgo** (prudencias) y reparto por probabilidad, como hasta ahora.
+- **Libertad para organizarlo:** probar lo que haga falta, juntar activos, cambiar cómo se entrenan los agentes, seguir creando estrategias y agentes nuevos cada día, y leer cómo se entrenan hoy los agentes de trading con IA. Objetivo: **ganar** (la meta de `objetivo_equipo` sigue siendo la vara de medir).
+
+## Lo que ya sabemos (datos, BTC 2022–23)
+- La mitad de los días BTC se mueve más de un 1,2 %; el rango del día suele ser de un 3 %. Entrar y salir en USDC cuesta un 0,1 %: **la comisión no es el obstáculo; lo es acertar la dirección.**
+- Sube el 51 % de los días; la relación entre el cambio de un día y el del siguiente es 0,002 (casi nada). Las señales simples de "lo que acaba de pasar" no bastan.
+- Los operadores diarios de 1–5 días con las piezas actuales no han aprobado nunca (pierden un 10–20 % en 2022–23). Del 19/10 al 28/11/2026 las cuatro cripto cayeron un 26–31 % y los equipos perdieron un 2 %: protegieron, pero los cortos casi no tenían dinero.
+
+## Plan por fases (cada vuelta, UNA prueba; todas en `registro.md`)
+1. **Mapa de previsibilidad:** para cada activo y horizonte (1–4 días), qué señales aciertan la dirección más del 50 % en 2018–21 **y** en 2022–23, tras comisiones, en largo y en corto: régimen de tendencia diaria, relación entre las 4 cripto (líder / rezagada), flujo de órdenes, hora y día, volatilidad comprimida antes de rupturas, continuación o vuelta tras movimientos fuertes, cambio USDC/EUR. Solo lo que aguanta en los dos periodos pasa a ser pieza.
+2. **Agentes de corto plazo largo/corto:** nuevo tipo de agente con tope de duración (unos 4 días) que compra o vende en corto según su lectura, entrenado con esas piezas y con validación estricta (validación cruzada con huecos entre bloques, etiquetas de "triple barrera": objetivo, stop y tiempo).
+3. **Equipo de corto plazo:** reserva fija de caja (probar 30 / 50 / 70 % como máximo en juego), operaciones de pocos días, dar dinero al lado que va con la lectura del mercado, reparto por probabilidad con prudencias. Se compara con los equipos actuales en 2018–23.
+4. **Integrar** solo lo que mejore de forma clara y estable; si en 2018–23 no aparece ninguna ventaja de corto plazo, decírselo a Abril claramente en vez de forzar operaciones que pierden.
+5. **Cada día (vuelta de las 10:00):** leer en internet cómo se entrenan hoy los agentes de trading con IA (métodos, papers, librerías) y elegir de ahí la prueba del día si es mejor que la del plan.
