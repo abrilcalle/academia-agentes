@@ -18,5 +18,9 @@
  {
   "fecha": "2026-11-29",
   "texto": "Fase 1 del plan hecha (mapa de previsibilidad): ninguna señal sola acierta la dirección de 1–4 días mejor que el azar; un modelo que junta todas las señales y solo compra cuando está bastante seguro sí gana un poco fuera del entreno (2021–23). Por ahora no se cambia nada del sistema; la fase 2 construirá ese agente."
+ },
+ {
+  "fecha": "2026-11-30",
+  "texto": "Probado hoy sin éxito (no se cambia nada): agentes de corto plazo de 1–4 días con modelos de árboles (señales diarias, velas de 1 h con flujo de órdenes y un filtro de las operaciones de los agentes). Fuera del entreno ninguno acierta la dirección mejor que el azar, así que no se fuerzan operaciones que perderían."
  }
 ]
