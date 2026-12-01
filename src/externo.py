@@ -6,8 +6,10 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
 - Índice de miedo y codicia (alternative.me, diario desde 02/2018): fng_1d.csv (date,value).
 - Financiación de los contratos perpetuos (funding rate):
   * BitMEX (XBTUSD desde 2016, ETHUSD desde 2018...), cada 8 h: funding_bitmex_<sym>.csv (ts,rate)
-  * Binance USDⓈ-M (BTCUSDT desde 09/2019...), ficheros mensuales de data.binance.vision:
+  * Binance USDⓈ-M (ficheros mensuales de data.binance.vision, desde 01/2020):
     funding_binance_<sym>.csv (ts,rate)
+  * Deribit (BTC-PERPETUAL y ETH-PERPETUAL desde 08/2018-2019), cada hora: funding_deribit_<sym>.csv
+    (ts,rate = financiación de esa hora). BitMEX responde 403 desde GitHub (01/12/2026), Deribit lo sustituye.
 
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
@@ -26,7 +28,10 @@ BITMEX = "https://www.bitmex.com/api/v1/funding?symbol={sym}&count=500&reverse=f
 BINANCE_ZIP = "https://data.binance.vision/data/futures/um/monthly/fundingRate/{sym}/{sym}-fundingRate-{ym}.zip"
 BITMEX_SYMS = {"btc": "XBTUSD", "eth": "ETHUSD", "xrp": "XRPUSD", "sol": "SOLUSD"}
 BINANCE_SYMS = {"btc": "BTCUSDT", "eth": "ETHUSDT", "xrp": "XRPUSDT", "sol": "SOLUSDT"}
-BINANCE_DESDE = {"btc": (2019, 9), "eth": (2019, 11), "xrp": (2020, 1), "sol": (2020, 9)}
+BINANCE_DESDE = {"btc": (2020, 1), "eth": (2020, 1), "xrp": (2020, 1), "sol": (2020, 9)}  # el archivo empieza en 01/2020
+DERIBIT = ("https://www.deribit.com/api/v2/public/get_funding_rate_history"
+           "?instrument_name={sym}&start_timestamp={a}&end_timestamp={b}")
+DERIBIT_SYMS = {"btc": "BTC-PERPETUAL", "eth": "ETH-PERPETUAL"}
 
 
 def _raw(url, timeout=30):
@@ -152,6 +157,47 @@ def update_binance(folder, asset, deadline, today, log=print):
     return rows
 
 
+def parse_deribit(payload):
+    out = {}
+    for it in payload.get("result") or []:
+        if it.get("interest_1h") is None:
+            continue
+        ts = dt.datetime.fromtimestamp(int(it["timestamp"]) / 1000, dt.timezone.utc)
+        out[ts.strftime("%Y-%m-%dT%H:%M")] = repr(float(it["interest_1h"]))
+    return out
+
+
+def update_deribit(folder, asset, deadline, today, log=print, since=dt.date(2018, 8, 1)):
+    sym = DERIBIT_SYMS[asset]
+    path = os.path.join(folder, f"funding_deribit_{asset}.csv")
+    rows = _load(path)
+    # se vuelve a pedir el último tramo (los últimos días pueden estar incompletos)
+    start = (dt.date.fromisoformat(max(rows)[:10]) - dt.timedelta(days=2)) if rows else since
+    end = today + dt.timedelta(days=1)
+    n = 0
+    vacios = 0
+    step = dt.timedelta(days=20)  # 480 horas por petición
+    while start < end and time.time() < deadline:
+        b = min(start + step, end)
+        a_ms = int(dt.datetime.combine(start, dt.time(), dt.timezone.utc).timestamp() * 1000)
+        b_ms = int(dt.datetime.combine(b, dt.time(), dt.timezone.utc).timestamp() * 1000)
+        got = parse_deribit(json.loads(_raw(DERIBIT.format(sym=sym, a=a_ms, b=b_ms)).decode()))
+        if got:
+            rows.update(got)
+            n += len(got)
+            vacios = 0
+        else:
+            vacios += 1
+            if vacios >= 40 and not rows:
+                raise RuntimeError(f"Deribit sin datos para {sym}")
+        start = b
+        time.sleep(0.2)
+    if rows:
+        _save(path, rows, ["ts", "rate"])
+        log(f"Financiación Deribit {sym}: +{n} ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 def update_all(root, today=None, budget_s=600, log=print):
     """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron."""
     folder = os.path.join(root, "data", "externo")
@@ -161,6 +207,8 @@ def update_all(root, today=None, budget_s=600, log=print):
     tareas = [("fng", lambda: update_fng(folder, log))]
     for a in BITMEX_SYMS:
         tareas.append((f"bitmex_{a}", lambda a=a: update_bitmex(folder, a, deadline, log)))
+    for a in DERIBIT_SYMS:
+        tareas.append((f"deribit_{a}", lambda a=a: update_deribit(folder, a, deadline, today, log)))
     for a in BINANCE_SYMS:
         tareas.append((f"binance_{a}", lambda a=a: update_binance(folder, a, deadline, today, log)))
     for name, fn in tareas:

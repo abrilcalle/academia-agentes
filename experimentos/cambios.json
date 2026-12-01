@@ -26,5 +26,13 @@
  {
   "fecha": "2026-12-01",
   "texto": "La ejecución de cada noche descarga ahora datos que el precio no contiene (financiación de los futuros de BitMEX y Binance y el índice de miedo y codicia) y los guarda para probar si ayudan a acertar la dirección a 1–4 días. Todavía no los usa ningún agente."
+ },
+ {
+  "fecha": "2026-12-01",
+  "texto": "GitHub se saltó la ejecución programada de esta noche: se lanzó a mano y se añadieron dos horarios de respaldo (12:40 y 18:40 de Madrid) que no hacen nada si el día ya está hecho."
+ },
+ {
+  "fecha": "2026-12-01",
+  "texto": "La financiación de BTC no se pudo bajar (BitMEX bloquea a GitHub): se añade Deribit como fuente (BTC y ETH desde 2018–19). Probado con lo ya bajado: el miedo/codicia y la financiación de ETH, XRP y SOL no ayudan a acertar la dirección a 1–4 días (no se usan en los agentes)."
  }
 ]

@@ -3,6 +3,9 @@ name: Academia diaria
 on:
   schedule:
     - cron: "20 0 * * *"   # cada día a las 00:20 UTC (02:20 en Madrid en verano), con la vela de ayer ya cerrada
+    # respaldos: GitHub a veces se salta un programado (01/12/2026 no arrancó); si el día ya está hecho, run_daily.py no repite nada
+    - cron: "40 10 * * *"
+    - cron: "40 16 * * *"
   workflow_dispatch: {}
 
 permissions:
