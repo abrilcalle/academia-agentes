@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
 import data as datamod  # noqa: E402
+import externo  # noqa: E402
 import informe  # noqa: E402
 import kronos_signal  # noqa: E402
 from academia import Academia  # noqa: E402
@@ -120,6 +121,12 @@ def main():
     mk = load_markets(cfg, args.datos_locales, today, intraday)
     d = mk["1d"]
     print(f"Velas diarias: {d.ts[0].date()} -> {d.ts[-1].date()}. BTC cierra en {d.I.c[-1]:,.0f} €. Temporalidades: {', '.join(mk)}")
+    if not args.datos_locales and cfg.get("datos_externos", True):
+        # financiación de futuros y miedo/codicia: solo se guardan para el laboratorio (fase 4b)
+        try:
+            externo.update_all(ROOT, today=today, budget_s=600)
+        except Exception as e:  # noqa: BLE001
+            print(f"Aviso: datos externos no descargados ({e})")
 
     kronos = {}
     t_k = time.time()
