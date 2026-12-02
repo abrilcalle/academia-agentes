@@ -42,5 +42,9 @@
  {
   "fecha": "2026-12-02",
   "texto": "GitHub volvía a retrasar la ejecución de la noche: se lanzó a mano a las 10:05 y ya trajo la financiación de BTC de Deribit. Con ella aparece la primera señal que gana fuera del entreno (comprar BTC y ETH 1–2 días cuando la financiación de futuros es negativa); aún no se cambia nada: primero se prueba dentro de los equipos."
+ },
+ {
+  "fecha": "2026-12-02",
+  "texto": "Probado hoy sin éxito (no se cambia nada): usar la señal de financiación negativa de BTC y ETH dentro de los equipos (como miembro o con el dinero parado) y medirla a la hora real en que se ejecuta el sistema. Solo funciona si se compra justo al cierre del día; con el retraso real de la ejecución (8–14 h) la ventaja desaparece, así que no se integra."
  }
 ]
