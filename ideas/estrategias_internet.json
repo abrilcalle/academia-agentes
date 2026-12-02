@@ -45979,6 +45979,968 @@
         "min_net": 0,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "BTC diario: cruce de EMA 6/95 optimizado (Technical Analysis Meets Machine Learning, arXiv 2025)",
+      "fuente": "'Technical Analysis Meets Machine Learning: Bitcoin Evidence' (arXiv 2511.00665, https://arxiv.org/abs/2511.00665v1): cruce de EMAs con el par elegido por búsqueda en rejilla en el entreno (EMA 6 y EMA 95 en cierres diarios); compra cuando la corta cruza sobre la larga y vende al cruce contrario. En 2024 fuera de muestra ganó un 25 % con 8 operaciones. Aquí las EMAs se aproximan con medias simples 6/95 y se añade un stop de 3 ATR.",
+      "idea": "En BTC con velas diarias, estar comprado mientras la media de 6 días está por encima de la de 95 y vender cuando la cruza hacia abajo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            6,
+            95
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            6,
+            95
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: MACD 17/21/15 solo con tendencia fuerte (ADX > 25, arXiv 2025)",
+      "fuente": "'Technical Analysis Meets Machine Learning: Bitcoin Evidence' (arXiv 2511.00665, https://arxiv.org/abs/2511.00665v1): señal de compra del MACD (17, 21, 15) aceptada solo si el ADX de 13 días marca tendencia fuerte (> 25); venta cuando el MACD cruza bajo su señal. Fue la mejor regla técnica del estudio (+34 % tras comisiones en 2024, 14 operaciones). El ADX se aproxima con la eficiencia de tendencia de 13 velas.",
+      "idea": "En BTC diario, comprar cuando el MACD gira al alza y el mercado está en tendencia clara, y vender cuando el MACD gira a la baja.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "en_tendencia",
+            13,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "MACD al alza sobre la EMA de 200 con objetivo 1,5R y salida a las 48 velas (estrategia viral del 86 %, re-test de MQL5)",
+      "fuente": "Re-test publicado en el blog de MQL5, 'Three Viral Trading Strategies Re-Tested on 16+ Years of Data' (https://www.mql5.com/en/blogs/post/780027), de la estrategia de YouTube 'MACD bajo cero + EMA 200' (prometía un 86 % de aciertos): compra cuando el MACD (12, 26, 9) cruza al alza su señal con el cierre sobre la EMA 200, objetivo a 1,5 veces el stop y salida por tiempo a las 48 velas. En el re-test acertó solo el 31 %; se incluye para que los agentes lo comprueben en cripto. El cruce bajo cero no se puede expresar.",
+      "idea": "Comprar cuando el MACD gira al alza con el precio por encima de la EMA de 200, con objetivo pequeño (1,5 veces el riesgo) y cerrar como tarde a los dos días.",
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "sobre_ema",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Estocástico en sobreventa con RSI sobre 50 y MACD al alza, objetivo 1,5R (Data Trader)",
+      "fuente": "Estrategia del canal de YouTube Data Trader, programada por CryptoniteClark en TradingView, 'Data Trader Stoch | RSI | MACD Strategy Indicator' (https://www.tradingview.com/script/Sxz75MZJ-Data-Trader-Stoch-RSI-MACD-Strategy-Indicator): compra con el estocástico en sobreventa, el RSI por encima de su línea media y el MACD sobre su señal; stop bajo el último mínimo y objetivo a 1,5 veces el riesgo. El estocástico se aproxima con un RSI de 5 velas bajo 25.",
+      "idea": "Comprar un retroceso corto (oscilador rápido en sobreventa) cuando el RSI de 14 sigue por encima de 50 y el MACD gira al alza, con objetivo de 1,5 veces el riesgo.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            5,
+            25
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Estocástico en sobrecompra con RSI bajo 50 y MACD a la baja, objetivo 1,5R (Data Trader, corto)",
+      "fuente": "Lado corto de la estrategia de Data Trader programada por CryptoniteClark en TradingView (https://www.tradingview.com/script/Sxz75MZJ-Data-Trader-Stoch-RSI-MACD-Strategy-Indicator): venta con el estocástico en sobrecompra, el RSI por debajo de su línea media y el MACD bajo su señal; stop sobre el último máximo y objetivo a 1,5 veces el riesgo. En el gráfico invertido equivale a la versión larga.",
+      "idea": "Vender en corto un rebote corto (oscilador rápido en sobrecompra) cuando el RSI de 14 sigue por debajo de 50 y el MACD gira a la baja, con objetivo de 1,5 veces el riesgo.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            5,
+            25
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario: comprar la caída hasta la EMA de 21 semanas en mercado alcista",
+      "fuente": "Idea publicada en TradingView, 'Bitcoin respects these two Weekly Moving Averages' (https://se.tradingview.com/chart/BTCUSD/ITE4NdrT-Bitcoin-respects-these-two-Weekly-Moving-Averages/): en los mercados alcistas BTC no cierra por debajo de la EMA de 21 semanas, y nunca ha cerrado bajo la media de 200 semanas; 'la estrategia más simple para comprar las caídas'. Aquí: comprar tras una caída del 12 % en dos semanas si el precio sigue sobre la EMA de 147 días y sobre la media de 200 semanas, y vender al cerrar bajo esa EMA.",
+      "idea": "En BTC diario, comprar las caídas fuertes mientras el precio aguanta sobre la EMA de 21 semanas, y vender si cierra por debajo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            14,
+            0.12
+          ],
+          [
+            "sobre_ema",
+            147
+          ],
+          [
+            "sobre_media",
+            1400
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            147
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ConnorsRSI extremo: comprar bajo 5 y vender sobre 95 (AskTraders)",
+      "fuente": "AskTraders, 'Connors RSI' (https://www.asktraders.com/learn-to-trade/trading-strategies/connors-rsi/): el ConnorsRSI (3, 2, 100) combina el RSI de 3, el RSI de 2 de la racha de cierres y el rango del cambio de 100 velas; compra bajo 5, cierra sobre 95 y pasa el stop a equilibrio tras una pequeña ganancia (ejemplos con BTC en 2018). Aquí se aproxima con RSI de 3 bajo 10 tras tres velas a la baja, salida con RSI de 3 sobre 90.",
+      "idea": "Comprar cuando el precio cae varias velas seguidas y el RSI de 3 está en sobreventa extrema, y vender cuando ese RSI llega a sobrecompra extrema, con stop a equilibrio pronto.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            3,
+            10
+          ],
+          [
+            "impulso_baja",
+            3,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            90
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Ruptura diaria con volumen a favor de la tendencia y salida solo por stop móvil (Trendoscope, Breakout Trend Trading V1)",
+      "fuente": "Trendoscope, 'Breakout Trend Trading Strategy - V1' en TradingView (https://www.tradingview.com/script/nPquImkd-Breakout-Trend-Trading-Strategy-V1/): para velas diarias; rupturas con volumen alto en la dirección de la tendencia (Supertrend), sin salida por señal, solo stop móvil, y órdenes de 'compound' que añaden a la posición. Aquí: ruptura de resistencia de 20 días con 1,5 veces el volumen sobre la media de 50, stop móvil del 10 % y una compra adicional tras subir un 8 %.",
+      "idea": "En velas diarias, comprar la ruptura de una resistencia con volumen alto si la tendencia es alcista, añadir una vez si sube un 8 % y salir solo con un stop móvil del 10 %.",
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            1.5
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.08,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Cruce de medias 3/8 en velas cortas (TrendSpider, 5 estrategias de day trading)",
+      "fuente": "TrendSpider, '5 Popular Day Trading Strategies, Exposed!' (https://trendspider.com/blog/5-popular-day-trading-strategies-exposed/): de las cinco estrategias populares probadas, el cruce de la media de 3 sobre la de 8 fue la segunda mejor y en 30 minutos superó al activo con menos operaciones. Aquí para agentes de 1 h, con stop de 2 ATR.",
+      "idea": "En velas de 1 h, estar comprado mientras la media de 3 velas está por encima de la de 8 y vender al cruce contrario.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            3,
+            8
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            3,
+            8
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Vela de giro con volumen relativo mayor que 2 (TrendSpider, la mejor de las 5)",
+      "fuente": "TrendSpider, '5 Popular Day Trading Strategies, Exposed!' (https://trendspider.com/blog/5-popular-day-trading-strategies-exposed/): la estrategia de velas de giro (martillo, doji, envolvente) filtrada con volumen relativo (RVOL) mayor que 2 fue la mejor de las cinco (63 % de aciertos). Las velas no se pueden expresar; aquí se aproxima con una caída que lleva el RSI de 14 bajo 35 en una vela con más del doble de volumen y rebote en soporte.",
+      "idea": "Comprar cuando, tras una caída, aparece una vela de rebote en soporte con más del doble del volumen normal y el RSI en zona baja.",
+      "regla": {
+        "entry": [
+          [
+            "volumen_alto",
+            2
+          ],
+          [
+            "rsi_bajo",
+            14,
+            35
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "MACD al alza con cierre por encima de la banda superior de Bollinger (TrendSpider)",
+      "fuente": "TrendSpider, '5 Popular Day Trading Strategies, Exposed!' (https://trendspider.com/blog/5-popular-day-trading-strategies-exposed/): compra cuando la línea MACD cruza sobre su señal y el precio cierra por encima de la banda superior de Bollinger; fue la que más aciertos tuvo en 15 minutos pero la que menos ganó. Salida no indicada; aquí al perder la media de 20 velas (la banda central), con stop de 2 ATR.",
+      "idea": "Comprar cuando el MACD gira al alza y el precio cierra por encima de la banda superior de Bollinger, y salir cuando vuelve bajo la media de 20.",
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "z_alto",
+            20,
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 4 h: ruptura a favor de la tendencia principal con stop móvil por volatilidad (MQL5, 190 tests)",
+      "fuente": "Blog de MQL5, '190 strategy tests on 10 years of data: what really works on Gold, Bitcoin and Indices' (https://www.mql5.com/en/blogs/post/780752): de 190 tests, lo más estable en oro y bitcoin fue el seguimiento de tendencia en 4 h: ruptura en la dirección de la tendencia principal con stop móvil por volatilidad (familia de las Tortugas); en BTC 2017–2026 multiplicó por 3,4 con un 8,5 % de caída máxima arriesgando el 1 %. Parámetros no publicados: aquí ruptura de 20 días (120 velas de 4 h) sobre la media de 50 días y stop de 3 ATR con stop móvil del 8 %.",
+      "idea": "En BTC con velas de 4 h, comprar la ruptura del máximo de 20 días si el precio está sobre su media de 50 días, arriesgando poco y con stop móvil.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            120
+          ],
+          [
+            "sobre_media",
+            300
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            60
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Giro del Supertrend sobre la EMA de 200 con riesgo 1:4 (SuperTrade ST1)",
+      "fuente": "SupertradeOfficial, 'SuperTrade ST1 Strategy' en TradingView (https://www.tradingview.com/script/AyY3vB17-SuperTrade-ST1-Strategy/): solo largos; entra cuando el Supertrend pasa a alcista con el cierre sobre él y por encima de la EMA de 200; stop a 1 ATR y objetivo a 4 ATR. Recomendado en 1 h, 4 h y diario. El giro del Supertrend se aproxima con la ruptura del máximo de 10 velas y el stop con 2 ATR (el mínimo permitido) y objetivo del 8 %.",
+      "idea": "Comprar cuando el precio gira al alza rompiendo el máximo de 10 velas por encima de la EMA de 200, con objetivo cuatro veces más lejos que el stop.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "sobre_ema",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: volatilidad en aumento con el precio sobre la EMA de 50 (exlux, Crypto Volatility Bitcoin Correlation)",
+      "fuente": "exlux, 'Crypto Volatility Bitcoin Correlation Strategy' en TradingView (https://cn.tradingview.com/script/B0skL3uT-Crypto-Volatility-Bitcoin-Correlation-Strategy/): solo largos en BTC diario; compra cuando el VIXFix y el índice BVOL7D suben a la vez con el precio sobre la EMA de 50, y cierra cuando el precio cruza bajo esa EMA. Aquí la volatilidad en aumento se aproxima con la volatilidad de 7 días por encima del 3 % diario y se añade un stop de 3 ATR.",
+      "idea": "En BTC diario, comprar cuando la volatilidad sube y el precio está sobre su EMA de 50, y vender al cerrar por debajo de ella.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "vol_alta",
+            7,
+            0.03
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_sube",
+            7,
+            0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4–5 h: ruptura del canal con Supertrend alcista, sobre la EMA de 20 y RSI bajo 65 (KARRY ETH 5H)",
+      "fuente": "Script de código abierto 'KARRY ETH 5H' en TradingView (https://in.tradingview.com/script/JIK20yRY-KARRY-ETH-5H): para ETH en velas de 5 h; compra cuando el precio rompe el canal superior, el Supertrend es alcista, el precio está sobre la EMA de 20 y el RSI está por debajo de 65 (para no comprar ya sobrecomprado). Salidas no indicadas: aquí al perder el mínimo de 10 velas, con stop de 2 ATR.",
+      "idea": "En ETH con velas de 4 h, comprar la ruptura del máximo de 20 velas sobre la EMA de 20 si el RSI aún no pasa de 65.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "rsi_bajo",
+            14,
+            65
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4–5 h: pérdida del canal con Supertrend bajista, bajo la EMA de 20 y RSI sobre 35 (KARRY ETH 5H, corto)",
+      "fuente": "Script de código abierto 'KARRY ETH 5H' en TradingView (https://in.tradingview.com/script/JIK20yRY-KARRY-ETH-5H): venta cuando el precio rompe el canal inferior, el Supertrend es bajista, el precio está bajo la EMA de 20 y el RSI está por encima de 35 (para no vender ya sobrevendido). En el gráfico invertido equivale a la versión larga.",
+      "idea": "En ETH con velas de 4 h, vender en corto la pérdida del mínimo de 20 velas bajo la EMA de 20 si el RSI aún no baja de 35.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "rsi_bajo",
+            14,
+            65
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 1 h: seguir la tendencia con un Supertrend solo en mercado tendencial (OutLiar, ETHUSD SuperTrend Coinbase)",
+      "fuente": "OutLiar, 'ETHUSD SuperTrend Strategy (Coinbase)' en TradingView (https://cn.tradingview.com/script/oFH7fMWz-ETHUSD-SuperTrend-Strategy-Coinbase): Supertrend para ETHUSD en velas de 1 h, pensado para un mercado de ETH en tendencia. Parámetros no publicados en la descripción: aquí el giro se aproxima con la ruptura del máximo de 24 velas cuando la eficiencia de tendencia de 48 velas es alta, y la línea del Supertrend con un stop de 3 ATR y stop móvil del 5 %.",
+      "idea": "En ETH con velas de 1 h, comprar la ruptura del máximo del último día solo cuando el mercado está en tendencia, y salir con stop móvil.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            24
+          ],
+          [
+            "en_tendencia",
+            48,
+            0.35
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            24
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.05,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL intradía: corto en la ruptura de estructura tras cambio de carácter, con retesteo (Sajefallah)",
+      "fuente": "Sajefallah, 'SOL/USDT Scalp Setup: Shorting the Break of Structure' en TradingView (https://ru.tradingview.com/chart/SOLUSDT/casobylo-SOL-USDT-Scalp-Setup-Shorting-the-Break-of-Structure): en SOL, tras romper la directriz alcista y marcar un mínimo más bajo (cambio de carácter), vender en la vuelta al soporte roto convertido en resistencia; stop sobre el último máximo más bajo y objetivo en la siguiente zona de demanda (riesgo 1:4). Aquí: pérdida de soporte de 30 velas con el precio bajo la EMA de 50, stop de 2 ATR y objetivo del 5 %.",
+      "idea": "En SOL, vender en corto cuando pierde un soporte tras dejar de hacer máximos crecientes y el precio está bajo su EMA de 50, con objetivo amplio.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "pierde_soporte",
+            30,
+            0.01
+          ],
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: corto tras la sobreextensión cuando se rompe la estructura alcista (Fondera, SOLUSDT Trade Log)",
+      "fuente": "Fondera, 'SOLUSDT Trade Log' en TradingView (https://tw.tradingview.com/chart/SOLUSDT/c4PQlqD6-SOLUSDT-Trade-Log): corto en SOL de 4 h cuando el precio se ha sobreextendido por encima de la resistencia y luego cambia la estructura (rotura de la estructura alcista), con riesgo:beneficio mínimo 1:2 y riesgo máximo del 1 %. En el gráfico invertido: tras una caída de más del 15 % en 30 velas, rompe el máximo de 12 velas; stop 2 ATR y objetivo del 6 %.",
+      "idea": "En SOL con velas de 4 h, vender en corto cuando, después de una subida fuerte, el precio pierde el mínimo de las últimas 12 velas, buscando el doble de lo que arriesga.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            30,
+            0.15
+          ],
+          [
+            "rompe_maximo",
+            12
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL: corto en tendencia bajista de 200 velas cuando el RSI estocástico marca agotamiento comprador (ama-Beeps)",
+      "fuente": "ama-Beeps, 'Short-Term Bearish Setup: Potential 2.45R Sell Trade on Solana' en TradingView (https://in.tradingview.com/chart/SOLUSDT/WKig4236-Short-Term-Bearish-Setup-Potential-2-45R-Sell-Trade-on-Solana): corto en SOL con tendencia bajista marcada por ADX/DI de 200 y RSI estocástico que indica agotamiento de los compradores, objetivo de 2,45R. En el gráfico invertido: precio sobre la media de 200 con tendencia eficiente y RSI de 14 bajo 30 (rebote alcista sobrecomprado en el original); stop 2 ATR, objetivo 5 %.",
+      "idea": "En SOL, vender en corto los rebotes que llegan a sobrecompra dentro de una tendencia bajista clara de 200 velas, buscando unas 2,5 veces el riesgo.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "en_tendencia",
+            200,
+            0.15
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP: cruce de medias corta y larga con MACD al alza (Filipović, Mirjanić y Ljutić, 2018)",
+      "fuente": "Filipović, Mirjanić y Ljutić, 'Technical Analysis Investment in Ripple XRP Digital Currency', Serbian Journal of Engineering Management 3(2), 2018 (https://scindeks-clanci.ceon.rs/data/pdf/2466-4693/2018/2466-46931802051F.pdf): en XRP, la operación ganadora combinó el cruce de una media corta (5–14) sobre una larga (20–100) con la confirmación del MACD (12, 26, 9), y la pérdida de la EMA se tomó como señal de debilidad. Aquí: media de 8 sobre la de 20 con MACD al alza, salida al cerrar bajo la EMA de 20.",
+      "idea": "En XRP, comprar cuando la media de 8 cruza sobre la de 20 con el MACD al alza, y vender cuando el precio cierra bajo su EMA de 20.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            8,
+            20
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP: Bollinger simple, comprar la banda inferior y vender en la media, sin stop ni objetivo (Kozlod, QuantNomad)",
+      "fuente": "QuantNomad, 'Kozlod - Simple BB Strategy - XRPBTC - 1 minute' en TradingView (https://cn.tradingview.com/script/hZiWYCbj-Kozlod-Simple-BB-Strategy-XRPBTC-1-minute/): estrategia simple de bandas de Bollinger para XRP, sin stop ni objetivo. Aquí se lleva a XRP-EUR: comprar al cerrar bajo la banda inferior (2 desviaciones de la media de 20) y vender al volver a la media, con un límite de 3 días por operación.",
+      "idea": "En XRP, comprar cuando el precio cae por debajo de la banda inferior de Bollinger y vender cuando vuelve a la media de 20, sin stop pero con límite de tiempo.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "SOL diario: comprar la sobreventa extrema en marco alto y buscar un +22 % (JumpStartCrypto, How to Swing Trade Solana)",
+      "fuente": "JumpStartCrypto, 'HOW TO Swing Trade Solana' en TradingView (https://th.tradingview.com/chart/SOLUSD/yZlxKNKe-HOW-TO-Swing-Trade-Solana): esperar a los momentos de sobreventa extrema en marcos temporales altos y comprar; su prueba en SOL dio un 82 % de aciertos con una ganancia media del 22,5 % por operación. Aquí: RSI de 14 días bajo 25 y precio 2 desviaciones bajo la media de 50, objetivo del 22 % y stop de 4 ATR.",
+      "idea": "En SOL con velas diarias, comprar solo cuando está en sobreventa extrema y vender con una ganancia del 22 % o si tarda demasiado.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            25
+          ],
+          [
+            "z_bajo",
+            50,
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            75
+          ]
+        ],
+        "stop": 4,
+        "tp": 0.22,
+        "trail": 0,
+        "hold": 60,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "En 1 h, seguir el impulso solo los viernes (persistencia de los viernes, Kristjanpoller y Tabak 2025)",
+      "fuente": "Kristjanpoller y Tabak, 'Day of the week effect on the cryptomarket: A high-frequency asymmetric multifractal analysis', Physica A 658 (2025) (https://ideas.repec.org/a/eee/phsmap/v658y2025ics0378437124008161.html): con rendimientos horarios de cinco criptomonedas principales, el exponente de Hurst es persistente (tendencial) los viernes en cuatro de ellas. Aquí: los viernes, comprar si el precio ha subido más de un 1,5 % en 12 h y rompe el máximo de 12 velas; salir al terminar el día o con stop de 2 ATR.",
+      "idea": "Con velas de 1 h, solo los viernes, comprar las rupturas con impulso porque ese día los movimientos tienden a continuar.",
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              4
+            ]
+          ],
+          [
+            "impulso_sube",
+            12,
+            0.015
+          ],
+          [
+            "rompe_maximo",
+            12
+          ]
+        ],
+        "exit": [
+          [
+            "dia_semana",
+            [
+              5
+            ]
+          ],
+          [
+            "pierde_minimo",
+            6
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "En 1 h, comprar los excesos a la baja los martes y sábados (antipersistencia, Kristjanpoller y Tabak 2025)",
+      "fuente": "Kristjanpoller y Tabak, 'Day of the week effect on the cryptomarket: A high-frequency asymmetric multifractal analysis', Physica A 658 (2025) (https://ideas.repec.org/a/eee/phsmap/v658y2025ics0378437124008161.html): cuatro de las cinco criptomonedas estudiadas muestran comportamiento antipersistente (de vuelta a la media) los martes y los sábados. Aquí: esos días, comprar cuando el precio cae 2 desviaciones bajo su media de 24 h y vender al volver a la media.",
+      "idea": "Con velas de 1 h, los martes y sábados, comprar las caídas bruscas bajo la media del día porque esos días el precio tiende a volver.",
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              1,
+              5
+            ]
+          ],
+          [
+            "z_bajo",
+            24,
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            24,
+            0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
     }
   ]
 }
