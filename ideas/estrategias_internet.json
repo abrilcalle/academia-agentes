@@ -46941,6 +46941,1030 @@
         "shrink": false,
         "min_net": 0
       }
+    },
+    {
+      "nombre": "Williams %R que sale de sobreventa, venta al salir de sobrecompra (Williams %R Strategy, Julien_Exe, aproximado)",
+      "fuente": "Julien_Exe (moderador de TradingView), 'Williams %R Strategy', script de código abierto (https://www.tradingview.com/script/4TKWH069-Williams-R-Strategy): compra cuando el %R cruza al alza el nivel de sobreventa y cierra cuando cruza a la baja el de sobrecompra. Aquí el %R(14) se aproxima con el precio a más de 1,3 desviaciones bajo/sobre su media de 14 velas y una vela de giro.",
+      "idea": "Comprar cuando el precio sale del fondo de su rango reciente y vender cuando, tras subir hasta el techo, empieza a caer.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            14,
+            1.3
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.003
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            14,
+            1.3
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: Williams %R que sale de sobrecompra en corto (Williams %R Strategy, Julien_Exe, corto, aproximado)",
+      "fuente": "Julien_Exe, 'Williams %R Strategy' (https://www.tradingview.com/script/4TKWH069-Williams-R-Strategy), versión con cortos activada en la actualización del script. Aquí: vender en corto cuando el precio, estirado más de 1,3 desviaciones sobre su media de 14 velas, hace una vela de giro a la baja; recomprar en el extremo contrario.",
+      "idea": "En altcoins, vender en corto cuando el precio empieza a caer desde el techo de su rango reciente y recomprar en el fondo.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            14,
+            1.3
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.003
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            14,
+            1.3
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "RSI que gira sobre su media con Williams %R saliendo de -80 (RSI + Williams %R Strategy, aproximado)",
+      "fuente": "'RSI + Williams %R Strategy', script de código abierto en TradingView (https://in.tradingview.com/script/XW9RSs2a-RSI-Williams-R-Strategy): compra cuando el RSI(14) cruza al alza su media de 7 y el %R(14) cruza al alza -80; vende cuando el RSI pierde su media y el %R cae bajo -20. Aproximado: RSI todavía bajo 45, precio en la parte baja del rango y subida del 0,5 % en 2 velas.",
+      "idea": "Comprar cuando dos osciladores giran a la vez desde la zona baja y vender cuando llegan a la zona alta.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            45
+          ],
+          [
+            "z_bajo",
+            14,
+            1.0
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.005
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ],
+          [
+            "z_alto",
+            14,
+            1.3
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Salida de una compresión por encima de la zona de valor con la EMA 50 a favor (Volume Profile Breakout Continuation, CodaPro, aproximado)",
+      "fuente": "CodaPro, 'Volume Profile Breakout Continuation' (https://www.tradingview.com/script/JoK0u4ld-Volume-Profile-Breakout-Continuation/): caja de acumulación cuando el rango cabe en k×ATR, ruptura confirmada fuera de la caja con filtro de EMA en marco superior y entrada al volver a cruzar el POC; se invalida al cerrar al otro lado de la zona de valor. Aquí: volatilidad baja, el precio rompe el VAH de la sesión anterior sobre la EMA 50; fuera si pierde el POC.",
+      "idea": "Tras un periodo tranquilo, comprar cuando el precio sale por arriba de la zona donde más se negoció ayer, a favor de la tendencia.",
+      "regla": {
+        "entry": [
+          [
+            "vol_baja",
+            20,
+            0.6
+          ],
+          [
+            "rompe_vah",
+            0.003
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_poc",
+            0.005
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Ruptura de la vela madre tras una vela interior con objetivo fijo y stop móvil ATR (Inside Candle Positional Strategy, thescalpeltrader, aproximado)",
+      "fuente": "thescalpeltrader, 'Inside Candle Positional Strategy' (https://www.tradingview.com/script/wbrj3yzd-Inside-Candle-Positional-Strategy): vela interior (máximo y mínimo dentro de la anterior), entrada al cerrar sobre el máximo de la vela madre, stop en su mínimo, objetivo por múltiplo de riesgo y stop móvil ATR opcional. Aquí la vela interior se aproxima con volatilidad de 5 velas muy baja y ruptura del máximo de 2 velas.",
+      "idea": "Cuando el mercado se comprime en una vela interior, comprar la ruptura por arriba de la vela madre.",
+      "regla": {
+        "entry": [
+          [
+            "vol_baja",
+            5,
+            0.5
+          ],
+          [
+            "rompe_maximo",
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0.03,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH: pérdida del mínimo de la vela madre tras una vela interior en corto (Inside Candle Positional Strategy, thescalpeltrader, corto, aproximado)",
+      "fuente": "thescalpeltrader, 'Inside Candle Positional Strategy' (https://www.tradingview.com/script/wbrj3yzd-Inside-Candle-Positional-Strategy): corto al cerrar bajo el mínimo de la vela madre, stop en su máximo, objetivo por múltiplo de riesgo. Aproximado con volatilidad muy baja y pérdida del mínimo de 2 velas.",
+      "idea": "Cuando el mercado se comprime en una vela interior, vender en corto si rompe por abajo la vela madre.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "vol_baja",
+            5,
+            0.5
+          ],
+          [
+            "rompe_maximo",
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0.03,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "4 h: ruptura y retesteo de la EMA 44 con vela de confirmación fuerte y objetivo 1:3 (Break & Retest Strategy V2, aproximado)",
+      "fuente": "'Break & Retest Strategy V2 (Clean Visuals)', script de código abierto en TradingView (https://tw.tradingview.com/script/yKSYTOf1-Break-Retest-Strategy-V2-Clean-Visuals): en 4 h, el precio rompe la EMA 44, la retestea con la mecha y una vela alcista con cuerpo de más del 50 % confirma; sesgo con la EMA 44 diaria, stop en el pivote y objetivo 1:3. Aproximado: retroceso bajo la media de 10 velas sin perder la EMA 44 y vela de giro de +0,8 %.",
+      "idea": "En 4 h, comprar cuando el precio vuelve a tocar la EMA 44 desde arriba y rebota con fuerza, buscando ganar tres veces lo arriesgado.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            44
+          ],
+          [
+            "z_bajo",
+            10,
+            0.8
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.008
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            44
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Ruptura del máximo de 20 velas sobre la media de 200 con stop de 2 ATR y salida por el mínimo de 20 (ATR Breakout Trend Strategy, Harshal_choudhari)",
+      "fuente": "Harshal_choudhari, 'ATR Breakout Trend Strategy' (https://www.tradingview.com/script/ANmKXWWJ/): cierre sobre el máximo de 20 velas con el precio sobre la SMA 200, stop inicial a 2 ATR(20), riesgo del 1 % por operación, sin objetivo; sale al cerrar bajo el mínimo de 20 velas. Probado en cripto en 1 h; pensado de intradía a diario.",
+      "idea": "Seguir la tendencia comprando rupturas de 20 velas solo sobre la media de 200 y dejar correr la ganancia hasta perder el mínimo de 20.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Corto en la pérdida del mínimo de 20 velas bajo la media de 200 (ATR Breakout Trend Strategy, Harshal_choudhari, corto)",
+      "fuente": "Harshal_choudhari, 'ATR Breakout Trend Strategy' (https://www.tradingview.com/script/ANmKXWWJ/): corto al cerrar bajo el mínimo de 20 velas con el precio bajo la SMA 200, stop de 2 ATR, cierre al superar el máximo de 20 velas.",
+      "idea": "En tendencia bajista, vender en corto al perder el mínimo de 20 velas y cubrir al recuperar el máximo de 20.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH: comprar el desplome con volumen y salir en la vuelta a la media (ETH Volatility and Price Action Strategy 3h, aproximado)",
+      "fuente": "'ETH Volatility and Price Action Strategy (3h TF)', script de código abierto en TradingView (https://jp.tradingview.com/script/st222z2G-ETH-Volatility-and-Price-Action-Strategy-3h-TF-very-acc): opera a la contra tras movimientos bruscos (pumps y dumps) confirmados por volumen, en 1 h o más (mejor en 3 h), y cierra en retrocesos de Fibonacci. Aquí: caída de más del 6 % en 3 velas con el doble de volumen; salida al volver a la media de 20.",
+      "idea": "En ETH, comprar tras un desplome brusco con mucho volumen y vender cuando el precio recupera su media.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            3,
+            0.06
+          ],
+          [
+            "volumen_alto",
+            2.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH: vender en corto el disparo con volumen y cubrir en la vuelta a la media (ETH Volatility and Price Action Strategy 3h, corto, aproximado)",
+      "fuente": "'ETH Volatility and Price Action Strategy (3h TF)' (https://jp.tradingview.com/script/st222z2G-ETH-Volatility-and-Price-Action-Strategy-3h-TF-very-acc): la misma lógica contraria aplicada a subidas bruscas con volumen. Aquí: subida de más del 6 % en 3 velas con el doble de volumen; recompra al volver a la media de 20.",
+      "idea": "En ETH, vender en corto tras una subida brusca con mucho volumen y recomprar cuando el precio vuelve a su media.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            3,
+            0.06
+          ],
+          [
+            "volumen_alto",
+            2.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Kevin Davey: comprar el cierre bajo la banda inferior de Keltner en mercado lateral (Keltner Channel Strategy, EdgeTools, aproximado)",
+      "fuente": "EdgeTools, 'Keltner Channel Strategy' atribuida a Kevin Davey (https://cn.tradingview.com/script/TiaIcwIt): EMA 20 ± 1,5 ATR(14); compra cuando el cierre cae bajo la banda inferior y vende en corto cuando supera la superior. Aquí se aproxima la banda con 1,5 desviaciones de la media de 20, solo en mercado lateral, y se sale al pasar algo por encima de la media.",
+      "idea": "En mercado sin tendencia, comprar cuando el precio cae por debajo de su canal de volatilidad y vender cuando vuelve por encima del centro.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            1.5
+          ],
+          [
+            "mercado_lateral",
+            20,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL y XRP: vender en corto el cierre sobre la banda superior de Keltner en mercado lateral (Kevin Davey, EdgeTools, corto, aproximado)",
+      "fuente": "EdgeTools, 'Keltner Channel Strategy' de Kevin Davey (https://cn.tradingview.com/script/TiaIcwIt): corto cuando el cierre supera la banda superior (EMA 20 + 1,5 ATR). Aproximado con 1,5 desviaciones de la media de 20 y filtro de mercado lateral.",
+      "idea": "En SOL y XRP sin tendencia, vender en corto cuando el precio se escapa por encima de su canal y recomprar al volver al centro.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            1.5
+          ],
+          [
+            "mercado_lateral",
+            20,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH diario: comprado mientras el precio semanal supera al de hace tres meses (BTC outperform strategy, witus9719, aproximado)",
+      "fuente": "witus9719, 'BTC outperform atrategy', script de código abierto en TradingView (https://in.tradingview.com/script/c8wSnkUA-BTC-outperform-atrategy): largo si el cierre semanal está por encima del cierre trimestral; sirve también para ETH. Aquí: precio más alto que hace 90 velas y que hace 7; salida cuando cae por debajo del de hace 90.",
+      "idea": "Estar comprado en BTC o ETH mientras el precio de esta semana sea mayor que el de hace tres meses.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            90,
+            0
+          ],
+          [
+            "impulso_sube",
+            7,
+            0
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            90,
+            0
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario: RSI que supera el umbral de compra sobre la EMA 50 y salida bajo la media de 50 (CryptoRSI, Konscio, aproximado)",
+      "fuente": "Konscio, 'CryptoRSI', inspirado en Pavel Kýček (Robuxio) (https://www.tradingview.com/script/cvosgS3M/): solo largos; entra cuando el RSI suavizado supera el umbral de compra, solo si BTC diario está sobre su EMA 50; sale al perder la WMA 50. Aquí el filtro se aplica al propio activo y la WMA se aproxima con la media de 50.",
+      "idea": "En altcoins, comprar cuando el impulso del RSI se vuelve fuerte en mercado alcista y salir cuando el precio pierde su media de 50.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: esperar un retroceso del 25 % para comprar la altcoin en mercado alcista (Michaël van de Poppe, aproximado)",
+      "fuente": "Michaël van de Poppe, citado por Investing.com el 1/3/2024 ('Wait for 25% pullbacks before buying rallying altcoins', https://ng.investing.com/news/cryptocurrency-news/wait-for-25-pullbacks-before-buying-rallying-altcoins-van-de-poppe-1239996): no comprar altcoins disparadas; esperar una corrección de alrededor del 25 %. Aquí: caída del 25 % en 30 velas con el precio aún sobre la media de 200; salida en sobrecompra o con +30 %.",
+      "idea": "No perseguir la subida de una altcoin: comprarla solo tras una corrección del 25 % si la tendencia de fondo sigue siendo alcista.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_baja",
+            30,
+            0.25
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 4,
+        "tp": 0.3,
+        "trail": 0,
+        "hold": 60,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC y ETH: vela alcista que cierra sobre la EMA 50 con la EMA 200 debajo y stop móvil (doble EMA 50/200 de YouTube, FMZ Quant, aproximado)",
+      "fuente": "FMZ Quant, 'The Magic Double EMA Strategy from the YouTube Veterans' (https://dev.to/fmzquant/the-magic-double-ema-strategy-from-the-youtube-veterans-af5): EMA 50 sobre EMA 200, vela alcista que cierra sobre la EMA rápida y señal de giro; stop y stop móvil fijos, probado en ETH y BTC. Aquí la señal de giro se aproxima con una vela de +0,5 % y el stop móvil es del 3 %.",
+      "idea": "Comprar una vela alcista clara que cierra por encima de la EMA 50 cuando todo el gráfico está sobre la EMA 200 y proteger con stop móvil.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.005
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.03,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH: vela bajista que cierra bajo la EMA 50 con la EMA 200 encima en corto (doble EMA 50/200 de YouTube, FMZ Quant, corto, aproximado)",
+      "fuente": "FMZ Quant, 'The Magic Double EMA Strategy from the YouTube Veterans' (https://dev.to/fmzquant/the-magic-double-ema-strategy-from-the-youtube-veterans-af5): versión espejo en corto: EMA 50 bajo la 200, vela bajista que cierra bajo la EMA rápida, stop y stop móvil.",
+      "idea": "Vender en corto una vela bajista clara bajo la EMA 50 cuando todo el gráfico está bajo la EMA 200, con stop móvil.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.005
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.03,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH y SOL en 4 h: retroceso entre la EMA 9 y la EMA 20 en tendencia con objetivo 1:3 (Pushkar Raj Thakur, 9/20 EMA, aproximado)",
+      "fuente": "Pushkar Raj Thakur, vídeo '9/20 Stock Burner's Crypto Trading Strategy Exposed' (ETHUSD y SOLUSD), resumido y probado por Trader's Second Brain (https://traderssecondbrain.com/strategies/9-20-ema-pullback-crypto): EMA 9 sobre EMA 20, esperar retroceso a las medias y entrar al girar; stop en el último mínimo y objetivo 3R. Ojo: en su test con ETH en 15 min-4 h perdió (factor de beneficio 0,58). Aquí: precio bajo la EMA 9 pero sobre la EMA 20 en tendencia.",
+      "idea": "En ETH y SOL, comprar cuando el precio retrocede hasta la zona entre las EMAs de 9 y 20 en plena tendencia alcista.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "bajo_ema",
+            9
+          ],
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y SOL en 4 h: rebote entre la EMA 9 y la EMA 20 en tendencia bajista en corto (Pushkar Raj Thakur, 9/20 EMA, corto, aproximado)",
+      "fuente": "Pushkar Raj Thakur, '9/20 Stock Burner's Crypto Trading Strategy Exposed', resumido por Trader's Second Brain (https://traderssecondbrain.com/strategies/9-20-ema-pullback-crypto): versión corta con la EMA 9 bajo la 20, entrada tras el rebote hacia las medias, objetivo 3R. En su test con ETH perdió.",
+      "idea": "En ETH y SOL bajistas, vender en corto el rebote hasta la zona entre las EMAs de 9 y 20.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "bajo_ema",
+            9
+          ],
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC: MACD positivo con ruptura sobre la EMA 20 como giro de tendencia (GeekOnDaily, MACD & 20 EMA, aproximado)",
+      "fuente": "GeekOnDaily, vídeo 'MACD & 20 EMA Trading Strategy for Trend Reversals', resumido y probado en BTC por Trader's Second Brain (https://traderssecondbrain.com/strategies/macd-20-ema-bitcoin-trend-reversal): MACD cruza su señal, histograma sobre cero y cierre sobre la EMA 20; salida con la señal contraria. En su test de 3 años en velas cortas perdió (factor 0,54). Aquí: MACD positivo, sobre la EMA 20 y máximo de 3 velas; salida al perder la EMA 20.",
+      "idea": "En BTC, comprar el giro cuando el MACD pasa a positivo y el precio supera la EMA 20, y salir al perderla.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Retroceso a la EMA 50 con vela envolvente alcista y objetivo 2R (Asia Forex Mentor, Ezekiel Chew, aproximado)",
+      "fuente": "Ezekiel Chew (Asia Forex Mentor), vídeo 'Master this 50 EMA Secret That Pros Use', resumido por Trader's Second Brain (https://traderssecondbrain.com/strategies/50-ema-pullback-engulfing): tras un impulso sobre la EMA 50, al menos dos velas tocan la media y una envolvente a favor da la entrada; stop en el último mínimo y objetivo de al menos 2R. Aproximado: retroceso del 2 % en 5 velas sobre la EMA 50 y vela de +1 %.",
+      "idea": "Comprar cuando, tras retroceder hasta la EMA 50 en tendencia alcista, aparece una vela fuerte que envuelve a la anterior.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.02
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP: rebote a la EMA 50 con vela envolvente bajista en corto (Asia Forex Mentor, Ezekiel Chew, corto, aproximado)",
+      "fuente": "Ezekiel Chew (Asia Forex Mentor), 'Master this 50 EMA Secret That Pros Use', resumido por Trader's Second Brain (https://traderssecondbrain.com/strategies/50-ema-pullback-engulfing): versión corta bajo la EMA 50 con envolvente bajista tras el rebote, stop en el último máximo y objetivo 2R.",
+      "idea": "En SOL y XRP bajistas, vender en corto cuando el rebote hasta la EMA 50 termina con una vela bajista fuerte.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.02
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Agotamiento de tendencia: Williams %R corto y largo (112) en sobreventa y giro al alza (%R Trend Exhaustion, upslidedown, aproximado)",
+      "fuente": "upslidedown, '%R Trend Exhaustion' (https://www.tradingview.com/script/8r6oARMe-R-Trend-Exhaustion-upslidedown/): combina un %R corto y uno largo de 112 velas; cuando ambos coinciden en sobreventa y se rompe esa racha, marca posible suelo. Aquí: precio a más de 1,5 desviaciones bajo su media de 112 y de 21 velas y subida del 1 % en 3 velas.",
+      "idea": "Comprar cuando el precio está en el fondo tanto de su rango corto como del largo y empieza a girar, señal de que la caída se agota.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            112,
+            1.5
+          ],
+          [
+            "z_bajo",
+            21,
+            1.5
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            21,
+            1.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: agotamiento alcista con Williams %R corto y largo en sobrecompra en corto (%R Trend Exhaustion, upslidedown, corto, aproximado)",
+      "fuente": "upslidedown, '%R Trend Exhaustion' (https://www.tradingview.com/script/8r6oARMe-R-Trend-Exhaustion-upslidedown/): cuando el %R corto y el largo (112) coinciden en sobrecompra y se rompe la racha, marca posible techo. Aquí: precio a más de 1,5 desviaciones sobre su media de 112 y de 21 velas y caída del 1 % en 3 velas.",
+      "idea": "En altcoins, vender en corto cuando el precio está en el techo de su rango corto y largo y empieza a girar a la baja.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            112,
+            1.5
+          ],
+          [
+            "z_bajo",
+            21,
+            1.5
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            21,
+            1.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
     }
   ]
 }
