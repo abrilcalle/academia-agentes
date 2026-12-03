@@ -64,7 +64,7 @@ El primer día nacen 100 agentes; después, 10 nuevos cada día, para que siempr
 
 ## Operadores diarios
 
-La mayoría de agentes nuevos (70 %) son **operadores diarios**: su objetivo es **acabar cada semana en positivo tras comisiones**, mejor si es +1 % o más (`objetivo_semanal_pct`). No tienen que operar cada día.
+Una parte de los agentes nuevos (30 %; era el 70 % hasta el 03/12/2026, cuando el laboratorio la bajó porque ninguno aprobaba) son **operadores diarios**: su objetivo es **acabar cada semana en positivo tras comisiones**, mejor si es +1 % o más (`objetivo_semanal_pct`). No tienen que operar cada día.
 
 - Tienen **tres estrategias**, una para cada tipo de mercado (alcista, lateral y bajista), y un **detector de régimen** que decide cuál toca usar. En mercado bajista, como solo se compra al contado, pueden buscar rebotes cortos o quedarse en euros.
 - Operaciones **cortas**: como mucho de 1 a 5 días, con velas de 1 o 4 horas. Pueden usar también condiciones de **hora del día y día de la semana** (estacionalidad).

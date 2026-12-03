@@ -4,7 +4,7 @@ Para cada hora de entrada T (0, 8, 10, 14 h UTC): señal = financiación de las 
 (salir a T + H*24 h; se renueva si la señal sigue). Comparado con la señal del 'día natural' (00-24 UTC del día anterior)
 entrando a la misma hora T. BTC+ETH al 50 %. Coste 0,16 % ida y vuelta. Control: señal barajada por bloques de 20 días (300x).
 Elección (T, H) no hace falta: H=1-2 viene del entreno del 02/12; se miran todas las T. Datos 2019-05..2023; 2026 no se mira.
-Uso: python fund_hora.py <dir datos con *_eur_1h, usdc_eur_1d.csv, externo/>
+Uso: [TS=0,1,2,3,4,6] [NSH=200] python fund_hora.py <dir datos con *_eur_1h, usdc_eur_1d.csv, externo/>  (03/12 15:05: TS elige las horas de entrada)
 """
 import sys, os, numpy as np, pandas as pd, warnings
 warnings.filterwarnings('ignore')
@@ -82,7 +82,7 @@ if __name__ == '__main__':
     P = {a: hourly(a) for a in ASSETS}
     NSH = int(os.environ.get('NSH', '300'))
     for modo in ('dia', 'hora'):
-        for T in (0, 8, 10, 14):
+        for T in [int(x) for x in os.environ.get('TS','0,8,10,14').split(',')]:
             S = {a: signal(a, T, modo) for a in ASSETS}
             for H in (1, 2):
                 ret = sim(S, T, H, P)
