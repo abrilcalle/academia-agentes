@@ -43,6 +43,12 @@ PARAMS = [dict(reserva=r, cap=c, modo=m) for r, c, m in itertools.product([0.1, 
 HIST = "2022-01-01"                 # desde aquí se recuerdan las operaciones de cada agente para estimar probabilidades
 P1 = ("2024-01-01", "2025-12-31")   # se buscan con estos años
 P2_FROM = "2026-01-01"              # y deben cumplir también en 2026 hasta hoy
+SELECCION_DESDE = "2022-01-01"      # los equipos se forman mirando 2022–25 (2022 fue bajista): así cuentan también los agentes que ganan
+                                    # cuando el mercado cae. Con solo 2024–25 (alcista) los gemelos en corto parecían malos y nunca
+                                    # entraban; en nov. 2026 BTC cayó un 33 % y los equipos no lo aprovecharon (cambio 04/12/2026)
+MIN_CORTOS = 1                      # cada equipo empieza con el mejor agente en corto (si hay), para poder ganar cuando baja.
+                                    # Prueba 04/12/2026 eligiendo el 18/10 y mirando el vivo 19/10–3/12: +7,8 % y 100 % de semanas en verde
+                                    # frente a +7,3 % / 86 % del modo anterior; 2022–23 +54 % (antes +12 %) y caída máx 8 % (antes 14 %)
 MIN_MIEMBROS = 3                    # al menos 3 agentes por equipo, para repartir el riesgo y poder comparar equipos
 MAX_MIEMBROS = 6
 MAX_POR_ACTIVO = 2                  # como mucho 2 agentes del mismo mercado (BTC, ETH...) en un equipo (0 = sin límite).
@@ -430,6 +436,9 @@ def prob_cumplir(daily_ret, goal, n=2000, dias=91, bloque=7, seed=7):
 def ataques(ac, mem, prm, k2, days):
     """Pruebas duras en 2026: si con ellas el equipo deja de ganar, probablemente tuvo suerte."""
     out = {}
+    p1 = dt.date.fromisoformat(P1[0])  # las series de aquí empiezan en P1[0]; `days` puede empezar antes (2022)
+    k2 = (days[k2] - p1).days
+    days = [d for d in days if d >= p1]
     for var in ("comisiones_x2", "vela_tarde"):
         d, R, E, P, G, L = matrix(ac, mem, P1[0], days[-1], var)
         val, _ = simulate(R[:, k2:], E[:, k2:], P[:, k2:], G[:, k2:], prm["prudencia"], prm, L=L[:, k2:], fx=fx_returns(ac, d)[k2:], coste=coste_reparto(ac))
@@ -451,8 +460,8 @@ def ataques(ac, mem, prm, k2, days):
 
 def build(ac, last_day, log=print):
     """1) Pasan todos los agentes que ganaron dinero (tras comisiones) en su examen de 2024–25.
-    2) Con ellos se forman equipos usando solo 2024–25 (los que más ganan cumpliendo las condiciones), con cada
-       grado de prudencia y cada forma de repartir.
+    2) Con ellos se forman equipos usando 2022–25 (los que más ganan cumpliendo las condiciones; 2022 fue bajista, así
+       también cuentan los que ganan cuando cae), empezando por el mejor agente en corto, con cada grado de prudencia.
     3) Cada equipo hace la prueba de 2026 (enero–hoy).
     4) Se quedan los 3 mejores (podio): primero los que ganan más semanas, y entre parecidos, el que más gana.
     Devuelve dict puesto -> propuesta."""
@@ -469,15 +478,16 @@ def build(ac, last_day, log=print):
     cands = uniq
     if len(cands) < 2:
         return {t: dict(motivo="Todavía no hay al menos 2 agentes que ganaran dinero en su examen.") for t in TIPOS}
-    days, R, E, P, G, L = matrix(ac, cands, P1[0], last_day)
+    days, R, E, P, G, L = matrix(ac, cands, SELECCION_DESDE, last_day)
     FX = fx_returns(ac, days)
     p1_end = dt.date.fromisoformat(P1[1])
     k1 = sum(1 for d in days if d <= p1_end)
+    k0 = sum(1 for d in days if d < dt.date.fromisoformat(P1[0]))  # inicio de 2024 (para "gana en 2024–25")
     def is_short(a):
         return a.get("lado") == "corto" and a["status"] != "suspendido"
     # pasan los que ganan en 2024–25 y, además, los gemelos en corto aprobados (ganan cuando el mercado baja,
     # así que en los años alcistas de 2024–25 es normal que pierdan)
-    keep = [j for j in range(len(cands)) if np.prod(1 + R[j, :k1]) - 1 > 0 or is_short(cands[j])]
+    keep = [j for j in range(len(cands)) if np.prod(1 + R[j, k0:k1]) - 1 > 0 or is_short(cands[j])]
     cands = [cands[j] for j in keep]
     R, E, P, G, L = R[keep], E[keep], P[keep], G[keep], L[keep]
     if len(cands) < 2:
@@ -489,14 +499,15 @@ def build(ac, last_day, log=print):
     for j in np.argsort(-sharpe):  # los 24 mejores en 2024–25, sin dos que se muevan casi igual
         if len(chosen) >= 24:
             break
-        if is_short(cands[j]) or R[j, :k1].std() == 0 or R[j, :k1].sum() <= 0:
+        if is_short(cands[j]) or R[j, :k1].std() == 0 or R[j, k0:k1].sum() <= 0:
             continue
         if any(np.corrcoef(R[j, :k1], R[i, :k1])[0, 1] > 0.9 for i in chosen):
             continue
         chosen.append(int(j))
     # y hasta 8 gemelos en corto (los que más ganaron en 2022–23), para que el equipo pueda ganar cuando baja
-    shorts = sorted([j for j in range(len(cands)) if is_short(cands[j]) and R[j, :k1].std() > 0],
-                    key=lambda j: -(cands[j].get("validacion_corto") or {}).get("ret", 0))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        sharpe = np.nan_to_num(R[:, :k1].mean(axis=1) / R[:, :k1].std(axis=1))
+    shorts = sorted([j for j in range(len(cands)) if is_short(cands[j]) and R[j, :k1].std() > 0], key=lambda j: -sharpe[j])
     for j in shorts:
         if sum(is_short(cands[i]) for i in chosen) >= 8:
             break
@@ -508,7 +519,16 @@ def build(ac, last_day, log=print):
     for pr in PRUDENCIAS:
         for prm in PARAMS:
             team, cur = [], -1e9
-            while len(team) < MAX_MIEMBROS:  # elige con 2024–25: va añadiendo al que más mejora al equipo
+            if MIN_CORTOS:  # empieza con el agente en corto que mejor funciona en el equipo en 2022–25
+                best = None
+                for j in [c for c in chosen if is_short(cands[c])]:
+                    v, _ = simulate(R[[j], :k1], E[[j], :k1], P[[j], :k1], G[[j], :k1], pr, prm, L=L[[j], :k1], fx=FX[:k1], coste=coste_reparto(ac))
+                    sc = objective(stats(days[:k1], v), goal)
+                    if best is None or sc > best[0]:
+                        best = (sc, j)
+                if best:
+                    team = [best[1]]
+            while len(team) < MAX_MIEMBROS:  # elige con 2022–25  # elige con 2024–25: va añadiendo al que más mejora al equipo
                 add = None
                 for j in chosen:
                     if j in team:
@@ -529,9 +549,9 @@ def build(ac, last_day, log=print):
             prm_t = dict(prudencia=pr, medio=True) if REPARTO_MEDIO else dict(prm, prudencia=pr)
             if REPARTO_MEDIO and any(sorted(t["team"]) == sorted(team) and t["prm"]["prudencia"] == pr for t in teams):
                 continue  # con el reparto medio, los mismos miembros y prudencia dan el mismo equipo
-            v1, _ = simulate(R[team, :k1], E[team, :k1], P[team, :k1], G[team, :k1], pr, prm_t, L=L[team, :k1], fx=FX[:k1], coste=coste_reparto(ac))
+            v1, _ = simulate(R[team, k0:k1], E[team, k0:k1], P[team, k0:k1], G[team, k0:k1], pr, prm_t, L=L[team, k0:k1], fx=FX[k0:k1], coste=coste_reparto(ac))
             v2, _ = simulate(R[team, k2:], E[team, k2:], P[team, k2:], G[team, k2:], pr, prm_t, L=L[team, k2:], fx=FX[k2:], coste=coste_reparto(ac))
-            s1, s2 = stats(days[:k1], v1), stats(days[k2:], v2)
+            s1, s2 = stats(days[k0:k1], v1), stats(days[k2:], v2)
             teams.append(dict(team=team, prm=prm_t, s1=s1, s2=s2, f1=fails(s1, goal), f2=fails(s2, goal),
                               rank=s2["verde"] + 2 * s2["ret"]))
     teams.sort(key=lambda t: (not t["f2"], t["rank"]), reverse=True)  # primero los que cumplen en 2026, luego semanas ganadas + ganancia
@@ -547,7 +567,8 @@ def build(ac, last_day, log=print):
         mem = [cands[j] for j in t["team"]]
         t["ataques"] = ataques(ac, mem, t["prm"], k2, days)
         t["ataques_ok"] = all(v > 0 for v in t["ataques"].values())
-        vall, _ = simulate(R[t["team"]], E[t["team"]], P[t["team"]], G[t["team"]], t["prm"]["prudencia"], t["prm"], L=L[t["team"]], fx=FX, coste=coste_reparto(ac))
+        tt = t["team"]
+        vall, _ = simulate(R[tt, k0:], E[tt, k0:], P[tt, k0:], G[tt, k0:], t["prm"]["prudencia"], t["prm"], L=L[tt, k0:], fx=FX[k0:], coste=coste_reparto(ac))
         t["prob"] = prob_cumplir(np.r_[vall[0] / 100 - 1, vall[1:] / vall[:-1] - 1], goal)
     teams.sort(key=lambda t: (not t["f2"], t.get("ataques_ok", False), (t.get("prob") or 0) + t["rank"]), reverse=True)
     podium, used = [], []
@@ -592,6 +613,8 @@ def update(ac, log=print):
     for k in [k for k in teams if k not in TIPOS]:
         teams.pop(k)
     cond = "usdc" if ac.cfg.get("cotizar_en_usdc") else "eur"
+    if SELECCION_DESDE != P1[0] or MIN_CORTOS:
+        cond += "|2022+corto"  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
     # se rehacen si no existen, el día 1 de cada mes, o si han cambiado las condiciones (por ejemplo, pasar a USDC)
     need = {t for t in TIPOS if t not in teams or not teams[t].get("periodos") or start.weekday() == 0
             or teams[t]["periodos"][-1].get("condiciones", "eur") != cond}
