@@ -47965,6 +47965,1060 @@
         "shrink": false,
         "lado": "corto"
       }
+    },
+    {
+      "nombre": "SOL y XRP en 1 h: cruce de la EMA 9 sobre el VWAP en la kill zone de Londres de 7 a 9 h UTC con tendencia a favor (ICT Killzone For Crypto Markets, JDcft, aproximado)",
+      "fuente": "JDcft, 'ICT Killzone For Crypto Markets' (https://www.tradingview.com/script/YD4MRV22-ICT-Killzone-For-Crypto-Markets/): ventanas ajustadas a UTC para cripto, Londres de 7 a 9 h; LuxAlgo recuerda que la kill zone es un filtro de tiempo y no una señal (https://www.luxalgo.com/library/indicator/zZYED4fH-bitcoin-kill-zones/). Aquí la señal es el cruce de la EMA 9 sobre el VWAP del día dentro de esa ventana, con el precio sobre la EMA 50.",
+      "idea": "En SOL y XRP, comprar solo si el impulso se vuelve comprador justo en la ventana de apertura de Londres y la tendencia de fondo acompaña.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            2
+          ],
+          [
+            "ema_cruza_vwap",
+            9
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            9
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario: corto bajo la media de 20 días en mercado bajista (Grobys, Ahmed y Sapkota 2020, corto, aproximado)",
+      "fuente": "Klaus Grobys, Shaker Ahmed y Niranjan Sapkota, 'Technical trading rules in the cryptocurrency market', Finance Research Letters 32 (2020) (https://ideas.repec.org/a/eee/finlet/v32y2020ics1544612319308852.html). Versión corta: la misma media de 20 días, solo cuando el precio también está bajo la media de 200.",
+      "idea": "En altcoins bajistas, vender en corto mientras el precio está bajo su media de 20 días y la de 200, y cubrir al recuperar la de 20.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP: DeMarker en sobreventa con el precio sobre una media al alza (Capital.com, aproximado)",
+      "fuente": "Capital.com, 'DeMarker indicator: 0.3/0.7 zones and divergence signals' (https://capital.com/en-gb/learn/technical-analysis/demarker-indicator): lecturas bajo 0,3 con el precio sobre una media móvil creciente como retroceso dentro de tendencia alcista; salida al volver sobre 0,5. Aquí el DeMarker se aproxima con un RSI de 14 bajo 40 y la media creciente con el precio más alto que hace 50 velas.",
+      "idea": "En SOL y XRP alcistas, comprar el retroceso cuando el oscilador marca sobreventa y salir cuando recupera la zona media.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "impulso_sube",
+            50,
+            0.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: DeMarker en sobrecompra con el precio bajo una media a la baja (Capital.com, corto, aproximado)",
+      "fuente": "Capital.com, 'DeMarker indicator: 0.3/0.7 zones and divergence signals' (https://capital.com/en-gb/learn/technical-analysis/demarker-indicator): caso espejo, lecturas sobre 0,7 con el precio bajo una media móvil decreciente. DeMarker aproximado con RSI de 14 sobre 60.",
+      "idea": "En altcoins bajistas, vender en corto el rebote cuando el oscilador marca sobrecompra y cubrir cuando vuelve a la zona media.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "impulso_sube",
+            50,
+            0.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario: corto cuando la euforia se gira muy por encima de la media de 2 años (Bitcoin Investor Tool, LookIntoBitcoin, corto, aproximado)",
+      "fuente": "LookIntoBitcoin, 'LIB: Bitcoin Investor Tool' en TradingView (https://www.tradingview.com/script/jjFQuvlU-LIB-Bitcoin-Investor-Tool): la zona sobre la media de 2 años multiplicada (2x a 5x) ha sido históricamente zona de toma de beneficios. Aquí: precio a más de 1,5 desviaciones sobre la media de 730 días que cae un 12 % en una semana; se cubre cuando vuelve a menos de 1 desviación sobre la media.",
+      "idea": "En BTC, vender en corto cuando, tras una subida desmesurada sobre su media de dos años, el precio empieza a desplomarse.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            730,
+            1.5
+          ],
+          [
+            "impulso_sube",
+            7,
+            0.12
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            730,
+            -1.0
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL: corto en el retesteo del soporte roto con objetivo del 15 % (Quant_Trading_Pro, corto, aproximado)",
+      "fuente": "Quant_Trading_Pro, 'SOL/USDT Breakdown + Bearish Retest Sets Up Short' (https://in.tradingview.com/chart/SOLUSDT/oLwzujEn-SOL-USDT-Breakdown-Bearish-Retest-Sets-Up-Short): tras romper la directriz alcista, el soporte roto hace de resistencia; corto en el retesteo con objetivo unos 17 % más abajo, invalidado si recupera el nivel. Aquí: caída del 8 % en 10 velas, rebote del 2 % en 2 y precio aún bajo la media de 20.",
+      "idea": "En SOL, vender en corto el rebote que vuelve a tocar desde abajo un soporte recién perdido.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            10,
+            0.08
+          ],
+          [
+            "impulso_baja",
+            2,
+            0.02
+          ],
+          [
+            "sobre_media",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.02,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP diario: bandera alta y apretada tras subir más de un 90 % (High Tight Flag de Bulkowski)",
+      "fuente": "Thomas Bulkowski, 'High Tight Flag' (https://www.thepatternsite.com/HTFStudy.html): subida de al menos un 90 % en dos meses o menos, bandera de 10 a 29 días que retrocede menos de un tercio y compra solo en la ruptura al alza. Aquí con el patrón N de 90 velas y salida bajo la media de 50.",
+      "idea": "En SOL y XRP, comprar la ruptura de una consolidación corta tras una subida explosiva de casi el doble y seguir la tendencia.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            90,
+            0.9
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.25,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH: ruptura de 28 velas solo cuando el filtro vertical-horizontal marca tendencia (VHF de Adam White, aproximado)",
+      "fuente": "Adam White, Vertical Horizontal Filter; versión de HPotter en TradingView, 'Vertical Horizontal Filter Strategy' (https://in.tradingview.com/script/AHgDuSAq-Vertical-Horizontal-Filter-Strategy/): el VHF distingue tendencia de rango; se sigue la ruptura cuando está alto y se evita cuando está bajo. Aquí el VHF se aproxima con la eficiencia de movimiento de 28 velas.",
+      "idea": "En ETH, comprar el nuevo máximo de 28 velas solo si el mercado está en tendencia y salir cuando vuelve el rango.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            28,
+            0.35
+          ],
+          [
+            "rompe_maximo",
+            28
+          ]
+        ],
+        "exit": [
+          [
+            "mercado_lateral",
+            28,
+            0.15
+          ],
+          [
+            "pierde_minimo",
+            14
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP: corto en el mínimo de 28 velas cuando el filtro vertical-horizontal marca tendencia (VHF de Adam White, corto, aproximado)",
+      "fuente": "Adam White, Vertical Horizontal Filter; versión de HPotter en TradingView, 'Vertical Horizontal Filter Strategy' (https://in.tradingview.com/script/AHgDuSAq-Vertical-Horizontal-Filter-Strategy/). Versión corta: pérdida del mínimo de 28 velas con eficiencia alta.",
+      "idea": "En XRP, vender en corto el nuevo mínimo de 28 velas solo si la caída es tendencial y cubrir cuando vuelve el rango.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            28,
+            0.35
+          ],
+          [
+            "rompe_maximo",
+            28
+          ]
+        ],
+        "exit": [
+          [
+            "mercado_lateral",
+            28,
+            0.15
+          ],
+          [
+            "pierde_minimo",
+            14
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Tom Basso: entrada casi aleatoria y salida solo por stop móvil, riesgo del 1 % (diario)",
+      "fuente": "Tom Basso, experimento de entrada aleatoria con stop móvil de 3 ATR de 10 días y riesgo del 1 %, revisado por Justin Paolini en Nasdaq, 'Revisiting Tom Basso: How Important is Your Entry' (https://www.nasdaq.com/articles/revisiting-tom-basso-how-important-your-entry-forex-trading-part-1-2016-11-05): aunque la entrada sea al azar, el stop móvil y el tamaño por riesgo bastan para ganar en mercados con tendencia. Aquí la entrada es cualquier vela verde y la salida la pérdida del mínimo de 20 velas o el stop de 3 ATR.",
+      "idea": "Demostrar que la salida importa más que la entrada: entrar sin filtro y dejar que un stop móvil corte pérdidas y deje correr la tendencia.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: entrada casi aleatoria en corto con stop móvil (Tom Basso, corto)",
+      "fuente": "Tom Basso, experimento de entrada aleatoria con stop móvil de 3 ATR de 10 días y riesgo del 1 %, revisado por Justin Paolini en Nasdaq, 'Revisiting Tom Basso: How Important is Your Entry' (https://www.nasdaq.com/articles/revisiting-tom-basso-how-important-your-entry-forex-trading-part-1-2016-11-05). Basso elegía al azar largo o corto; esta es la mitad corta aplicada a altcoins, con entrada en cualquier vela roja.",
+      "idea": "En altcoins, entrar en corto sin filtro y dejar que el stop móvil decida, para medir cuánto aporta solo la gestión de la salida.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Tom Basso con filtro de tendencia: entrada casi aleatoria solo cuando el mercado es tendencial (Paolini, aproximado)",
+      "fuente": "Tom Basso, experimento de entrada aleatoria con stop móvil de 3 ATR de 10 días y riesgo del 1 %, revisado por Justin Paolini en Nasdaq, 'Revisiting Tom Basso: How Important is Your Entry' (https://www.nasdaq.com/articles/revisiting-tom-basso-how-important-your-entry-forex-trading-part-1-2016-11-05). Paolini observó que el stop móvil se come la cuenta en rangos y funciona en tendencia; aquí solo se entra si la eficiencia de 30 velas es alta.",
+      "idea": "Entrar casi al azar pero solo en mercados que ya se mueven en una dirección, y salir por stop móvil.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: comprar bajo la media de 2 años y vender en la euforia (Bitcoin Investor Tool, LookIntoBitcoin, aproximado)",
+      "fuente": "LookIntoBitcoin, 'LIB: Bitcoin Investor Tool' en TradingView (https://www.tradingview.com/script/jjFQuvlU-LIB-Bitcoin-Investor-Tool): comprar cuando el precio cae bajo la media de 2 años (zona de compra histórica) y vender cuando supera 5 veces esa media. Aquí la venta se aproxima con el precio a más de 2,5 desviaciones sobre la media de 730 días o una subida del 300 % en un año.",
+      "idea": "En BTC, acumular cuando cotiza por debajo de su media de dos años y vender cuando se dispara muy por encima de ella.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            730
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            730,
+            2.5
+          ],
+          [
+            "impulso_sube",
+            365,
+            3.0
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC diario: recuperar la media de 2 años tras el mercado bajista (Bitcoin Investor Tool, LookIntoBitcoin, aproximado)",
+      "fuente": "LookIntoBitcoin, 'LIB: Bitcoin Investor Tool' en TradingView (https://www.tradingview.com/script/jjFQuvlU-LIB-Bitcoin-Investor-Tool). Variante de tendencia: entrar cuando el precio vuelve a cerrar sobre la media de 2 años tras haber estado debajo, y salir si la pierde.",
+      "idea": "En BTC, comprar cuando el precio recupera su media de dos años, señal de fin del mercado bajista.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            730
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.1
+          ],
+          [
+            "bajo_media",
+            365
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            730
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.3,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ICT kill zone de Nueva York: continuación del movimiento de Londres tras un retroceso (1 h, aproximado)",
+      "fuente": "ICT (Michael J. Huddleston), kill zones; guía de ChartingLens, 'ICT Kill Zones Guide' (https://chartinglens.com/blog/ict-kill-zones-guide): si Londres marcó dirección, un retroceso en la ventana de Nueva York (11-15 h UTC) es entrada de continuación, con stop tras el barrido y objetivo de al menos 2:1. Aquí: subida en las 5 horas previas, retroceso de 2 velas y EMA 20 sobre el VWAP.",
+      "idea": "Comprar en la apertura de Nueva York el retroceso de una mañana europea alcista, con objetivo del doble del riesgo.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            12,
+            3
+          ],
+          [
+            "impulso_sube",
+            6,
+            0.008
+          ],
+          [
+            "impulso_baja",
+            2,
+            0.002
+          ],
+          [
+            "ema_sobre_vwap",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL y XRP: kill zone de Nueva York, continuación bajista de Londres tras un rebote (ICT, 1 h, corto, aproximado)",
+      "fuente": "ICT (Michael J. Huddleston), kill zones; guía de ChartingLens, 'ICT Kill Zones Guide' (https://chartinglens.com/blog/ict-kill-zones-guide). Versión corta: Londres bajista, rebote en la ventana de Nueva York y EMA 20 bajo el VWAP.",
+      "idea": "En SOL y XRP, vender en corto en la apertura de Nueva York el rebote de una mañana europea bajista.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            12,
+            3
+          ],
+          [
+            "impulso_sube",
+            6,
+            0.008
+          ],
+          [
+            "impulso_baja",
+            2,
+            0.002
+          ],
+          [
+            "ema_sobre_vwap",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ICT kill zone de Nueva York: barrido del mínimo de Londres y desplazamiento al alza (1 h, aproximado)",
+      "fuente": "ICT (Michael J. Huddleston), kill zones; guía de ChartingLens, 'ICT Kill Zones Guide' (https://chartinglens.com/blog/ict-kill-zones-guide): si Nueva York barre el máximo o mínimo de Londres y se desplaza en sentido contrario, el día se da la vuelta. Aquí: caída del 1 % en 5 horas y vela de giro de más del 0,6 % en la ventana de 12 a 15 h UTC.",
+      "idea": "Comprar en la apertura de Nueva York cuando el precio barre los mínimos de la mañana y se gira con fuerza.",
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            12,
+            3
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.01
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.006
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            2,
+            0.008
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "Falsa ruptura de Londres: volver al centro del rango asiático con objetivo 1,3R (vídeo de YouTube probado por Trader's Second Brain, 1 h, aproximado)",
+      "fuente": "Vídeo de YouTube 'I TESTED London Breakout Strategy 100 TIMES' (https://www.youtube.com/watch?v=qCwoWpI5U9I), resumido por Trader's Second Brain (https://traderssecondbrain.com/strategies/london-breakout-false-break-reversal): si en la apertura de Londres el precio perfora el mínimo asiático y se gira, comprar al volver al centro del rango, stop en el mínimo y objetivo 1,3R.",
+      "idea": "Comprar cuando la primera caída de Londres bajo el rango asiático falla y el precio vuelve hacia el centro del rango.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            3
+          ],
+          [
+            "impulso_baja",
+            4,
+            0.006
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.003
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            2,
+            0.006
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: corto en la pérdida de la caja asiática tras la sesión de Asia, cierre el mismo día (Asian Box Breakout, waranyutrkm, corto)",
+      "fuente": "waranyutrkm, 'Asian Box Breakout Strategy' (https://de.tradingview.com/script/P1hYfpeB-Asian-Box-Breakout-Strategy/): órdenes en el máximo y el mínimo de la sesión asiática, una sola operación al día, stop de ATR diario y cierre al final de la sesión. Aquí solo el lado corto en altcoins.",
+      "idea": "En altcoins, vender en corto cuando, acabada la sesión asiática, el precio pierde el mínimo de esa sesión, y cerrar antes de que acabe el día.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            8
+          ],
+          [
+            "rompe_maximo",
+            8
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            8
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC: ruptura con volumen en la apertura de la bolsa de EE. UU. (Eross, McGroarty, Urquhart y Wolfe 2019, 1 h, aproximado)",
+      "fuente": "Andrea Eross, Frank McGroarty, Andrew Urquhart y Simon Wolfe, 'The intraday dynamics of Bitcoin', Research in International Business and Finance 49 (2019) (https://eprints.soton.ac.uk/429352/): la volatilidad y la liquidez de Bitcoin son máximas en las aperturas de las grandes bolsas y el volumen cae de 16 h a medianoche GMT. Aquí: ruptura con volumen entre las 13 y las 16 h UTC y cierre antes de la noche.",
+      "idea": "En BTC, operar solo la ruptura con volumen de la apertura americana, cuando hay más liquidez, y no quedarse de noche.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            13,
+            3
+          ],
+          [
+            "ruptura_volumen",
+            12,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH y SOL: ruptura con volumen en la apertura europea (Eross, McGroarty, Urquhart y Wolfe 2019, aplicado a altcoins, 1 h, aproximado)",
+      "fuente": "Andrea Eross, Frank McGroarty, Andrew Urquhart y Simon Wolfe, 'The intraday dynamics of Bitcoin', Research in International Business and Finance 49 (2019) (https://eprints.soton.ac.uk/429352/). Aplicación a ETH y SOL: ruptura con volumen entre las 7 y las 10 h UTC, otro pico de liquidez del estudio.",
+      "idea": "En ETH y SOL, comprar la ruptura con volumen al abrir Europa y cerrar en el día.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            3
+          ],
+          [
+            "ruptura_volumen",
+            12,
+            1.5
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Bandas STARC: comprar el toque de la banda inferior en tendencia alcista y vender en la superior (Manning Stoller, aproximado)",
+      "fuente": "Manning Stoller, STARC Bands (SMA de 6 ± 2 ATR); LuxAlgo, 'STARC Bands' (https://www.luxalgo.com/library/concept/starc-bands/): cerca de la banda superior las compras ya están estiradas; se espera el retroceso hacia abajo y se usa la banda contraria como salida. Aquí la banda se aproxima con 1,5 desviaciones de la media de 6 velas y la tendencia con la media de 50.",
+      "idea": "En tendencia alcista, comprar cuando el precio cae a la banda inferior de volatilidad y vender cuando llega a la superior.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "z_bajo",
+            6,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            6,
+            1.2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: vender en corto el toque de la banda superior STARC en tendencia bajista (Manning Stoller, corto, aproximado)",
+      "fuente": "Manning Stoller, STARC Bands (SMA de 6 ± 2 ATR); LuxAlgo, 'STARC Bands' (https://www.luxalgo.com/library/concept/starc-bands/). Versión corta: bajo la media de 50, vender en la banda superior y cubrir en la inferior.",
+      "idea": "En altcoins bajistas, vender en corto el rebote a la banda superior de volatilidad y cubrir en la inferior.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "z_bajo",
+            6,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            6,
+            1.2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Envolvente de media desplazada en rango: comprar cuando el mínimo perfora la envolvente inferior (HPotter, aproximado)",
+      "fuente": "HPotter, 'Moving Average Displaced Envelope Strategy' (https://in.tradingview.com/script/PwzEUFfL-Moving-Average-Displaced-Envelope-Strategy/): compra cuando el mínimo anterior cae bajo la envolvente porcentual de una EMA desplazada y venta cuando el máximo supera la superior. Aquí la envolvente se aproxima con 2,2 desviaciones de la media de 20 y solo en mercado lateral.",
+      "idea": "En mercados sin tendencia, comprar cuando el precio se sale por debajo de la envolvente de su media y vender cuando vuelve a ella.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            2.2
+          ],
+          [
+            "mercado_lateral",
+            30,
+            0.25
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: el DeMarker vuelve a cruzar 0,5 al alza con el precio sobre la media de 50 (Capital.com, aproximado)",
+      "fuente": "Capital.com, 'DeMarker indicator: 0.3/0.7 zones and divergence signals' (https://capital.com/en-gb/learn/technical-analysis/demarker-indicator): el cruce de vuelta de 0,5 se lee como cambio de impulso suave, y en tendencia se espera a que el oscilador salga de la zona extrema. Aquí: RSI de 14 entre 50 y 60 tras subir en 2 velas, sobre la media de 50 y en tendencia.",
+      "idea": "En ETH, sumarse a la tendencia cuando el impulso vuelve a ser comprador tras un descanso, sin esperar a la sobreventa.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "rsi_bajo",
+            14,
+            60
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.25
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_bajo",
+            14,
+            42
+          ],
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
     }
   ]
 }
