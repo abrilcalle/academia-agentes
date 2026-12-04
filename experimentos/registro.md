@@ -1820,3 +1820,18 @@ Regla: se ajusta solo con entreno (2018–21) y validación (2022–23); 2026 y 
 - Podio con todo hasta hoy: Halcón +26,6 % 2026 (63 % semanas, dd 8 %, prob 45 %), Lobo +31,8 % (57 %, dd 10 %), Tortuga +32,5 % (57 %, dd 11 %); los tres pasan los ataques. Pendiente para el laboratorio: los tres comparten el mismo corto (Zoe 10 ↓ SOL); probar que cada equipo use un corto distinto o varios.
 - Nota: el vivo 19/10–3/12 se usó para DETECTAR el problema; la elección entre A/B/C se hizo mirando además 2022–23 y 2024–25.
 - Ejecución: build() tarda ~6 min (antes ~3) por las series desde 2022; dentro del límite de 150 min.
+
+## 2026-12-04 21:05 (hora de Madrid) — Equipos con 0, 1 o 2 agentes en corto, y cortos distintos en cada equipo del podio (pendiente de la sesión de las 19:30)
+- **Comprobación técnica:** state del 04/12 (datos hasta el 03/12), sin incidencias. Los equipos nuevos (2022–25 + 1 corto) se forman en la ejecución de esta noche. Nada que arreglar.
+- **Oportunidades perdidas (comprobación del día):** 7 días BTC −11,5 %, XRP −8,6 %, ETH −3,1 %, SOL −1,8 %; 30 días BTC −29 %, ETH −27 %, SOL −23 %, XRP −31 %. Equipos en vivo: Halcón −0,8 %, Lobo −1,5 %, Tortuga −1,0 % desde el 19/10 (esta semana +1,1 a +1,4 %). Causa ya encontrada y arreglada a las 19:30 (elegir solo con 2024–25 dejaba fuera los cortos). Lo que más restó: Úrsula (BTC, alza) −3,7 a −4,3 € en cada equipo.
+- **Hipótesis:** a las 19:30 los tres equipos quedaron con el mismo corto (Zoe 10 ↓ SOL). ¿Rinde más que cada equipo lleve 2 cortos, o que los tres equipos del podio lleven cortos distintos?
+- **Qué probé (`experimentos/banco/m2cortos.py` y `m3c2.py`, nuevos; matriz `m1.py` de 644 agentes, 7 cortos aprobados; reparto medio y dinero en USDC como `m2ens.py ENS=post`):** formar con el año A como build() (cortos ordenados por Sharpe), empezando con MC = 0 / 1 / 2 cortos (el que más mejora el equipo); podio con el año B y juicio en C (60 tríos, 180 equipos). Variante DIST: el podio no repite corto entre equipos.
+- **Datos:** 2019–21 y 2022–23 (cortado el 01/01/2024). 2026 no se miró.
+- **Resultado (podios que cumplen en C, de 180 · por año C 2019/20/21/22/23 · mediana rentabilidad / caída):**
+  - MC 0: **113** · 26/33/35/4/15 · +46 % / 13 %.
+  - MC 1: **108** · 22/31/34/0/21 · +26 % / 12 % (DIST: 110 · 2022: 1).
+  - MC 2: **93** · 15/24/34/4/16 · +17 % / 11 % (DIST: 92).
+  - Con el corto forzado, los equipos formados en 2021 o 2023 pierden menos en 2022 (mediana −34 → −24 % y −28 → −20 %; caída 37 → 29 % y 33 → 27 %); los formados en 2019–20, igual. De los 7 cortos solo Xavi ↓ está mucho tiempo dentro en 2022 (54 % de los días); el resto opera poco (1–28 %).
+- **Conclusión: no se integra nada.** 2 cortos por equipo resta claramente (93 frente a 108–113) y cortos distintos en el podio no cambia nada (±2). Entre 0 y 1 corto este banco (formación con UN año) no distingue con claridad (113 frente a 108; 2022 peor, 2023 mejor, menos caída en 2022), así que **se mantiene MIN_CORTOS = 1** tal como se integró a las 19:30, que se eligió con la formación real de 2022–25 (varios años, incluido el bajista), que este banco no reproduce.
+- **Juez 2026:** no se miró.
+- **Para próximas vueltas:** probado ya "MIN_CORTOS 0/1/2 y cortos distintos en el podio, formación de un año". No repetir. Abierto: hay pocos cortos aprobados (7, 5 de BTC) y operan poco; la mejora real para las caídas sería **tener más y mejores agentes en corto** (fábrica de gemelos en corto para ETH/XRP/SOL) y un banco que forme con varios años como build().

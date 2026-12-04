@@ -62,5 +62,9 @@
  {
   "fecha": "2026-12-04",
   "texto": "BTC cayó un 33 % desde el 19/10 y los equipos no lo aprovecharon: se elegían solo con 2024–25 (años de subida), así que los agentes en corto (que ganaron +14 a +27 % en simulado) nunca entraban. Ahora los equipos se eligen con 2022–25 (incluye el año bajista 2022) y cada uno lleva al menos un agente en corto. En 2026 los nuevos ganan +27 a +33 % (antes +20 a +23 %). Los equipos se rehacen esta noche."
+ },
+ {
+  "fecha": "2026-12-04",
+  "texto": "Probado hoy sin éxito (no se cambia nada): el AdaptiveTrend de internet (tendencia de 6 h con parámetros re-elegidos cada mes), rebalancear una parte fija de las 4 cripto, y que cada equipo lleve 2 agentes en corto o cortos distintos entre equipos. Con 2 cortos los equipos cumplen menos (93 de 180 frente a 108); se queda 1 corto por equipo, como se decidió esta tarde."
  }
 ]
