@@ -49019,6 +49019,1078 @@
         "pyr": 0,
         "shrink": false
       }
+    },
+    {
+      "nombre": "Diario: precio sobre una media rápida que sube, con stop de 4 ATR (Crunchster's Normalised Trend Strategy, aproximado)",
+      "fuente": "Crunchster1, 'Crunchster's Normalised Trend Strategy' en TradingView (https://www.tradingview.com/script/KwYFiCcZ-Crunchster-s-Normalised-Trend-Strategy/): diario, largo cuando el precio normalizado por volatilidad cruza sobre su media de Hull de 100, cierre con la señal contraria, stop de varios ATR de 14 y tamaño inverso a la volatilidad. Aquí la Hull se aproxima con la EMA de 50.",
+      "idea": "Seguir la tendencia diaria mientras el precio esté sobre una media rápida que sube, arriesgando menos cuando hay mucha volatilidad.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario: corto bajo una media rápida que baja, con stop de 4 ATR (Crunchster's Normalised Trend Strategy, corto, aproximado)",
+      "fuente": "Crunchster1, 'Crunchster's Normalised Trend Strategy' en TradingView (https://www.tradingview.com/script/KwYFiCcZ-Crunchster-s-Normalised-Trend-Strategy/): la pata corta se activa cuando el precio normalizado cruza bajo la media de Hull de 100. Aproximada con la EMA de 50 y aplicada a altcoins.",
+      "idea": "En altcoins bajistas, quedarse vendido mientras el precio siga bajo una media rápida que baja.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Diario: ruptura del máximo de 50 días con volumen 1,5x y medias 50/200 alcistas, stop móvil de 4 ATR (Swing Breakout Strategy quant-core, BitFundamental)",
+      "fuente": "BitFundamental, 'Swing Breakout Strategy (quant-core)' en TradingView (https://in.tradingview.com/script/SFnKkOyk-Swing-Breakout-Strategy-quant-core/): cierre sobre el máximo de 50 días, volumen al menos 1,5 veces su media de 50, precio sobre las medias de 50 y 200 con la de 50 sobre la de 200; salida por stop móvil a 4 ATR del máximo alcanzado.",
+      "idea": "Comprar rupturas a máximos de 50 días con volumen solo en mercado alcista y dejar correr con un stop holgado.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            50
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "cruce_alcista",
+            50,
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH en 4 h: vela alcista sobre la media con MACD positivo, RSI sin sobrecompra y volumen sobre su media (Full CRYPTO pack, SoftKill21)",
+      "fuente": "SoftKill21, 'Full CRYPTO pack macd rsi obv ema strategy' en TradingView (https://www.tradingview.com/script/DbRYTl6G-Full-CRYPTO-pack-macd-rsi-obv-ema-strategy): 4 h en ETH y BTC; largo si la vela sube y está sobre la media, MACD en positivo, RSI bajo sobrecompra y volumen mayor que su media. La salida por MACD negativo es propia.",
+      "idea": "Entrar a favor de la tendencia de 4 h solo cuando precio, impulso y volumen confirman a la vez.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rsi_bajo",
+            14,
+            70
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP en 4 h: vela bajista bajo la media con MACD negativo, RSI sin sobreventa y volumen sobre su media (Full CRYPTO pack, SoftKill21, corto)",
+      "fuente": "SoftKill21, 'Full CRYPTO pack macd rsi obv ema strategy' en TradingView (https://www.tradingview.com/script/DbRYTl6G-Full-CRYPTO-pack-macd-rsi-obv-ema-strategy): el autor indica que los cortos son la regla contraria a los largos. Aplicada a altcoins de 4 h.",
+      "idea": "Vender en corto altcoins en 4 h cuando precio, impulso y volumen confirman la caída.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rsi_bajo",
+            14,
+            70
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "4 h: RSI de marco diario en sobreventa con el MACD de 4 h a favor, salida con RSI diario alto (RSI + MACD Multi-Timeframe Strategy, RWCS_LTD, aproximado)",
+      "fuente": "RWCS_LTD, 'RSI + MACD Multi-Timeframe Strategy' en TradingView (https://in.tradingview.com/script/Epqb0L8C-RSI-MACD-Multi-Timeframe-Strategy): largo cuando el RSI diario está en sobreventa y el MACD de 4 h cruza sobre su señal; salida con RSI diario en sobrecompra. Aquí el RSI diario se aproxima con un RSI de 84 velas de 4 h (14 días).",
+      "idea": "Comprar cuando el marco diario está barato y el impulso de 4 h ya gira al alza.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            84,
+            42
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            84,
+            62
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP: cruce de medias 8/21 con RSI sobre 50, volumen sobre su media y objetivo del 1,5 % (XRP/USD Scalping Strategy with Alerts)",
+      "fuente": "Script 'XRP/USD Scalping Strategy with Alerts' en TradingView (https://fr.tradingview.com/script/vyIK1M2T-XRP-USD-Scalping-Strategy-with-Alerts): EMA 8 cruza sobre la 21, RSI(14) sobre 50, volumen sobre su media de 20 y mínimos crecientes; objetivo +1,5 % y stop -0,7 %. Aquí con medias simples y stop de 2 ATR.",
+      "idea": "En XRP, sumarse a un giro alcista corto cuando las medias, el RSI y el volumen coinciden, y cobrar rápido.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            8,
+            21
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            8,
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.015,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP: cruce de medias 8/21 a la baja con RSI bajo 50 y volumen sobre su media, objetivo del 1,5 % (XRP/USD Scalping Strategy with Alerts, corto)",
+      "fuente": "Script 'XRP/USD Scalping Strategy with Alerts' en TradingView (https://fr.tradingview.com/script/vyIK1M2T-XRP-USD-Scalping-Strategy-with-Alerts): pata corta simétrica (EMA 8 bajo la 21, RSI bajo 50, volumen alto y máximos decrecientes), objetivo -1,5 %.",
+      "idea": "En XRP, vender en corto un giro bajista corto confirmado por medias, RSI y volumen.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            8,
+            21
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            8,
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.015,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 4 h: corto cuando el RSI(14) pierde 74 con objetivo del 6 % (ARB RSI Short Strategy de 3Commas, sin promediar)",
+      "fuente": "3Commas, 'ARB RSI Short Strategy [3Commas]' en TradingView (https://www.tradingview.com/script/ZiHWqvCl-ARB-RSI-Short-Strategy-3Commas/): 4 h, corto cuando el RSI(14) estaba en 74 o más y cae por debajo; objetivo fijo del 6 % bajo la entrada. Sin las dos órdenes de promediado del original, que aquí no se permiten.",
+      "idea": "Vender en corto altcoins cuando la euforia del RSI se apaga y recomprar un 6 % más abajo.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            28
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            62
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC: Aroon alcista solo con tendencia fuerte, stop móvil del 2 % que se arma tras ganar un 4 % (cryptohopper, Aroon y ADX, aproximado)",
+      "fuente": "cryptohopper, 'Swing Trading Bitcoin With The Aroon and ADX' en TradingView (https://my.tradingview.com/chart/BTCUSDT/p7WRURpI-Swing-Trading-Bitcoin-With-The-Aroon-and-ADX): comprar cuando Aroon Up cruza sobre Aroon Down solo con ADX sobre 25; stop del 3 %, trailing del 2 % que se activa al +4 %. Aroon se aproxima con la ruptura del máximo de 25 velas y el ADX con la eficiencia de tendencia.",
+      "idea": "Comprar en BTC los nuevos máximos solo cuando el mercado está en tendencia clara y proteger la ganancia pronto.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            25
+          ],
+          [
+            "en_tendencia",
+            14,
+            0.35
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            25
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.02,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC, ETH y SOL diario: precio claramente sobre una media muy lenta y fuera cuando cae claramente debajo (Long Short MA %Band Breakout, wolf_glovebox, aproximado)",
+      "fuente": "wolf_glovebox, 'Long Short MA %Band Breakout with Fixed Stop' en TradingView (https://www.tradingview.com/script/Hb7dzzRl): media de 260 días con bandas del +2 % y -4 % (ejemplo del autor para BTC, solo largos desde 2018; cita BTC, ETH y Solana como rentables). Las bandas porcentuales se aproximan con desviaciones sobre la media de 260.",
+      "idea": "Estar comprado solo cuando el precio supera con margen su media de un año y salir cuando la pierde con margen.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            260,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            260,
+            0.6
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "1 h: ruptura de tipo Camarilla H4 (máximo del día con subida fuerte y volumen) con objetivo amplio (Camarilla, aproximado)",
+      "fuente": "Niveles Camarilla (HPotter, 'Camarilla Pivot Points V2 Strategy', https://in.tradingview.com/script/XD35Ita3-Camarilla-Pivot-Points-V2-Strategy; TakeProfit, https://takeprofitapp.com/en/learn/camarilla-pivot-points): comprar el cierre decidido sobre H4 con volumen, stop en H3 y objetivo de 1,5 a 2 veces el rango del día anterior. H4 se aproxima con la ruptura del máximo de 24 velas tras subir un 3 %.",
+      "idea": "Sumarse a los días de tendencia cuando el precio rompe con fuerza y volumen el techo del rango del día anterior.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            24
+          ],
+          [
+            "impulso_sube",
+            24,
+            0.03
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 1 h: pérdida de tipo Camarilla L4 (mínimo del día con caída fuerte y volumen) en corto (Camarilla, corto, aproximado)",
+      "fuente": "Niveles Camarilla (HPotter, https://in.tradingview.com/script/XD35Ita3-Camarilla-Pivot-Points-V2-Strategy; TakeProfit, https://takeprofitapp.com/en/learn/camarilla-pivot-points): vender en corto la ruptura por debajo de L4, simétrica a la de H4. Aproximada con la pérdida del mínimo de 24 velas tras caer un 3 % con volumen.",
+      "idea": "Vender en corto altcoins cuando rompen con fuerza el suelo del rango del día anterior.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            24
+          ],
+          [
+            "impulso_sube",
+            24,
+            0.03
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Cruce del precio sobre la media de 20 con el oscilador sin tendencia (DPO) positivo, objetivo 3 veces el riesgo (Mohamed Abdelmaaboud, MQL5, aproximado)",
+      "fuente": "Mohamed Abdelmaaboud, 'How to build and optimize a cycle-based trading system (Detrended Price Oscillator - DPO)', MQL5 (https://www.mql5.com/en/articles/19547): la versión 'Trend Validation' compra cuando el precio cruza sobre la media de 20 y el DPO(20) es positivo, con stop de 300 puntos y objetivo de 900. El DPO positivo se aproxima con el precio sobre la media de 11.",
+      "idea": "Comprar cuando el precio recupera su media y el ciclo corto ya es alcista, buscando ganar el triple de lo arriesgado.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "sobre_media",
+            11
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.045,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Cruce de medias 10/20 sobre la EMA 100 con vela verde, salida con RSI sobre 70 o tras un día en ganancia (3 EMA + RSI with Trail Stop, Free990)",
+      "fuente": "Free990, '3 EMA + RSI with Trail Stop [Free990] (LOW TF)' en TradingView (https://www.tradingview.com/script/mgD7xBuw/): EMA 10 cruza sobre la 20 con ambas sobre la 100 y vela alcista; cierre con RSI sobre 70, tras 24 velas si gana, o por stop fijo y stop móvil. Aquí medias simples 10/20.",
+      "idea": "Entrar en el giro de las medias cortas a favor de la tendencia y salir al primer exceso o tras un día.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            10,
+            20
+          ],
+          [
+            "sobre_ema",
+            100
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.03,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH y SOL: cruce de medias 10/20 a la baja bajo la EMA 100 con vela roja, cierre con RSI bajo 30 o tras un día (3 EMA + RSI with Trail Stop, Free990, corto)",
+      "fuente": "Free990, '3 EMA + RSI with Trail Stop [Free990] (LOW TF)' en TradingView (https://www.tradingview.com/script/mgD7xBuw/): pata corta simétrica (EMA 10 bajo la 20, ambas bajo la 100, vela bajista; cierre con RSI bajo 30).",
+      "idea": "Vender en corto ETH y SOL cuando las medias cortas giran a la baja dentro de una tendencia bajista.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            10,
+            20
+          ],
+          [
+            "sobre_ema",
+            100
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.03,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH y SOL en 4 h: retesteo y aguante sobre el VWAP en tendencia (Crypto Anchored VWAP Swing High/Low, Veigar, aproximado)",
+      "fuente": "Veigar, 'Crypto Anchored VWAP (Swing High/Low)' en TradingView (https://ru.tradingview.com/script/oj0OdIpp-Crypto-Anchored-VWAP-Swing-High-Low): continuación alcista con ruptura, retesteo y aguante sobre el VWAP anclado; mejor uso según el autor, ETH en 4 h. Aquí con el VWAP del día y un rebote en soporte sobre la media de 50.",
+      "idea": "En ETH y SOL, comprar el retesteo que aguanta sobre el precio medio ponderado por volumen dentro de una tendencia alcista.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "ema_sobre_vwap",
+            3
+          ],
+          [
+            "rebote_soporte",
+            20,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            3
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: ruptura de ladrillo tipo Renko solo con tendencia (filtro ADX) y salida con la señal contraria (Atchula y Pareek 2026, aproximado)",
+      "fuente": "Venkata Maheswara Rao Atchula y Pawan Kumar Pareek, 'Empirical Evaluation of Trend Filters and Exit Configurations in a Renko-Based Algorithmic Trading System', Research Square (https://www.researchsquare.com/article/rs-11251524): ladrillos de 1 ATR(14) en BTCUSD; el mejor filtro fue el ADX(14) > 20 y la salida por señal contraria ganó mientras que los stops y objetivos fijos perdieron. Aproximado en 1 h con rupturas de 14 velas.",
+      "idea": "Seguir las rupturas de BTC solo cuando hay tendencia y salir únicamente cuando el movimiento se da la vuelta.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            14
+          ],
+          [
+            "en_tendencia",
+            14,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            14
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH en 1 h: pérdida de ladrillo tipo Renko solo con tendencia (filtro ADX) en corto (Atchula y Pareek 2026, corto, aproximado)",
+      "fuente": "Venkata Maheswara Rao Atchula y Pawan Kumar Pareek, Research Square (https://www.researchsquare.com/article/rs-11251524): el sistema Renko probado opera largos y cortos con salida por señal contraria; aquí solo la pata corta con filtro de tendencia.",
+      "idea": "Vender en corto las caídas de BTC y ETH cuando hay tendencia y cubrir solo cuando el movimiento se da la vuelta.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            14
+          ],
+          [
+            "en_tendencia",
+            14,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            14
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "1 h: retroceso al VWAP aceptado por encima con vela de confirmación, objetivo 2R y paso a tablas (GlowVwap Anchored VWAP Pullback, blitz_algo, aproximado)",
+      "fuente": "blitz_algo, 'GlowVwap | Anchored VWAP Pullback Strategy' en TradingView (https://www.tradingview.com/script/Bvb4nAAT/): precio aceptado sobre un VWAP que sube y sin cruces repetidos, retroceso a la zona del VWAP y cierre de vuelta con vela de confirmación; objetivo 2R, stop a entrada en 1R y cierre si pierde el VWAP. La escalera reproduce el 1R/2R.",
+      "idea": "Comprar el retroceso al precio medio del día cuando el mercado ya lo ha aceptado como suelo y salir si lo pierde.",
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            20
+          ],
+          [
+            "en_tendencia",
+            24,
+            0.25
+          ],
+          [
+            "z_bajo",
+            10,
+            0.5
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            20
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.01,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y SOL en 1 h: rebote al VWAP rechazado por debajo con vela de confirmación, objetivo 2R (GlowVwap Anchored VWAP Pullback, blitz_algo, corto, aproximado)",
+      "fuente": "blitz_algo, 'GlowVwap | Anchored VWAP Pullback Strategy' en TradingView (https://www.tradingview.com/script/Bvb4nAAT/): modo 'Short Only' con la regla simétrica (precio aceptado bajo un VWAP que baja, rebote a la zona y cierre de vuelta abajo).",
+      "idea": "Vender en corto ETH y SOL cuando rebotan al precio medio del día y este les hace de techo.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            20
+          ],
+          [
+            "en_tendencia",
+            24,
+            0.25
+          ],
+          [
+            "z_bajo",
+            10,
+            0.5
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            20
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "escalera": 0.01,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Diario: cinta de medias simples de 10 a 60 ordenada al alza, salida cuando la de 10 pierde la de 30 (Babypips, Moving Average Ribbon)",
+      "fuente": "Babypips, 'What is a moving average ribbon?' (https://www.babypips.com/learn/forex/moving-average-ribbon): de seis a ocho medias simples cada 10 periodos (de 10 a 60); el orden de las medias marca la dirección y su separación la fuerza. Reglas de entrada y salida propias.",
+      "idea": "Estar comprado solo mientras todas las medias de 10 a 60 días están ordenadas de menor a mayor.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            10,
+            20
+          ],
+          [
+            "cruce_alcista",
+            20,
+            30
+          ],
+          [
+            "cruce_alcista",
+            30,
+            40
+          ],
+          [
+            "cruce_alcista",
+            40,
+            50
+          ],
+          [
+            "cruce_alcista",
+            50,
+            60
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            10,
+            30
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Diario: rebote tras una caída bajo la media de 20 con cierre al alza, mantenido 5 días (martillo de The Rogue Quant, aproximado)",
+      "fuente": "The Rogue Quant, 'I backtested another famous candlestick pattern' (https://roguequant.substack.com/p/i-backtested-another-famous-candlestick): martillo con el cierre anterior bajo la media de 20 días, compra en la vela siguiente y salida a las 5 velas (61 % de aciertos en el futuro del S&P 500). La mecha del martillo no se puede medir con las piezas permitidas: se aproxima con una caída de 3 días seguida de un cierre al alza.",
+      "idea": "Comprar el primer cierre al alza tras una caída en tendencia bajista corta y salir a los cinco días.",
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            20
+          ],
+          [
+            "impulso_baja",
+            3,
+            0.03
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            1.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Diario: giro de la nube de Ichimoku (Kumo twist) con el precio sobre ella (fskrypt, aproximado)",
+      "fuente": "fskrypt, 'Ichimoku Kumo Twist Strategy with Presets [Krypt]' en TradingView (https://in.tradingview.com/script/SDUJ54K4-Ichimoku-Kumo-Twist-Strategy-with-Presets-Krypt): el Kumo twist es el cruce de Senkou A ((Tenkan 9 + Kijun 26)/2) sobre Senkou B (punto medio de 52). Aproximado con la media de 20 sobre la de 52 y el precio sobre la de 52.",
+      "idea": "Comprar cuando la nube de Ichimoku cambia de color a alcista con el precio por encima y salir cuando vuelve a bajista.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            20,
+            52
+          ],
+          [
+            "sobre_media",
+            52
+          ],
+          [
+            "impulso_sube",
+            5,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            20,
+            52
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 4 h: fuerza de tendencia de Aroon (nuevos máximos seguidos sin mínimos nuevos) con stop móvil (Aroon Trend Strength, Tradingstrategyguides, aproximado)",
+      "fuente": "Tradingstrategyguides, 'AROON TREND STRENGTH STRATEGY' en TradingView (https://vn.tradingview.com/chart/EURUSD/hgdmB0i7-EURUSD-4H-AROON-TREND-STRENGTH-STRATEGY) y cryptohopper (https://www.cryptohopper.com/blog/how-to-measure-the-strength-of-a-crypto-trend-with-the-aroon-indicator-7932): Aroon Up cerca de 100 con Aroon Down cerca de 0 marca tendencia muy fuerte. Aproximado con un nuevo máximo de 25 velas tras subir un 10 % en ellas y en tendencia; salida con stop móvil o un mínimo de 25.",
+      "idea": "En SOL y XRP, sumarse solo a las tendencias de 4 h que marcan máximos una y otra vez sin hacer mínimos nuevos.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            25
+          ],
+          [
+            "impulso_sube",
+            25,
+            0.1
+          ],
+          [
+            "en_tendencia",
+            25,
+            0.4
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            25
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
     }
   ]
 }
