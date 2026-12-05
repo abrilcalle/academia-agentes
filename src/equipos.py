@@ -71,6 +71,16 @@ DINERO_USDC_VIVO = "2026-11-07"     # en el simulado en vivo ya hecho (hasta el 
 REPARTO_MEDIO = True                # el equipo reparte cada día la MEDIA de las partes de las 18 formas de repartir (PARAMS), en vez de
                                     # quedarse con la que mejor fue en 2024–25 (laboratorio 08/11/2026: con 2019–2023 más equipos cumplen fuera del
                                     # año de formación y caen menos). Las formas siguen sirviendo para buscar miembros distintos. False = como antes.
+BOLSA = True                        # BOLSA COMÚN (laboratorio 05/12/2026, pedido de Abril): nadie guarda reserva. Cuando un agente abre una
+                                    # operación (y la tendencia la deja), el equipo coge de la caja libre min(tope, riesgo / distancia al stop)
+                                    # de la cartera; la operación sale al cerrar el agente, si la tendencia la bloquea o, si no va ganando, a
+                                    # los BOLSA_PLAZO días (las que ganan siguen). 2018–23: podios que cumplen 167 → 196 de 360, 2022 1 → 29,
+                                    # 2023 18 → 25. False = reparto de antes (PARAMS + reserva).
+BOLSA_RIESGO = {1: 0.02, 2: 0.015, 3: 0.01}  # parte de la cartera que se arriesga por operación (regla del 1–2 %) según la prudencia
+BOLSA_PLAZO = 7                     # días máximos de una operación que no va ganando
+BOLSA_SIGUE_SI_GANA = True          # al llegar al plazo, si la operación va ganando, sigue hasta que el agente cierre o la tendencia la bloquee
+BOLSA_COSTE = 0.0008                # coste de entrar o salir antes que el agente (comisión + deslizamiento USDC)
+BOLSA_PARAMS = [dict(tope=c, rmult=r, bolsa=True) for c in (0.3, 0.45, 0.6) for r in (0.75, 1.0, 1.5)]
 BLOQUEADO = -1.0                    # valor de P para una operación a la que el equipo no da dinero (va contra la tendencia)
 
 
@@ -346,6 +356,8 @@ def simulate(R, E, P, G, prudencia, prm, cap0=100.0, L=None, fx=None, coste=None
     """Devuelve (curva de valor, reparto F[miembro, día]). El reparto de cada día se decide con el cierre anterior.
     fx: por día, cambio de 1 USDC en euros; el dinero que no se reparte espera en USDC y lo sigue (None = en euros).
     coste: coste por euro movido entre agentes (un número o uno por día; None = COSTE_REPARTO)."""
+    if prm.get("bolsa"):
+        return simulate_pool(R, E, P, G, prudencia, prm, cap0=cap0, L=L, fx=fx)
     n, T = R.shape
     coste = COSTE_REPARTO if coste is None else coste
     por_dia = np.ndim(coste) > 0
@@ -362,6 +374,65 @@ def simulate(R, E, P, G, prudencia, prm, cap0=100.0, L=None, fx=None, coste=None
         val[t] = v
         F[:, t] = f
         f_prev = f
+    return val, F
+
+
+def pool_state(n, cash):
+    return dict(st=np.zeros(n), age=np.zeros(n, int), done=np.zeros(n, bool), ent=np.zeros(n), cash=float(cash))
+
+
+def pool_step(S, p, e, g, l, prudencia, prm):
+    """Un día de la bolsa común con las señales del cierre anterior: salidas y entradas (modifica S)."""
+    st, age, done, ent = S["st"], S["age"], S["done"], S["ent"]
+    n = len(st)
+    for j in range(n):
+        if e[j] <= 0.05:
+            done[j] = False
+        if st[j] > 0:
+            cerro, bloq = e[j] <= 0.05, p[j] < 0
+            plazo = bool(BOLSA_PLAZO and age[j] >= BOLSA_PLAZO)
+            if plazo and BOLSA_SIGUE_SI_GANA and st[j] >= ent[j]:
+                plazo = False
+            if cerro or bloq or plazo:
+                S["cash"] += st[j] * (1 - (0.0 if cerro else BOLSA_COSTE))
+                st[j] = 0.0
+                age[j] = 0
+                if plazo and not cerro:
+                    done[j] = True
+    V = S["cash"] + st.sum()
+    cand = [j for j in range(n) if st[j] == 0 and e[j] > 0.05 and p[j] > 0 and not done[j]]
+    for j in sorted(cand, key=lambda j: -p[j] ** prudencia * max(g[j], 0)):
+        lj = l[j] if l is not None and l[j] > 0 else 0.05
+        x = min(min(prm.get("tope", 0.45), prm.get("rmult", 1.0) * BOLSA_RIESGO.get(prudencia, 0.015) / lj) * V, S["cash"])
+        if x < 0.01 * V:
+            break
+        S["cash"] -= x
+        st[j] = x * (1 - BOLSA_COSTE)
+        age[j] = 0
+        ent[j] = st[j]
+    return S
+
+
+def simulate_pool(R, E, P, G, prudencia, prm, cap0=100.0, L=None, fx=None, estado=None, previo=None):
+    """Bolsa común (ver BOLSA). Devuelve (curva, parte de la cartera en cada miembro); deja el estado final en simulate_pool.fin.
+    estado: estado de la bolsa al empezar (si no, todo en caja); previo: (P, E, G, L) del día anterior al primero, para decidir el día 0."""
+    n, T = R.shape
+    S = estado if estado is not None else pool_state(n, cap0)
+    val = np.empty(T)
+    F = np.zeros((n, T))
+    for t in range(T):
+        if t:
+            pool_step(S, P[:, t - 1], E[:, t - 1], G[:, t - 1], None if L is None else L[:, t - 1], prudencia, prm)
+        elif previo is not None:
+            pool_step(S, previo[0], previo[1], previo[2], previo[3], prudencia, prm)
+        V = S["cash"] + S["st"].sum()
+        F[:, t] = S["st"] / V if V > 0 else 0.0
+        S["st"] *= 1 + R[:, t]
+        S["age"][S["st"] > 0] += 1
+        if fx is not None:
+            S["cash"] *= 1 + float(fx[t])
+        val[t] = S["cash"] + S["st"].sum()
+    simulate_pool.fin = S
     return val, F
 
 
@@ -517,7 +588,7 @@ def build(ac, last_day, log=print):
     log(f"Equipos: {len(cands)} agentes ganan dinero en 2024–25 con las condiciones de hoy; se combinan los {len(chosen)} mejores y distintos.")
     teams = []
     for pr in PRUDENCIAS:
-        for prm in PARAMS:
+        for prm in (BOLSA_PARAMS if BOLSA else PARAMS):
             team, cur = [], -1e9
             if MIN_CORTOS:  # empieza con el agente en corto que mejor funciona en el equipo en 2022–25
                 best = None
@@ -546,8 +617,8 @@ def build(ac, last_day, log=print):
                 cur, team = add[0], team + [add[1]]
             if len(team) < MIN_MIEMBROS:
                 continue
-            prm_t = dict(prudencia=pr, medio=True) if REPARTO_MEDIO else dict(prm, prudencia=pr)
-            if REPARTO_MEDIO and any(sorted(t["team"]) == sorted(team) and t["prm"]["prudencia"] == pr for t in teams):
+            prm_t = dict(prudencia=pr, medio=True) if REPARTO_MEDIO and not BOLSA else dict(prm, prudencia=pr)
+            if REPARTO_MEDIO and not BOLSA and any(sorted(t["team"]) == sorted(team) and t["prm"]["prudencia"] == pr for t in teams):
                 continue  # con el reparto medio, los mismos miembros y prudencia dan el mismo equipo
             v1, _ = simulate(R[team, k0:k1], E[team, k0:k1], P[team, k0:k1], G[team, k0:k1], pr, prm_t, L=L[team, k0:k1], fx=FX[k0:k1], coste=coste_reparto(ac))
             v2, _ = simulate(R[team, k2:], E[team, k2:], P[team, k2:], G[team, k2:], pr, prm_t, L=L[team, k2:], fx=FX[k2:], coste=coste_reparto(ac))
@@ -614,7 +685,9 @@ def update(ac, log=print):
         teams.pop(k)
     cond = "usdc" if ac.cfg.get("cotizar_en_usdc") else "eur"
     if SELECCION_DESDE != P1[0] or MIN_CORTOS:
-        cond += "|2022+corto"  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
+        cond += "|2022+corto"
+    if BOLSA:
+        cond += "|bolsa"  # bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
     # se rehacen si no existen, el día 1 de cada mes, o si han cambiado las condiciones (por ejemplo, pasar a USDC)
     need = {t for t in TIPOS if t not in teams or not teams[t].get("periodos") or start.weekday() == 0
             or teams[t]["periodos"][-1].get("condiciones", "eur") != cond}
@@ -642,9 +715,15 @@ def update(ac, log=print):
             tm.update(track(ac, tm, last_day))
 
 
-def _now(mem, v, P, G, E, prm, L=None):
+def _now(mem, v, P, G, E, prm, L=None, estado=None):
     """Reparto de mañana (y para cada miembro, su probabilidad con el detalle de historial y máquina del tiempo)."""
-    fn = alloc(P, G, prm["prudencia"], prm, L)
+    if prm.get("bolsa"):
+        S = {k: (x.copy() if hasattr(x, "copy") else x) for k, x in (estado or pool_state(len(mem), v)).items()}
+        pool_step(S, P, E, G, L, prm["prudencia"], prm)
+        V = S["cash"] + S["st"].sum()
+        fn = S["st"] / V if V > 0 else np.zeros(len(mem))
+    else:
+        fn = alloc(P, G, prm["prudencia"], prm, L)
     return [dict(id=a["id"], name=a["name"], activo=a.get("activo", "BTC-EUR"), tf=a["tf"],
                  euros=round(v * float(fn[j]), 2), invertido=round(v * float(fn[j]) * float(E[j]), 2),
                  posicion=round(float(E[j]), 2), prob=round(max(float(P[j]), 0.0), 3), ganancia=round(float(G[j]), 4),
@@ -661,6 +740,7 @@ def track(ac, tm, last_day):
     v = cap0
     ahora = None
     contrib = {}
+    bolsa = {}  # bolsa común: id -> (euros, días, cortada, euros al entrar) que siguen de un periodo al siguiente
     for k, per in enumerate(tm["periodos"]):
         d0 = dt.date.fromisoformat(per["desde"])
         d1 = dt.date.fromisoformat(tm["periodos"][k + 1]["desde"]) - dt.timedelta(days=1) if k + 1 < len(tm["periodos"]) else last_day
@@ -668,16 +748,35 @@ def track(ac, tm, last_day):
         if not mem:
             continue
         prm = per["params"]
+        S0 = None
+        if prm.get("bolsa"):  # sigue lo que ya estaba en operaciones de miembros que continúan; lo demás vuelve a la caja
+            S0 = pool_state(len(mem), 0.0)
+            dentro = 0.0
+            for j, a in enumerate(mem):
+                if a["id"] in bolsa:
+                    S0["st"][j], S0["age"][j], S0["done"][j], S0["ent"][j] = bolsa[a["id"]]
+                    dentro += S0["st"][j]
+            fuera = sum(x[0] for i, x in bolsa.items() if i not in {a["id"] for a in mem})
+            S0["cash"] = v - dentro - fuera * BOLSA_COSTE
         if d1 < d0:  # el equipo empieza mañana: solo se calcula cómo repartirá el dinero
             if k == len(tm["periodos"]) - 1:
                 _, R0, E0, P0, G0, L0 = matrix(ac, mem, last_day.isoformat(), last_day)
                 _now.info = getattr(ac, "_tm_info", {})
-                ahora = _now(mem, v, P0[:, -1], G0[:, -1], E0[:, -1], prm, L0[:, -1])
+                ahora = _now(mem, v, P0[:, -1], G0[:, -1], E0[:, -1], prm, L0[:, -1], estado=S0)
             continue
         days, R, E, P, G, L = matrix(ac, mem, (d0 - dt.timedelta(days=1)).isoformat(), d1)
-        val, F = simulate(R[:, 1:], E[:, 1:], P[:, 1:], G[:, 1:], prm["prudencia"], prm, cap0=v, L=L[:, 1:],
-                          fx=fx_returns(ac, days, DINERO_USDC_VIVO)[1:],
-                          coste=np.array([COSTE_REPARTO if d < _CV else coste_reparto(ac) for d in days[1:]]))
+        if prm.get("bolsa"):
+            val, F = simulate_pool(R[:, 1:], E[:, 1:], P[:, 1:], G[:, 1:], prm["prudencia"], prm, L=L[:, 1:],
+                                   fx=fx_returns(ac, days, DINERO_USDC_VIVO)[1:], estado=S0,
+                                   previo=(P[:, 0], E[:, 0], G[:, 0], L[:, 0]))
+            Sf = simulate_pool.fin
+            bolsa = {a["id"]: (float(Sf["st"][j]), int(Sf["age"][j]), bool(Sf["done"][j]), float(Sf["ent"][j]))
+                     for j, a in enumerate(mem) if Sf["st"][j] > 0 or Sf["done"][j]}
+        else:
+            bolsa = {}
+            val, F = simulate(R[:, 1:], E[:, 1:], P[:, 1:], G[:, 1:], prm["prudencia"], prm, cap0=v, L=L[:, 1:],
+                              fx=fx_returns(ac, days, DINERO_USDC_VIVO)[1:],
+                              coste=np.array([COSTE_REPARTO if d < _CV else coste_reparto(ac) for d in days[1:]]))
         days_all += days[1:]
         vals += [float(x) for x in val]
         if len(val):
@@ -687,7 +786,8 @@ def track(ac, tm, last_day):
             v = float(val[-1])
         if k == len(tm["periodos"]) - 1:
             _now.info = getattr(ac, "_tm_info", {})
-            ahora = _now(mem, v, P[:, -1], G[:, -1], E[:, -1], prm, L[:, -1])
+            ahora = _now(mem, v, P[:, -1], G[:, -1], E[:, -1], prm, L[:, -1],
+                         estado=simulate_pool.fin if prm.get("bolsa") else None)
     s = stats(days_all, np.array(vals), cap0)
     wk = []
     if vals:

@@ -2,7 +2,9 @@
 # operación (y el filtro de tendencia la deja), coge de la caja libre una parte = riesgo del equipo / distancia al stop,
 # con un tope por operación; la mantiene hasta que el agente cierra, el filtro la bloquea o pasa el plazo máximo
 # (MAXD días); entonces lo que haya (con ganancia o pérdida) vuelve a la caja. La caja espera en USDC.
-import numpy as np
+import numpy as np, os
+KEEPW = os.environ.get('KEEPW', '')   # '' = plazo para todas; x = el plazo solo corta si la ganancia es < x
+HARD = int(os.environ.get('HARD', '0'))  # plazo duro aunque gane (0 = sin)
 RIESGO = {1: 0.02, 2: 0.015, 3: 0.01}   # % de la cartera que se arriesga por operación (1–2 %, Britannica/Binance)
 COSTE = 0.0008
 
@@ -11,7 +13,8 @@ def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=1
     cap = prm.get("tope", 0.25); rm = prm.get("rmult", 1.0)
     st = np.zeros(n)          # euros que el equipo tiene en la operación de cada agente
     age = np.zeros(n, int)    # días que lleva
-    done = np.zeros(n, bool)  # operación ya cortada por plazo: no se vuelve a entrar hasta que el agente cierre
+    done = np.zeros(n, bool)
+    ent = np.zeros(n)  # operación ya cortada por plazo: no se vuelve a entrar hasta que el agente cierre
     cash = cap0
     val = np.empty(T)
     for t in range(T):
@@ -23,6 +26,8 @@ def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=1
                     done[j] = False
                 if st[j] > 0:
                     cerro, bloq, plazo = e[j] <= 0.05, p[j] < 0, bool(maxd and age[j] >= maxd)
+                    if plazo and KEEPW != '' and st[j] >= ent[j] * (1 + float(KEEPW)) and not (HARD and age[j] >= HARD):
+                        plazo = False
                     if cerro or bloq or plazo:
                         cash += st[j] * (1 - (0.0 if cerro else COSTE)); st[j] = 0.0; age[j] = 0
                         if plazo and not cerro:
@@ -35,7 +40,7 @@ def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=1
                 want = min(cap, rm * RIESGO[pr] / lj) * V
                 x = min(want, cash)
                 if x < 0.01 * V: break
-                cash -= x; st[j] = x * (1 - COSTE); age[j] = 0
+                cash -= x; st[j] = x * (1 - COSTE); age[j] = 0; ent[j] = st[j]
         st *= 1 + R[:, t]
         age[st > 0] += 1
         if fx is not None: cash *= 1 + fx[t]
