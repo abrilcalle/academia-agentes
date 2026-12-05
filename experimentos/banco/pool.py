@@ -1,0 +1,46 @@
+# Banco (05/12/2026, pedido de Abril): BOLSA COMÚN del equipo. Nadie guarda reserva. Cuando un agente abre una
+# operación (y el filtro de tendencia la deja), coge de la caja libre una parte = riesgo del equipo / distancia al stop,
+# con un tope por operación; la mantiene hasta que el agente cierra, el filtro la bloquea o pasa el plazo máximo
+# (MAXD días); entonces lo que haya (con ganancia o pérdida) vuelve a la caja. La caja espera en USDC.
+import numpy as np
+RIESGO = {1: 0.02, 2: 0.015, 3: 0.01}   # % de la cartera que se arriesga por operación (1–2 %, Britannica/Binance)
+COSTE = 0.0008
+
+def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=100.0):
+    n, T = R.shape
+    cap = prm.get("tope", 0.25); rm = prm.get("rmult", 1.0)
+    st = np.zeros(n)          # euros que el equipo tiene en la operación de cada agente
+    age = np.zeros(n, int)    # días que lleva
+    done = np.zeros(n, bool)  # operación ya cortada por plazo: no se vuelve a entrar hasta que el agente cierre
+    cash = cap0
+    val = np.empty(T)
+    for t in range(T):
+        if t:
+            p, e = P[:, t - 1], E[:, t - 1]
+            # 1) salidas: el agente cerró, la tendencia la bloquea o se pasó el plazo
+            for j in range(n):
+                if e[j] <= 0.05:
+                    done[j] = False
+                if st[j] > 0:
+                    cerro, bloq, plazo = e[j] <= 0.05, p[j] < 0, bool(maxd and age[j] >= maxd)
+                    if cerro or bloq or plazo:
+                        cash += st[j] * (1 - (0.0 if cerro else COSTE)); st[j] = 0.0; age[j] = 0
+                        if plazo and not cerro:
+                            done[j] = True
+            # 2) entradas: operaciones abiertas con probabilidad suficiente, las más seguras primero
+            V = cash + st.sum()
+            cand = [j for j in range(n) if st[j] == 0 and e[j] > 0.05 and p[j] > pmin and not done[j]]
+            for j in sorted(cand, key=lambda j: -p[j] ** pr * max(G[j, t - 1], 0)):
+                lj = L[j, t - 1] if L is not None and L[j, t - 1] > 0 else 0.05
+                want = min(cap, rm * RIESGO[pr] / lj) * V
+                x = min(want, cash)
+                if x < 0.01 * V: break
+                cash -= x; st[j] = x * (1 - COSTE); age[j] = 0
+        st *= 1 + R[:, t]
+        age[st > 0] += 1
+        if fx is not None: cash *= 1 + fx[t]
+        val[t] = cash + st.sum()
+    return val, None
+import os
+_T = [float(x) for x in os.environ.get("TOPES", "0.15,0.25,0.35").split(",")]
+PARAMS = [dict(tope=c, rmult=r) for c in _T for r in (0.75, 1.0, 1.5)]
