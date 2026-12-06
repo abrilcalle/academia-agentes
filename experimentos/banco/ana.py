@@ -5,7 +5,7 @@ goal = dict(semanas_en_verde_pct=50, ganancia_minima_anual_pct=10, caida_maxima_
 ok = lambda s: not eq.fails(s, goal)
 YRS=[2018,2019,2020,2021,2022,2023]
 
-INFO = pickle.load(open("mat18.pkl","rb"))["info"]
+INFO = pickle.load(open(__import__("os").environ.get("MAT","mat18.pkl"),"rb"))["info"]
 from m3x_pod import podio
 for v in sys.argv[1:]:
     T = pickle.load(open(f"teams_{v}.pkl","rb"))
