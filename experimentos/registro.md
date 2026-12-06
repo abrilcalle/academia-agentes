@@ -1938,3 +1938,19 @@ Regla: se ajusta solo con entreno (2018–21) y validación (2022–23); 2026 y 
 - **Conclusión: no se integra nada.** Ninguna regla con el entreno elige cortos que ganen en 2022–23; abrir la fábrica de gemelos a los suspendidos o aprobar con 2018–21 daría más cortos, pero no mejores (en BTC, peores). Que un corto gane depende del año (régimen), no de que el agente sea bueno; el filtro de tendencia del equipo + 1 corto (lo que ya hay) es lo que aprovecha eso. **Aviso honesto:** los 7 cortos actuales se aprobaron con 2022–23 y en 2018 casi no ganaron; su buen simulado de nov. 2026 es real pero hay que tomarlo con cautela.
 - **Juez 2026:** no se miró.
 - **Para próximas vueltas:** probado ya "gemelos en corto de todos los examinados con puerta de entreno 0/10/30 %" y "corto tonto bajo media 50/100/200". No repetir. Para mejorar los cortos haría falta un dato nuevo que avise de las caídas (fases 1–5 no lo encontraron); la siguiente prueba debería ir por el lado largo o por la idea de internet de mañana.
+
+## 2026-12-06 21:05 (hora de Madrid) — Bolsa común: ¿entrar solo en las operaciones con probabilidad alta (umbral mínimo)?
+- **Comprobación técnica:** state del 06/12 sin incidencias; la ejecución de anoche se actualizó. Nada que arreglar.
+- **Hipótesis (encaja con "solo operaciones con más probabilidad de éxito que de fracaso" de `direccion.md`):** hoy la bolsa entra en cualquier operación abierta con probabilidad > 0 (ordenadas de más a menos segura). Si solo entrara cuando la probabilidad del agente supera un umbral (0,3–0,6; la mediana de las operaciones abiertas es 0,52), el dinero iría a las mejores y habría más caja para ellas. Nunca probado (el parámetro `PMIN` existía en `pool.py` pero no se había medido).
+- **Qué probé (`m1side.py` → `mat18.pkl`, 664 agentes; `m2pool.py` con MAXD=7 KEEPW=0 TOPES=0.30,0.45,0.60 MC=1 = la bolsa integrada, y `PMIN` = 0 / 0,3 / 0,4 / 0,45 / 0,5 / 0,6; `ana.py`):** el umbral se aplica al formar el equipo y al juzgarlo. Formar con un año, podio con otro, juzgar en un tercero (2018–23, 360 equipos).
+- **Datos:** 2018–21 entreno, 2022–23 validación (cortado el 01/01/2024). 2026 no se miró.
+- **Resultado (podio que cumple por año 2018/19/20/21/22/23 = total; rentabilidad media del podio 2021 / 2022 / 2023):**
+  - **0 (actual): 23/43/28/50/30/23 = 197** (+48 % / +12 % / +7 %).
+  - 0,3: 17/49/27/47/**22**/26 = 188 (+47 / +11 / +9 %).
+  - 0,4: 24/35/33/49/**33/28** = 202 (+37 / +11 / +11 %).
+  - 0,45: 18/34/39/48/**30/28** = 197 (+35 / +9 / +11 %).
+  - 0,5: 13/28/39/44/**29/16** = 169 (+34 / +9 / +6 %).
+  - 0,6: 5/22/31/42/**16/23** = 139 (+29 / +4 / +14 %).
+- **Conclusión: no se integra.** Solo 0,4 mejora un poco los dos años de validación a la vez (2022 30 → 33, 2023 23 → 28), pero sus vecinos no (0,3 empeora 2022 a 22; 0,45 deja 2022 igual; 0,5 hunde 2023 a 16): es un pico aislado dentro del ruido, no una mejora estable. Además todos los umbrales recortan la rentabilidad de los años de subida (2021 +48 % → +29–37 %) y en el entreno 2018–21 ninguno gana a 0 (144 frente a 141 o menos). La probabilidad de cada agente ya ordena quién coge dinero primero; cortar por debajo de un umbral no añade nada.
+- **Juez 2026:** no se miró.
+- **Para próximas vueltas:** probado ya "umbral mínimo de probabilidad PMIN 0,3–0,6 en la bolsa común". No repetir. Siguiente: la idea de internet de la vuelta de las 10:00 si trae algo nuevo; si no, agentes de horizonte más largo o nuevos tipos de agente (lado largo).
