@@ -50091,6 +50091,1026 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "Eficiencia de Kaufman positiva con ruptura de 10 velas y stop móvil (Kaufman's ER Strategy, KL, aproximado)",
+      "fuente": "'Kaufman's Efficiency Ratio Strategy [KL]' en TradingView (https://tradingview.com/script/WRhJ1RJb-Kaufman-s-Efficiency-Ratio-Strategy-KL): entra con la eficiencia de Kaufman positiva, stop inicial en el mínimo reciente que sube con el ATR y salidas por tercios en 1R, 2R y 3R.",
+      "idea": "Comprar solo cuando la eficiencia de Kaufman marca una subida limpia y el precio rompe su máximo reciente, dejando correr con stop móvil.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.35
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.0
+          ],
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: eficiencia de Kaufman en caída limpia con pérdida del mínimo de 10 velas (Kaufman's ER Strategy, KL, corto, aproximado)",
+      "fuente": "'Kaufman's Efficiency Ratio Strategy [KL]' en TradingView (https://tradingview.com/script/WRhJ1RJb-Kaufman-s-Efficiency-Ratio-Strategy-KL): entra con la eficiencia de Kaufman positiva, stop inicial en el mínimo reciente que sube con el ATR y salidas por tercios en 1R, 2R y 3R. Versión en corto que el script permite activar.",
+      "idea": "En las altcoins, vender en corto cuando la caída es limpia según la eficiencia de Kaufman y pierde su mínimo reciente.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.35
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.0
+          ],
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH: fuerza de tendencia de Kaufman de 60 sobre la EMA 20 con salida al bajar de 40 (Kaufman Trend Strategy, PakunFX, aproximado)",
+      "fuente": "PakunFX, 'Kaufman Trend Strategy' en TradingView (https://www.tradingview.com/script/mCRiQSnx-Kaufman-Trend-Strategy): entra con fuerza de tendencia de 60 o más y el precio sobre la media de Kaufman; sale cuando la tendencia se debilita (umbral 40), stop con ATR 14 y mínimos de 10 velas.",
+      "idea": "Entrar cuando la tendencia es fuerte y el precio está sobre la media adaptativa, y salir en cuanto la fuerza de la tendencia se apaga.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            14,
+            0.6
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "mercado_lateral",
+            14,
+            0.4
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL y XRP: fuerza de tendencia bajista de Kaufman de 60 bajo la EMA 20 (Kaufman Trend Strategy, PakunFX, corto, aproximado)",
+      "fuente": "PakunFX, 'Kaufman Trend Strategy' en TradingView (https://www.tradingview.com/script/mCRiQSnx-Kaufman-Trend-Strategy): entra con fuerza de tendencia de 60 o más y el precio sobre la media de Kaufman; sale cuando la tendencia se debilita (umbral 40), stop con ATR 14 y mínimos de 10 velas.",
+      "idea": "En SOL y XRP, vender en corto cuando la caída es fuerte y el precio está bajo la media adaptativa, y cubrir cuando la fuerza baja de 40.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            14,
+            0.6
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "mercado_lateral",
+            14,
+            0.4
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC: giro del vigor relativo (RVI) al alza con medias de volumen 10/30 alcistas (RVI Crossover Strategy, Kopottaja, aproximado)",
+      "fuente": "Kopottaja, 'RVI Crossover Strategy' en TradingView (https://in.tradingview.com/script/pVIXdQIF-RVI-Crossover-Strategy-Kopottaja): compra cuando el Relative Vigor Index cruza sobre su señal con las medias ponderadas por volumen rápida y lenta confirmando la tendencia; sale con el cruce contrario. Aproximado con el MACD en lugar del RVI, medias de 10 y 30 y volumen por encima de lo normal.",
+      "idea": "En BTC, comprar cuando el vigor de las velas gira al alza con la tendencia de las medias a favor y volumen, y salir cuando el vigor se gira.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "cruce_alcista",
+            10,
+            30
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.005
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario: corto bajo la EMA de 150 días con caída anual (Valeyre, Breaking the Trend, corto)",
+      "fuente": "Sebastien Valeyre, 'Breaking the Trend: How to Avoid Cherry-Picked Signals' (arXiv 2504.10914, https://arxiv.org/html/2504.10914v3): una sola EMA de 150 días basta para captar la tendencia de los CTA; las cestas de indicadores complejas no aportan y arriesgan sobreajuste. Versión en corto para mercados bajistas.",
+      "idea": "En las altcoins, mantenerse en corto mientras el precio sigue bajo su EMA de 150 días y por debajo de hace 150 días.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            150
+          ],
+          [
+            "impulso_sube",
+            150,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            150
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH diario: medias de 20 y 80 sobre la de 400 (combinación tipo MACD de Valeyre, aproximado)",
+      "fuente": "Sebastien Valeyre, 'Breaking the Trend: How to Avoid Cherry-Picked Signals' (arXiv 2504.10914, https://arxiv.org/html/2504.10914v3): una sola EMA de 150 días basta para captar la tendencia de los CTA; las cestas de indicadores complejas no aportan y arriesgan sobreajuste. El artículo compara la EMA única con una combinación de tres medias de 20, 80 y 400 días; aproximado con medias simples.",
+      "idea": "Seguir la tendencia lenta cuando la media de 20 está sobre la de 80 y el precio sobre la de 400, y salir al perder el cruce.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            20,
+            80
+          ],
+          [
+            "sobre_media",
+            400
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            20,
+            80
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP: bandera bajista tras caer un 12 % con volumen bajo la media de 100 (Phantom Learn, corto, aproximado)",
+      "fuente": "Phantom Learn, 'Bear flag pattern explained' (https://phantom.com/learn/crypto-101/bear-flag-pattern): mástil de caída fuerte, rebote corto que recupera menos de la mitad, venta al cerrar bajo el soporte de la bandera con más volumen; objetivo = altura del mástil.",
+      "idea": "En SOL y XRP, vender en corto la ruptura de una bandera bajista corta con volumen, con objetivo igual a la caída del mástil.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            12,
+            0.12
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: bandera bajista rota con 1,5 veces el volumen y cierre en sobreventa (Cointelegraph, corto, aproximado)",
+      "fuente": "Cointelegraph, 'How to trade bull and bear flag patterns' (https://cointelegraph.com/news/how-to-trade-bull-and-bear-flag-patterns): la ruptura de la bandera debe llegar con volumen creciente; sin volumen suele ser una trampa. Objetivo = altura del mástil.",
+      "idea": "En ETH, vender en corto la pérdida de una bandera bajista solo si llega con volumen, y cubrir al llegar a sobreventa o al objetivo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            30,
+            0.1
+          ],
+          [
+            "ruptura_volumen",
+            10,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC: bandera alcista de 25 velas rota con 1,5 veces el volumen (Cointelegraph, aproximado)",
+      "fuente": "Cointelegraph, 'How to trade bull and bear flag patterns' (https://cointelegraph.com/news/how-to-trade-bull-and-bear-flag-patterns): la ruptura de la bandera debe llegar con volumen creciente; sin volumen suele ser una trampa. Objetivo = altura del mástil.",
+      "idea": "En BTC, comprar la ruptura de una bandera alcista solo cuando llega con volumen claro, con objetivo igual al mástil.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            25,
+            0.15
+          ],
+          [
+            "ruptura_volumen",
+            25,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            15
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Retroceso ConnorsRSI: RSI(3) bajo 10 tras caer un 6 % en tendencia limpia (Connors, aproximado)",
+      "fuente": "Connors Research, 'ConnorsRSI Pullbacks Guidebook' (https://c.mql5.com/forextsd/forum/119/connorsrsi-pullbacks-guidebook.pdf): ADX(10) sobre 30, caída fuerte del día, ConnorsRSI(3,2,100) bajo 5-15 y salida al superar 50-80. Aproximado con RSI(3) y la eficiencia de Kaufman en lugar del ADX.",
+      "idea": "Comprar una caída brusca de un día dentro de un mercado con tendencia fuerte cuando el RSI corto está en sobreventa extrema, y vender al rebotar.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            3,
+            10
+          ],
+          [
+            "impulso_baja",
+            1,
+            0.06
+          ],
+          [
+            "en_tendencia",
+            10,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            70
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC y ETH: retroceso ConnorsRSI al revés tras subir un 6 % en un día (Connors, corto, aproximado)",
+      "fuente": "Connors Research, 'ConnorsRSI Pullbacks Guidebook' (https://c.mql5.com/forextsd/forum/119/connorsrsi-pullbacks-guidebook.pdf): ADX(10) sobre 30, caída fuerte del día, ConnorsRSI(3,2,100) bajo 5-15 y salida al superar 50-80. Aproximado con RSI(3) y la eficiencia de Kaufman en lugar del ADX. Versión en corto (sobrecompra extrema tras un salto).",
+      "idea": "Vender en corto un salto brusco de un día cuando el RSI corto está en sobrecompra extrema y cubrir al relajarse.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            3,
+            10
+          ],
+          [
+            "impulso_baja",
+            1,
+            0.06
+          ],
+          [
+            "en_tendencia",
+            10,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            70
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP: vela de rango amplio a la baja con RSI(3) bajo 20 y salida en 80 (Wide Range Bar, eemani123, aproximado)",
+      "fuente": "eemani123, 'Wide Range Bar pattern and Strategy' en TradingView (https://in.tradingview.com/chart/QQQ/zXTAvGhu-Wide-Range-Bar-pattern-and-Strategy): vela de rango amplio en las últimas 5, RSI(3) bajo 20, entrada en la siguiente vela verde y salida con RSI(3) en 80; stop del 5 %.",
+      "idea": "En SOL y XRP, comprar tras una vela bajista muy amplia que deja el RSI corto en sobreventa y vender cuando el RSI corto llega a 80.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            1,
+            0.07
+          ],
+          [
+            "rsi_bajo",
+            3,
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            80
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH: vela de rango amplio al alza con RSI(3) sobre 80 (Wide Range Bar, eemani123, corto, aproximado)",
+      "fuente": "eemani123, 'Wide Range Bar pattern and Strategy' en TradingView (https://in.tradingview.com/chart/QQQ/zXTAvGhu-Wide-Range-Bar-pattern-and-Strategy): vela de rango amplio en las últimas 5, RSI(3) bajo 20, entrada en la siguiente vela verde y salida con RSI(3) en 80; stop del 5 %. Versión en corto.",
+      "idea": "En ETH, vender en corto tras una vela alcista muy amplia que deja el RSI corto en sobrecompra y cubrir cuando el RSI corto baja a 20.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            1,
+            0.07
+          ],
+          [
+            "rsi_bajo",
+            3,
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            80
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Cruce sobre la banda superior de medias de 30 velas en tendencia con escalera (Moving Average Band Strategy, ravi_matrix, aproximado)",
+      "fuente": "ravi_matrix, 'Moving Average Band Strategy' en TradingView (https://in.tradingview.com/script/wwi02rpz-Moving-Average-Band-Strategy): compra al cruzar sobre la banda superior (media de máximos), stop en la banda inferior y salida al cruce contrario. Aproximado con el precio 1 desviación sobre su media.",
+      "idea": "Comprar cuando el precio sale por encima de la banda de medias en un mercado con tendencia y subir stop y objetivo por escalones.",
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            30,
+            1.0
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.03
+      }
+    },
+    {
+      "nombre": "BTC y ETH: cruce bajo la banda inferior de medias de 30 velas con escalera (Moving Average Band Strategy, ravi_matrix, corto, aproximado)",
+      "fuente": "ravi_matrix, 'Moving Average Band Strategy' en TradingView (https://in.tradingview.com/script/wwi02rpz-Moving-Average-Band-Strategy): compra al cruzar sobre la banda superior (media de máximos), stop en la banda inferior y salida al cruce contrario. Aproximado con el precio 1 desviación sobre su media. Versión en corto.",
+      "idea": "Vender en corto cuando el precio sale por debajo de la banda de medias en un mercado con tendencia y bajar stop y objetivo por escalones.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            30,
+            1.0
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.03,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Ease of Movement bajo cero en un retroceso dentro de la tendencia (Trading Setups Review, aproximado)",
+      "fuente": "Trading Setups Review, 'Ease of Movement Trading Strategy' (https://tradingsetupsreview.com/ease-movement-trading-strategy): en tendencia alcista, esperar a que el Ease of Movement (14) caiga bajo cero en un retroceso y comprar al reanudarse la subida. Aproximado con una caída corta dentro de la tendencia.",
+      "idea": "Comprar el retroceso corto de una tendencia alcista limpia y vender al marcar un nuevo máximo de 20 velas.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            5,
+            0.03
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "en_tendencia",
+            50,
+            0.2
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 15,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP: Ease of Movement sobre cero en un rebote dentro de la tendencia bajista (Trading Setups Review, corto, aproximado)",
+      "fuente": "Trading Setups Review, 'Ease of Movement Trading Strategy' (https://tradingsetupsreview.com/ease-movement-trading-strategy): en tendencia alcista, esperar a que el Ease of Movement (14) caiga bajo cero en un retroceso y comprar al reanudarse la subida. Aproximado con una caída corta dentro de la tendencia. Versión en corto que el propio artículo describe.",
+      "idea": "En XRP, vender en corto el rebote corto de una tendencia bajista limpia y cubrir al marcar un nuevo mínimo de 20 velas.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            5,
+            0.03
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "en_tendencia",
+            50,
+            0.2
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 15,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "RSI de 100 velas sobre 55 con MACD positivo y salida bajo 45 (Crypto RSI with RVI, exlux, aproximado)",
+      "fuente": "exlux, 'Crypto RSI with RVI Strategy' en TradingView (https://www.tradingview.com/script/8kfq4fEF-Crypto-RSI-with-RVI-Strategy): RSI muy largo (100-200) que cruza su nivel alto con el RVI en zona de compra; salida cuando el RSI cae bajo el nivel bajo; stop del 5-10 %. Aproximado con RSI(100) y el MACD en lugar del RVI.",
+      "idea": "Usar un RSI muy largo como filtro de tendencia: entrar cuando supera 55 con impulso a favor y salir cuando cae de 45.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_alto",
+            100,
+            55
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_bajo",
+            100,
+            45
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP: RSI de 100 velas bajo 45 con MACD negativo (Crypto RSI with RVI, exlux, corto, aproximado)",
+      "fuente": "exlux, 'Crypto RSI with RVI Strategy' en TradingView (https://www.tradingview.com/script/8kfq4fEF-Crypto-RSI-with-RVI-Strategy): RSI muy largo (100-200) que cruza su nivel alto con el RVI en zona de compra; salida cuando el RSI cae bajo el nivel bajo; stop del 5-10 %. Aproximado con RSI(100) y el MACD en lugar del RVI. Versión en corto.",
+      "idea": "En SOL y XRP, mantenerse en corto mientras el RSI muy largo esté bajo 45 con impulso bajista, y cubrir cuando suba de 55.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_alto",
+            100,
+            55
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_bajo",
+            100,
+            45
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Compradores al mando: delta de compras positivo de 14 velas sobre la media de 50 (Balance of Power, TrendSpider, aproximado)",
+      "fuente": "TrendSpider, 'Balance of Power: a comprehensive guide' (https://trendspider.com/learning-center/balance-of-power-a-comprehensive-guide-for-traders-and-investors/): el Balance of Power positivo con el precio sobre su media indica compradores al mando. Aproximado con el delta de compras agresivas (flujo de órdenes).",
+      "idea": "Comprar cuando las compras agresivas dominan las últimas velas con el precio sobre su media, y salir cuando dominan las ventas.",
+      "regla": {
+        "entry": [
+          [
+            "delta_compra",
+            14,
+            0.03
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "delta_venta",
+            14,
+            0.03
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH y SOL: vendedores al mando con delta de ventas de 14 velas bajo la media de 50 (Balance of Power, TrendSpider, corto, aproximado)",
+      "fuente": "TrendSpider, 'Balance of Power: a comprehensive guide' (https://trendspider.com/learning-center/balance-of-power-a-comprehensive-guide-for-traders-and-investors/): el Balance of Power positivo con el precio sobre su media indica compradores al mando. Aproximado con el delta de compras agresivas (flujo de órdenes). Versión en corto (Sellers in Control).",
+      "idea": "En ETH y SOL, vender en corto cuando las ventas agresivas dominan con el precio bajo su media, y cubrir cuando vuelven las compras.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "delta_compra",
+            14,
+            0.03
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "delta_venta",
+            14,
+            0.03
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 1 h: Chandelier de 22 velas sobre la EMA 50 con medias 20/50 alcistas (ETH EMA Chandelier Trend Rider Lite, aproximado)",
+      "fuente": "mohsen_khezri_eco, 'ETH EMA Chandelier Trend Rider Lite' en TradingView (https://it.tradingview.com/script/FRD0vKNB-ETH-EMA-Chandelier-Trend-Rider-Lite/): régimen de tendencia por EMAs y entrada por Chandelier en ETH en 1 h. Parámetros no publicados; aproximado con EMA 50, medias 20/50 y máximo de 22 velas.",
+      "idea": "En ETH, sumarse a la tendencia horaria al romper el máximo de 22 velas con las medias alineadas y salir al perder el mínimo de 22.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            22
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "cruce_alcista",
+            20,
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            22
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y SOL: la EMA 21 gira al alza con máximo de 3 velas y objetivo de 2 ATR (EMA Color Flip, CoinCaveIdeas, aproximado)",
+      "fuente": "CoinCaveIdeas, 'EMA Color Flip Strategy + ATR Risk Boxes' en TradingView (https://in.tradingview.com/script/6sKmJaOg-EMA-Color-Flip-Strategy-ATR-Risk-Boxes): entra cuando la EMA cambia de color (gira al alza) en ETH y SOL, con stop y objetivo por ATR. Aproximado con la EMA 21 y un máximo de 3 velas.",
+      "idea": "En ETH y SOL, comprar cuando la EMA cambia de color a alcista y el precio confirma con un máximo corto, con stop y objetivo cercanos.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            21
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.0
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL y XRP diario: rotación de alta beta tras subir un 20 % en 40 días con entrada escalonada (MomentumX, aproximado)",
+      "fuente": "MomentumX, 'Altcoins Alpha: The High-Beta Rotation' (https://momentumx.featurebase.app/help/articles/5696482-altcoins-alpha-the-high-beta-rotation): altcoins líquidas en gráficos de 2-3 días, entrada escalonada 40/40/20, stop del 15-20 % y salida con la señal contraria. Aproximado con impulso y eficiencia en diario.",
+      "idea": "En SOL y XRP, sumarse a las tendencias diarias fuertes con entrada escalonada y stop amplio, y salir cuando el impulso se gira con fuerza.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            40,
+            0.2
+          ],
+          [
+            "en_tendencia",
+            40,
+            0.3
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            20,
+            0.15
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.1,
+        "shrink": false,
+        "salida_siempre": true
+      }
     }
   ]
 }
