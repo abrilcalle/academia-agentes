@@ -1977,3 +1977,19 @@ Regla: se ajusta solo con entreno (2018–21) y validación (2022–23); 2026 y 
 - **Conclusión: no se integra.** Más dinero al corto sube la rentabilidad de 2022 (+12 → +15–18 %), pero **empeora 2018, el otro año bajista** (27 → 20–25 podios, +8 → +5 %), los años de subida 2019–20 y el total; 2023 no cambia. Y 2022 no es una medida limpia para los cortos: los 7 cortos aprobados se aprobaron con 2022–23. Que solo mejore en ese año (y no de forma ordenada: ×1,5 y ×2 no mejoran 2022, ×3 sí) es la señal de sobreajuste que vimos ayer. El tamaño actual del corto se queda.
 - **Juez 2026:** no se miró.
 - **Para próximas vueltas:** probado ya "riesgo y tope ×1,5/×2/×3 para las operaciones en corto en la bolsa". No repetir. Nota del banco: con 675 agentes el actual da 185 (no 197); comparar siempre contra la base rehecha el mismo día. Siguiente: agentes de horizonte más largo o nuevos tipos de agente del lado largo.
+
+## 2026-12-07 15:05 (hora de Madrid) — Bolsa común: ¿equipos más grandes (hasta 8–10 agentes) o con 3 agentes por mercado?
+- **Comprobación técnica:** sin cambios desde la vuelta de las 10:00 (ejecución de anoche actualizada, sin incidencias). Nada que arreglar.
+- **Hipótesis:** con la bolsa común nadie guarda reserva, así que el dinero solo trabaja si algún miembro tiene una operación abierta. Con más miembros (hasta 8 o 10 en vez de 6) o más por mercado (3 en vez de 2) habría más operaciones donde poner la caja (hoy los equipos están a 0 € en juego). `MAX_MIEMBROS` no se había probado nunca y `MAX_POR_ACTIVO = 2` se eligió antes de la bolsa.
+- **Qué probé (`m1side.py` → `mat18.pkl` rehecho, 675 agentes; `m2pool.py` con `MAXM` y `CAPA` nuevos, `run_size.sh`; `ana.py`):** bolsa integrada (plazo 7, las que ganan siguen, topes 30/45/60 %, 1 corto). Máximo de miembros / por mercado: 6/2 (actual), 4/2, 8/2, 6/3, 8/3, 10/3. Formar con un año, podio con otro, juzgar en un tercero (2018–23, 360 equipos).
+- **Datos:** 2018–21 entreno, 2022–23 validación (cortado el 01/01/2024). 2026 no se miró.
+- **Resultado (podio que cumple 2018/19/20/21/22/23 = total; rentabilidad media del podio 2018 / 2022 / 2023; tamaño medio):**
+  - **6/2 (actual): 27/37/29/47/19/26 = 185** (+8 / +12 / +8 %; 5,5 miembros).
+  - 8/2: 26/35/34/47/20/22 = 184 (+7 / +12 / +7 %; 5,9) — casi idéntico: con 2 por mercado y 4 mercados casi nunca pasa de 6.
+  - 8/3: 14/36/20/48/14/30 = 162 (+4 / +12 / +15 %; 7,1).
+  - 10/3: 14/36/24/49/14/27 = 164 (+5 / +12 / +13 %; 7,7).
+  - 6/3: 9/36/13/51/15/26 = 150 (+3 / +11 / +18 %).
+  - 4/2: 5/27/19/49/19/29 = 148 (+3 / +10 / +11 %).
+- **Conclusión: no se integra.** Con 3 por mercado el equipo gana más en los años de subida y en 2023 (+8 → +13–18 %), pero cumple muchas menos veces en 2018 y 2022 (los dos años bajistas: 27 → 9–14 y 19 → 14–15) y en 2020, con algo más de caída: se carga de agentes del mismo mercado que caen juntos. Subir el máximo a 8 con 2 por mercado no cambia nada; bajar a 4 empeora. El tamaño actual (6 miembros, 2 por mercado) es el mejor en cumplir. Además, equipos más grandes alargarían la formación en GitHub Actions.
+- **Juez 2026:** no se miró.
+- **Para próximas vueltas:** probado ya "MAX_MIEMBROS 4/6/8/10 y MAX_POR_ACTIVO 2/3 con la bolsa". No repetir. Siguiente: agentes de horizonte más largo o nuevos tipos de agente del lado largo, o la idea de internet de mañana a las 10:00.

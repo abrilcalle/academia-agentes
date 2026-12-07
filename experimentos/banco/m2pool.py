@@ -10,6 +10,7 @@ last = fxd[min(fxd)]; lv = []
 for d in days: last = fxd.get(d, last); lv.append(last)
 lv = np.array(lv); FXR = np.r_[0.0, lv[1:] / lv[:-1] - 1]
 eq.PARAMS = pool.PARAMS
+eq.MAX_MIEMBROS = int(os.environ.get('MAXM', eq.MAX_MIEMBROS)); eq.MAX_POR_ACTIVO = int(os.environ.get('CAPA', eq.MAX_POR_ACTIVO))  # (07/12 15:05) tamaño del equipo
 SD = np.array([i['side'] if not i['short'] else -1 for i in M['info']])
 src = open(os.path.join(S, "m2x.py")).read()
 src = src.replace("v, _ = eq.simulate(R[team, s], E[team, s], P[team, s], G[team, s], pr, prm, L=L[team, s])",

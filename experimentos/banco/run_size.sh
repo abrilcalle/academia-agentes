@@ -1,0 +1,1 @@
+for v in "6 2" "8 2" "8 3" "10 3" "4 2" "6 3"; do set -- $v; MAXM=$1 CAPA=$2 MAXD=7 KEEPW=0 TOPES=0.30,0.45,0.60 MC=1 MAT=mat18.pkl YRS=2018,2019,2020,2021,2022,2023 OUT=teams_m$1c$2.pkl python3 m2pool.py > m2_m$1c$2.log 2>&1 & done; wait
