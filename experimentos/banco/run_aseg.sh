@@ -1,0 +1,2 @@
+# (07/12/2026 21:05) Asegurar la mitad con la bolsa común: matriz con ASEG = 0 / 0,05 / 0,10 (actual) / 0,20 y bolsa integrada; después MAT=mat_a10.pkl python3 ana.py a10 a0 a05 a20
+for a in 0.10:a10 0:a0 0.05:a05 0.20:a20; do v=${a#*:}; ASEG=${a%:*} OUTM=mat_$v.pkl python3 m1side.py > m1_$v.log 2>&1 && MAXD=7 KEEPW=0 TOPES=0.30,0.45,0.60 MC=1 MAT=mat_$v.pkl YRS=2018,2019,2020,2021,2022,2023 OUT=teams_$v.pkl python3 m2pool.py > m2_$v.log 2>&1; done

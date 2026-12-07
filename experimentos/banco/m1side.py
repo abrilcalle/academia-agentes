@@ -11,6 +11,7 @@ import numpy as np
 import run_daily as rd, kronos_signal, data as datamod, equipos as eq
 from academia import Academia
 eq.HIST = "2017-12-01"
+if os.environ.get("ASEG") is not None: eq.ASEGURAR_GANANCIA = float(os.environ["ASEG"]); eq.ASEGURAR_QUEDA = float(os.environ.get("QUEDA", eq.ASEGURAR_QUEDA))  # (07/12 21:05) asegurar con la bolsa
 cfg = json.load(open(os.path.join(LAB, "config.json")))
 today = dt.date(2024, 1, 1)
 loc = os.path.join(S, "loc")
