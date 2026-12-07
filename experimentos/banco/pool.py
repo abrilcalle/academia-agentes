@@ -9,10 +9,11 @@ RIESGO = {1: 0.02, 2: 0.015, 3: 0.01}
 _RS = float(os.environ.get('RSCALE', '1')); RIESGO = {k: v * _RS for k, v in RIESGO.items()}
 MAXN = int(os.environ.get('MAXN', '0'))  # (05/12 21:05) máximo de operaciones a la vez (0 = sin); RSCALE escala el riesgo por operación (1–2 %, Britannica/Binance)
 COSTE = 0.0008
+RSHORT = float(os.environ.get('RSHORT', '1'))  # (07/12/2026) multiplicador del riesgo (y del tope) para las operaciones en corto
 TRAIL = float(os.environ.get('TRAIL', '0'))   # (05/12/2026 21:05) stop móvil: sale si cae TRAIL desde el máximo de la operación
 TRAILK = os.environ.get('TRAILK', 'all')       # all = todas · keep = solo las que siguen tras el plazo
 
-def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=100.0):
+def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=100.0, sd=None):
     n, T = R.shape
     cap = prm.get("tope", 0.25); rm = prm.get("rmult", 1.0)
     st = np.zeros(n)          # euros que el equipo tiene en la operación de cada agente
@@ -44,7 +45,8 @@ def simulate_pool(R, E, P, G, pr, prm, L=None, fx=None, maxd=4, pmin=0.0, cap0=1
             cand = [j for j in range(n) if st[j] == 0 and e[j] > 0.05 and p[j] > pmin and not done[j]]
             for j in sorted(cand, key=lambda j: -p[j] ** pr * max(G[j, t - 1], 0)):
                 lj = L[j, t - 1] if L is not None and L[j, t - 1] > 0 else 0.05
-                want = min(cap, rm * RIESGO[pr] / lj) * V
+                k = RSHORT if (sd is not None and sd[j] < 0) else 1.0
+                want = min(cap * k, k * rm * RIESGO[pr] / lj) * V
                 x = min(want, cash)
                 if x < 0.01 * V: break
                 if MAXN and (st > 0).sum() >= MAXN: break

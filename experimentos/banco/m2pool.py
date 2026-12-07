@@ -10,9 +10,10 @@ last = fxd[min(fxd)]; lv = []
 for d in days: last = fxd.get(d, last); lv.append(last)
 lv = np.array(lv); FXR = np.r_[0.0, lv[1:] / lv[:-1] - 1]
 eq.PARAMS = pool.PARAMS
+SD = np.array([i['side'] if not i['short'] else -1 for i in M['info']])
 src = open(os.path.join(S, "m2x.py")).read()
 src = src.replace("v, _ = eq.simulate(R[team, s], E[team, s], P[team, s], G[team, s], pr, prm, L=L[team, s])",
-                  "v, _ = pool.simulate_pool(R[team, s], E[team, s], P[team, s], G[team, s], pr, prm, L=L[team, s], fx=FXR[s], maxd=MAXD, pmin=PMIN)")
+                  "v, _ = pool.simulate_pool(R[team, s], E[team, s], P[team, s], G[team, s], pr, prm, L=L[team, s], fx=FXR[s], maxd=MAXD, pmin=PMIN, sd=SD[team])")
 a = 'shorts = sorted([j for j in keep if info[j]["short"] and R[j, s].std() > 0 and np.prod(1 + R[j, s]) - 1 >= 0.10],\n                    key=lambda j: -np.prod(1 + R[j, s]))'
 src = src.replace(a, 'shorts = sorted([j for j in keep if info[j]["short"] and R[j, s].std() > 0], key=lambda j: -sh[j])')
 a = "            team, cur = [], -1e9\n"

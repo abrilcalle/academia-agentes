@@ -39,6 +39,7 @@
    ❌ **(06/12 10:05) Cuántos cortos con la bolsa (ver registro):** 2 cortos resta mucho (podios 197 → 128); 0 cortos o 94 cortos candidatos empeoran 2022 (30 → 17 / 8). Se queda 1 corto.
    ❌ **(06/12 15:05) Más gemelos en corto elegidos con el entreno (ver registro):** el resultado del gemelo en 2018–21 no predice 2022–23 (en BTC, al revés: relación −0,54); los 7 cortos aprobados casi no ganaban en 2018. Ganar en corto depende del año, no del agente: se queda 1 corto + filtro de tendencia.
    ❌ **(06/12 21:05) Umbral mínimo de probabilidad en la bolsa (ver registro):** 0,3–0,6: solo 0,4 mejora un poco 2022 y 2023 y sus vecinos no (pico aislado), y todos recortan los años de subida. No se integra.
+   ❌ **(07/12 10:05) Más dinero para los cortos en la bolsa (ver registro):** riesgo y tope ×1,5/×2/×3 para las operaciones en corto suben 2022 pero empeoran 2018 (el otro año bajista) y el total (185 → 158–176). No se integra.
    ⏭️ **(Siguiente)** Fase 5: la idea de internet de la vuelta de las 10:00 si trae algo nuevo de verdad; si no, ideas que cambien qué agentes existen (los de horizonte más largo, que sí aprueban), en vez de seguir buscando dirección a 1–4 días (7 familias sin ventaja).
 5. **Cada día (vuelta de las 10:00):** leer en internet cómo se entrenan hoy los agentes de trading con IA (métodos, papers, librerías) y elegir de ahí la prueba del día si es mejor que la del plan.
 
