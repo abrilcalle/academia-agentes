@@ -51111,6 +51111,1031 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "ETH diario: RSI(20) sobre 70 con tendencia fuerte y precio más alto que hace 50 días (ADX Long, Tradingstrategyguides, aproximado)",
+      "fuente": "Tradingstrategyguides, 'ETHUSD 1D ADX LONG STRATEGY' en TradingView (https://de.tradingview.com/chart/ETHUSD/OQYcnrTs-ETHUSD-1D-ADX-LONG-STRATEGY): diario, ADX(20) sobre 25, precio más alto que hace 50 velas y entrada cuando el RSI(20) supera 70; salida cuando el ADX vuelve bajo 25. El autor dice que el corto son las mismas reglas al revés. Aproximado: el ADX se sustituye por la eficiencia de Kaufman de 20 velas.",
+      "idea": "En ETH, comprar la fuerza cuando la tendencia es fuerte y alcista y el RSI entra en zona alta, y salir cuando la tendencia pierde fuerza.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ],
+          [
+            "impulso_sube",
+            50,
+            0.0
+          ],
+          [
+            "rsi_alto",
+            20,
+            70
+          ]
+        ],
+        "exit": [
+          [
+            "mercado_lateral",
+            20,
+            0.2
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH diario: RSI(20) bajo 30 con tendencia fuerte y precio más bajo que hace 50 días (ADX Long al revés, Tradingstrategyguides, corto, aproximado)",
+      "fuente": "Tradingstrategyguides, 'ETHUSD 1D ADX LONG STRATEGY' en TradingView (https://de.tradingview.com/chart/ETHUSD/OQYcnrTs-ETHUSD-1D-ADX-LONG-STRATEGY): diario, ADX(20) sobre 25, precio más alto que hace 50 velas y entrada cuando el RSI(20) supera 70; salida cuando el ADX vuelve bajo 25. El autor dice que el corto son las mismas reglas al revés. Aproximado: el ADX se sustituye por la eficiencia de Kaufman de 20 velas.",
+      "idea": "En ETH, vender en corto la debilidad cuando la tendencia bajista es fuerte y el RSI entra en zona baja, y cubrir cuando la tendencia se apaga.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ],
+          [
+            "impulso_sube",
+            50,
+            0.0
+          ],
+          [
+            "rsi_alto",
+            20,
+            70
+          ]
+        ],
+        "exit": [
+          [
+            "mercado_lateral",
+            20,
+            0.2
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Chande Kroll: entrar al recuperarse 3 ATR desde el mínimo de 21 velas sobre la media de 21 (Chande Kroll Trend Strategy, PineIndicators, aproximado)",
+      "fuente": "PineIndicators, 'Chande Kroll Trend Strategy (SPX, 1H)' en TradingView (https://id.tradingview.com/script/GoHLj2XP-Chande-Kroll-Trend-Strategy-SPX-1H-PINEINDICATORS/): largo cuando el cierre cruza sobre el stop bajo de Chande Kroll (mínimo de 21 + 3 ATR de 10) y está sobre la SMA 21; salida cuando cae bajo el stop alto (máximo de 21 - 3 ATR). Aproximado con impulso de 10 velas, media de 21 y stop/trailing por ATR.",
+      "idea": "Comprar cuando el precio se ha alejado con fuerza del mínimo reciente y está sobre su media de 21, y salir cuando cae lejos del máximo reciente.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            21
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.06
+          ],
+          [
+            "en_tendencia",
+            21,
+            0.25
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 12 h: cierre sobre la banda de la media T3 con tendencia ATR alcista (ATR and T3, CryptoJoncis, aproximado)",
+      "fuente": "CryptoJoncis, 'ATR and T3 strategy' en TradingView (https://in.tradingview.com/script/XUUH8oiL-ATR-and-T3-strategy): BTC en 12 h, dos ATR trailing en tendencia y cierre fuera de la banda de la media T3 de Tillson; salida cuando el precio medio cruza la banda contraria; 6-10 operaciones al año. Parámetros no publicados en la página; aproximado con EMA 8, media de 20 y mínimo de 10 velas.",
+      "idea": "En BTC, seguir la tendencia de medio plazo cuando el precio sale por encima de la banda de una media suave y salir cuando vuelve por debajo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            8
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "impulso_sube",
+            20,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ],
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 12 h: cierre bajo la banda de la media T3 con tendencia ATR bajista (ATR and T3, CryptoJoncis, corto, aproximado)",
+      "fuente": "CryptoJoncis, 'ATR and T3 strategy' en TradingView (https://in.tradingview.com/script/XUUH8oiL-ATR-and-T3-strategy): BTC en 12 h, dos ATR trailing en tendencia y cierre fuera de la banda de la media T3 de Tillson; salida cuando el precio medio cruza la banda contraria; 6-10 operaciones al año. Parámetros no publicados en la página; aproximado con EMA 8, media de 20 y mínimo de 10 velas.",
+      "idea": "En BTC, vender en corto cuando el precio sale por debajo de la banda de una media suave con tendencia bajista y cubrir cuando vuelve por encima.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            8
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "impulso_sube",
+            20,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ],
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP diario: canal de tendencia PVT, máximo de 29 días con volumen y salida en el mínimo de 25 (PVT Trend Channel, Unknownhodler, aproximado)",
+      "fuente": "Unknownhodler, 'PVT Trend Channel' en TradingView (https://www.tradingview.com/script/H7J7P2uV-PVT-Trend-Channel/): tendencia alcista cuando el Price Volume Trend marca su máximo de 29 velas y bajista cuando marca su mínimo de 25; recomendado en diario. Aproximado con el máximo/mínimo del precio y volumen por encima de lo normal.",
+      "idea": "En SOL y XRP, entrar cuando precio y volumen marcan un máximo de 29 días y mantenerse hasta que se pierda el mínimo de 25.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            29
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            25
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP diario: canal de tendencia PVT bajista, mínimo de 25 días con volumen (PVT Trend Channel, Unknownhodler, corto, aproximado)",
+      "fuente": "Unknownhodler, 'PVT Trend Channel' en TradingView (https://www.tradingview.com/script/H7J7P2uV-PVT-Trend-Channel/): tendencia alcista cuando el Price Volume Trend marca su máximo de 29 velas y bajista cuando marca su mínimo de 25; recomendado en diario. Aproximado con el máximo/mínimo del precio y volumen por encima de lo normal.",
+      "idea": "En SOL y XRP, vender en corto cuando precio y volumen marcan un mínimo de 25 días y cubrir al recuperar el máximo de 29.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            25
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            29
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH y SOL en 4 h: onda 3 de Elliott, ruptura tras impulso y retroceso con objetivo amplio (Wave 3 Momentum, HoleyProfit, aproximado)",
+      "fuente": "HoleyProfit, 'Wave 3 Momentum Strategy' (https://holeyprofitnewsletter.substack.com/p/wave-3-momentum-strategy): tras las ondas 1 y 2 de Elliott, entrar al romper el extremo de la onda 1, stop tras el último mínimo y objetivo en la extensión 2,20 de la onda 1 (R:B ~1:2). Aproximado: impulso previo + consolidación tipo bandera + ruptura.",
+      "idea": "En ETH y SOL, tras un primer impulso y un retroceso ordenado, comprar la ruptura del máximo del impulso buscando la onda 3, la más larga.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            30,
+            0.12
+          ],
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            15
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.22,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.06,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 4 h: onda 3 bajista de Elliott, pérdida del mínimo de la onda 1 (Wave 3 Momentum, HoleyProfit, corto, aproximado)",
+      "fuente": "HoleyProfit, 'Wave 3 Momentum Strategy' (https://holeyprofitnewsletter.substack.com/p/wave-3-momentum-strategy): tras las ondas 1 y 2 de Elliott, entrar al romper el extremo de la onda 1, stop tras el último mínimo y objetivo en la extensión 2,20 de la onda 1 (R:B ~1:2). Aproximado: impulso previo + consolidación tipo bandera + ruptura.",
+      "idea": "En SOL y XRP, tras una primera caída y un rebote ordenado, vender en corto la pérdida del mínimo de la primera caída buscando la onda 3.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            30,
+            0.12
+          ],
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            15
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.18,
+        "trail": 0.07,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Diario: nueva línea alcista del gráfico de ruptura de tres líneas sobre la media de 50 (Line Break Strategy, Mizuki32, aproximado)",
+      "fuente": "Mizuki32, 'Line Break Strategy' en TradingView (https://in.tradingview.com/script/7wgvQ883-Line-Break-Strategy): gráfico de ruptura de tres líneas (three line break) en diario, largo en línea alcista y corto en línea bajista. El propio autor avisa de que el backtest en BTC dio factor de beneficio bajo 1. Aproximado con rupturas del máximo/mínimo de 3 velas y filtro de media.",
+      "idea": "Comprar cuando el cierre supera los máximos de las tres últimas velas a favor de la tendencia y salir cuando pierde los mínimos de las tres últimas.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            3
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            3
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Diario: nueva línea bajista del gráfico de ruptura de tres líneas bajo la media de 50 (Line Break Strategy, Mizuki32, corto, aproximado)",
+      "fuente": "Mizuki32, 'Line Break Strategy' en TradingView (https://in.tradingview.com/script/7wgvQ883-Line-Break-Strategy): gráfico de ruptura de tres líneas (three line break) en diario, largo en línea alcista y corto en línea bajista. El propio autor avisa de que el backtest en BTC dio factor de beneficio bajo 1. Aproximado con rupturas del máximo/mínimo de 3 velas y filtro de media.",
+      "idea": "Vender en corto cuando el cierre pierde los mínimos de las tres últimas velas en tendencia bajista y cubrir cuando supera los máximos de las tres últimas.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            3
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            3
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Techo en diamante: ruptura bajista con volumen tras una subida, objetivo del 17 % (Bulkowski, corto, aproximado)",
+      "fuente": "Thomas Bulkowski, 'Diamond Tops' en ThePatternSite (https://www.thepatternsite.com/diamondt.html): tras una subida, el rango se ensancha y luego se estrecha; la ruptura bajista es el 3.º patrón de 36 en rendimiento, con fallo del 15 % y caída media del 17 %. Aproximado: ruptura de soporte de 20 velas con volumen mientras el precio sigue sobre su media de 100.",
+      "idea": "Vender en corto cuando, tras una subida, el precio rompe a la baja con volumen una zona de giro todavía sobre su media larga, buscando una caída media del 17 %.",
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            1.3
+          ],
+          [
+            "bajo_media",
+            100
+          ],
+          [
+            "vol_alta",
+            20,
+            0.4
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.17,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.06,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Suelo redondeado: ruptura del máximo de 90 días con volumen tras una base tranquila (StockCharts ChartSchool, aproximado)",
+      "fuente": "StockCharts ChartSchool, 'Rounding Bottom' (https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-patterns/rounding-bottom): patrón de giro de largo plazo, el volumen baja en el fondo y sube en la subida; se confirma al superar el máximo donde empezó la caída, mejor con volumen. Aproximado: máximo de 90 días con volumen y volatilidad contenida.",
+      "idea": "Comprar cuando, tras una base lenta en forma de cuenco, el precio supera con volumen el máximo de inicio de la caída.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            90
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ],
+          [
+            "vol_baja",
+            30,
+            0.9
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.08,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: comprar al cerrar sobre la EMA de 10 días y vender al cerrar por debajo (QuantifiedStrategies, Ripple)",
+      "fuente": "QuantifiedStrategies, 'Ripple Trading Strategy' (https://www.quantifiedstrategies.com/ripple-trading-strategy-trade-and-backtest/): comprar al cierre si cierra sobre la EMA de 10 días y vender si cierra por debajo; 42 % anual y +2,59 % por operación en 2019-2023, con medias de 30 días o menos funcionando mejor (los autores avisan de que XRP fue la cripto con peores resultados).",
+      "idea": "En XRP, estar dentro solo mientras el cierre diario esté por encima de la EMA de 10 días.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP: vender las subidas en mercado bajista con RSI en sobrecompra (QuantifiedStrategies, Ripple, corto, aproximado)",
+      "fuente": "QuantifiedStrategies, 'Ripple Trading Strategy' (https://www.quantifiedstrategies.com/ripple-trading-strategy-trade-and-backtest/): 'Selling the Rallies', en mercados bajistas vender en corto cuando RSI o estocástico marcan sobrecompra (sin parámetros publicados). Aproximado con RSI(14) sobre 65, precio bajo la media de 100 y cobertura con RSI bajo 45.",
+      "idea": "En XRP, durante un mercado bajista, vender en corto los rebotes que llevan el RSI a sobrecompra y cubrir cuando el RSI se enfría.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            35
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: cierre de vuelta dentro de la banda de Bollinger inferior (QuantifiedStrategies, Ripple, aproximado)",
+      "fuente": "QuantifiedStrategies, 'Ripple Trading Strategy' (https://www.quantifiedstrategies.com/ripple-trading-strategy-trade-and-backtest/): 'Bollinger Band Strategy', comprar cuando el precio cierra bajo la banda inferior y luego vuelve a cerrar por encima (ejemplo en XRP/USDT 4 h). Aproximado con z-score de 20 velas bajo -1,6 y vela que sube; salida en la media.",
+      "idea": "En XRP, comprar cuando el precio vuelve a entrar en las bandas de Bollinger desde abajo y vender al llegar a la media.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            1.6
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC diario: estar dentro cuando marca su máximo de 10 días (MAX de Quantpedia)",
+      "fuente": "Padyšák y Vojtko (Quantpedia), 'Trend-following and Mean-reversion in Bitcoin' (https://quantpedia.com/?p=17895): BTC diario 2015-2022, estar dentro cuando el precio marca su máximo (MAX) o su mínimo (MIN) de x días, x = 10-50; los periodos cortos funcionan mejor; la combinación dio ~98 % anual con caída máxima del 38 %.",
+      "idea": "En BTC, comprar el día en que el precio está en su máximo de 10 días y mantener solo mientras siga cerca de máximos.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            5
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: comprar cuando marca su mínimo de 10 días y vender al día siguiente (MIN de Quantpedia)",
+      "fuente": "Padyšák y Vojtko (Quantpedia), 'Trend-following and Mean-reversion in Bitcoin' (https://quantpedia.com/?p=17895): BTC diario 2015-2022, estar dentro cuando el precio marca su máximo (MAX) o su mínimo (MIN) de x días, x = 10-50; los periodos cortos funcionan mejor; la combinación dio ~98 % anual con caída máxima del 38 %.",
+      "idea": "En BTC, comprar el día en que el precio cae a su mínimo de 10 días esperando un rebote corto, y salir enseguida.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 1 h: momento de 24 horas, comprar lo que más ha subido en el último día (Pavlov, Financial Noob)",
+      "fuente": "Alexander Pavlov, 'Momentum vs Mean Reversion in Crypto' (Financial Noob, https://financialnoob.substack.com/p/momentum-vs-mean-reversion-in-crypto): en 25 altcoins, a 30 min-1 h hay reversión a la media (no rentable tras comisiones) y a 6-24 h hay momento: los ganadores del día siguen ganando. Versión de serie temporal de una sola moneda.",
+      "idea": "En SOL y XRP, comprar cuando la subida de las últimas 24 horas es fuerte, porque a ese plazo los ganadores suelen seguir ganando, y salir al día siguiente.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            24,
+            0.06
+          ],
+          [
+            "sobre_ema",
+            24
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            24
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH diario: EMA 10 sobre la EMA 50 para estar dentro de la tendencia (cryptohopper)",
+      "fuente": "cryptohopper, 'How to Identify Ethereum's Trend' en TradingView (https://cn.tradingview.com/chart/ETHUSDT/hJgK75Ze-How-to-Identify-Ethereum-s-Trend): ETH en diario, comprar cuando la EMA 10 cruza sobre la EMA 50 y vender en el cruce contrario; dos señales falsas y tres que precedieron subidas del 87-183 %.",
+      "idea": "En ETH, estar comprado mientras la media rápida de 10 días esté por encima de la de 50 y el precio sobre la EMA 10.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            10,
+            50
+          ],
+          [
+            "sobre_ema",
+            10
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            10,
+            50
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Fading: corto tras una subida del 12 % en 10 velas cuando el precio empieza a girar (Bybit Learn, corto, aproximado)",
+      "fuente": "Bybit Learn, '4 best swing trading strategies' (https://www.bybit.com/pl-PL/learn/trading/best-swing-trading-strategies): estrategia de 'fading', tras un movimiento fuerte al alza buscar señales de que el impulso se debilita para vender en corto; avisan de que es arriesgada. Aproximado con subida del 12 % en 10 velas y precio que ya cae respecto a hace 2 velas.",
+      "idea": "Vender en corto después de una subida muy rápida cuando el impulso empieza a fallar, y cubrir cuando el RSI se ha enfriado.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            10,
+            0.12
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Ruptura VCP híbrida: medias 50 > 150 > 200, volatilidad contenida y ruptura de 3 velas con volumen 1,2x (Hybrid Breakout, blitz_algo)",
+      "fuente": "blitz_algo, 'Hybrid Breakout (VCP-Inspired Trend)' en TradingView (https://de.tradingview.com/script/hezSShJr-Hybrid-Breakout-VCP-Inspired-Trend/): diario, precio sobre SMA 50 > 150 > 200, contracción de rangos, ruptura del máximo de 3 velas con volumen > 1,2 veces la media de 20; objetivos +10/+20/+30 % y stop -8 %.",
+      "idea": "Comprar la ruptura de un máximo corto con algo más de volumen cuando las medias están ordenadas al alza y la volatilidad se ha contraído.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "cruce_alcista",
+            50,
+            150
+          ],
+          [
+            "cruce_alcista",
+            150,
+            200
+          ],
+          [
+            "vol_baja",
+            20,
+            0.6
+          ],
+          [
+            "rompe_maximo",
+            3
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.2,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.1,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH en 1 h: comprar tras una caída brusca de más de 3 desviaciones en 2 horas y salir pronto (Dubach, Kraken ETH/EUR, aproximado)",
+      "fuente": "Philipp D. Dubach, 'Crypto Mean Reversion Trading' (https://philippdubach.com/posts/crypto-mean-reversion-trading/): script en Kraken (ejemplo con ETH/EUR) que compra cuando el precio se mueve más de 4 desviaciones típicas en 2 horas y vende 2 horas después pase lo que pase; correlación negativa (-0,21) entre el salto y la vuelta posterior. Aproximado con una caída de 2 velas y z-score de 48 velas.",
+      "idea": "En ETH, comprar un desplome muy brusco de dos horas esperando un rebote parcial y salir a la primera vela verde o al día siguiente.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            48,
+            3.0
+          ],
+          [
+            "impulso_baja",
+            2,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Three Line Strike: vela alcista grande que borra tres velas bajistas a favor de la tendencia (FXOpen, aproximado)",
+      "fuente": "FXOpen, '3 Line Strike Pattern: What It Means and How to Use It' en TradingView (https://tw.tradingview.com/chart/XBRUSD/T83PRBCK-3-Line-Strike-Pattern-What-It-Means-and-How-to-Use-It): tres velas bajistas seguidas y una cuarta alcista que cierra sobre la apertura de la primera; entrar al cierre de la cuarta, stop bajo ella y filtro de tendencia con medias. Aproximado: subida de 1 vela que deja el precio más alto que hace 4 velas, sobre la media de 50.",
+      "idea": "Comprar cuando una vela alcista grande borra de golpe tres velas bajistas seguidas dentro de una tendencia alcista.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            1,
+            0.025
+          ],
+          [
+            "impulso_sube",
+            4,
+            0.0
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Altcoins: fin del retroceso en tendencia con vela de volumen doble (Crypto Uptrend + Pullback/Volume Candles, LuxTradeVenture, aproximado)",
+      "fuente": "LuxTradeVenture, 'Crypto Uptrend Script + Pullback//Volume Candles' en TradingView (https://my.tradingview.com/script/6b2y1I4R-Crypto-Uptrend-Script-Pullback-Volume-Candles/): entrar en tendencia al final de un retroceso; la vela de volumen alcista exige 2 veces el volumen; mejor en marcos altos. Aproximado con medias, retroceso de 5 velas y volumen 2x.",
+      "idea": "En ETH, SOL y XRP, comprar el final de un retroceso dentro de la tendencia cuando aparece una vela alcista con el doble de volumen.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "cruce_alcista",
+            20,
+            50
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.03
+          ],
+          [
+            "volumen_alto",
+            2.0
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
     }
   ]
 }
