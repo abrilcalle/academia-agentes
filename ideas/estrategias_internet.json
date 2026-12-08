@@ -52136,6 +52136,1176 @@
         "pyr": 0,
         "shrink": false
       }
+    },
+    {
+      "nombre": "BTC en 1 h: medias 25/50 al alza y salida cuando la 25 pierde la 70 (CleoFinance, aproximado)",
+      "fuente": "CleoFinance, idea educativa en TradingView '341% profit, only 8.26% drawdown over a year: The humble EMA' (https://www.tradingview.com/chart/BTCUSDT/XAj8DK3v-341-profit-only-8-26-drawdown-over-a-year-The-humble-EMA): BTCUSDT en 1 h, entra cuando la EMA 25 cruza sobre la EMA 50 y sale cuando la EMA 25 cruza bajo la EMA 70, stop del 2 %, sin apalancamiento. Aproximado con medias simples y stop de 2 ATR.",
+      "idea": "En BTC, comprar cuando la media de 25 velas supera a la de 50 y vender cuando cae bajo la de 70, cortando pronto las pérdidas.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            25,
+            50
+          ],
+          [
+            "sobre_ema",
+            25
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            25,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: cruce de las medias de 5 y 120 días (reglas VMA del estudio con mapas de calor, aproximado)",
+      "fuente": "'Visualizing profitability: A heatmap approach to evaluate Bitcoin futures trading using VMA trading rules', artículo en PubMed Central (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10598531/): reglas VMA(x, y) de cruce de medias en futuros de bitcoin 2016-2020; de las clásicas, VMA(5,120) fue la de mayor rentabilidad media geométrica (28 %, 188 operaciones), con más riesgo. Los autores avisan de que el periodo fue alcista.",
+      "idea": "En BTC diario, estar comprado mientras la media de 5 días está por encima de la de 120 y salir cuando cae por debajo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            5,
+            120
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            5,
+            120
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH: corto en el rechazo dentro de la 'Bone Zone' entre la EMA 9 y la SMA 20 (Kunal Desai, aproximado)",
+      "fuente": "Kunal Desai (Bulls on Wall Street), idea en TradingView 'ETH Classic Breakdown, Bounce, Reshort Setup Into 20 SMA' (https://th.tradingview.com/chart/ETHUSD/rcdOD5DQ-ETH-Classic-Breakdown-Bounce-Reshort-Setup-Into-20-SMA), 1/12/2025: tras una ruptura bajista, vender en corto cuando el rebote es rechazado en la 'Bone Zone' (entre la EMA 9 y la SMA 20), stop justo encima de la SMA 20 y objetivo en los mínimos de la ruptura. Aproximado: bajo la media de 50, precio entre la EMA 9 y la SMA 20 y vela roja.",
+      "idea": "En ETH bajista, vender en corto el rebote que se frena entre la EMA 9 y la SMA 20, con stop si recupera la SMA 20 y objetivo en los mínimos recientes.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "bajo_ema",
+            9
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH diario: retroceso a la línea media del canal de Keltner con el RSI estocástico girando desde sobreventa (Tradingstrategyguides, aproximado)",
+      "fuente": "Tradingstrategyguides, idea en TradingView 'ETHUSD 1D Keltner Channel Pullback Trading Strategy' (https://id.tradingview.com/chart/ETHUSD/uZYN1HqY-ETHUSD-1D-KELTNER-CHANNEL-PULLBACK-TRADING-STRATEGY), 22/4/2020: solo en tendencia fuerte que 'abraza' la banda superior, comprar cuando el precio retrocede a la zona de la EMA 20 (línea media) y el RSI estocástico cruza al alza desde sobreventa. Aproximado con medida de tendencia, RSI(3) bajo 25 y vela verde.",
+      "idea": "En ETH diario con tendencia fuerte, comprar el retroceso hacia la EMA 20 cuando el oscilador rápido sale de sobreventa.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rsi_bajo",
+            3,
+            25
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: rechazo en el POC de la sesión anterior a favor de las EMAs 21/75 (BTC POC Scout, aproximado)",
+      "fuente": "jonathanbell1018, script de código abierto 'BTC POC Scout' en TradingView (https://in.tradingview.com/script/4dh1QBan-BTC-POC-Scout/): POC del perfil de volumen de la sesión anterior, filtro EMA 21 sobre EMA 75, entrada cuando el precio toca la zona del POC y cierra con mecha de rechazo del lado de la tendencia, stop al otro lado del POC, objetivos a 1R y 4R. Pensado para 2 minutos; aquí en 1 h con escalera de stop y objetivo.",
+      "idea": "En BTC, comprar cuando el precio baja al POC de ayer y lo rechaza con la tendencia de EMAs a favor, saliendo si lo pierde.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebota_poc",
+            0.003
+          ],
+          [
+            "sobre_ema",
+            21
+          ],
+          [
+            "sobre_ema",
+            75
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_poc",
+            0.003
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "escalera": 0.01,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: rechazo desde abajo del POC de la sesión anterior con EMAs 21/75 bajistas (BTC POC Scout, corto, aproximado)",
+      "fuente": "jonathanbell1018, script de código abierto 'BTC POC Scout' en TradingView (https://in.tradingview.com/script/4dh1QBan-BTC-POC-Scout/): versión corta del script (EMA 21 bajo EMA 75 solo permite cortos; rechazo en el POC con mecha, stop al otro lado, objetivos 1R y 4R). En 1 h con escalera de stop y objetivo.",
+      "idea": "En BTC bajista, vender en corto cuando el precio sube al POC de ayer y es rechazado, cerrando si lo supera.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebota_poc",
+            0.003
+          ],
+          [
+            "sobre_ema",
+            21
+          ],
+          [
+            "sobre_ema",
+            75
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_poc",
+            0.003
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "escalera": 0.01,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: comprado del viernes al lunes (temporalidades de NYDIG, aproximado)",
+      "fuente": "NYDIG Research, 'The Temporalities of Bitcoin Returns' (https://nydig.com/wp-content/uploads/2021/03/NYDIG-The-Temporalities-of-Bitcoin-Returns.pdf): las rentabilidades por hora no muestran nada destacable, pero hay un patrón claro de mejores resultados los viernes y al principio de la semana (domingo por la noche y lunes). Aproximado: comprar el viernes a las 0 h UTC y vender al empezar el martes.",
+      "idea": "En BTC, estar comprado desde el viernes hasta el final del lunes, los días que mejor se han comportado según NYDIG.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              4
+            ]
+          ],
+          [
+            "franja_horaria",
+            0,
+            1
+          ]
+        ],
+        "exit": [
+          [
+            "dia_semana",
+            [
+              1
+            ]
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: ruptura sobre el grupo de EMAs 21/55 con RSI entre 45 y 75 y MACD positivo (CA Demand Reclaim, Crypto_Andy_, aproximado)",
+      "fuente": "Crypto_Andy_, script de código abierto 'CA Demand Reclaim & Trendline Breakout Strategy v1' en TradingView (https://www.tradingview.com/script/Y9ppyIk2/), diseñado en ETHUSDT 4 h: tras tocar una zona de demanda, entrar cuando una vela cierra sobre la línea de tendencia bajista y sobre las EMAs 21 y 55, con RSI(14) entre 45 y 75 y MACD positivo; stop bajo el último mínimo, medio objetivo en el siguiente máximo con stop a cero. Aproximado: ruptura del máximo de 10 velas en lugar de la línea de tendencia.",
+      "idea": "En ETH, comprar la ruptura que recupera las EMAs 21 y 55 con un RSI sano y MACD a favor, protegiendo a cero tras la primera subida.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "sobre_ema",
+            21
+          ],
+          [
+            "sobre_ema",
+            55
+          ],
+          [
+            "rsi_alto",
+            14,
+            45
+          ],
+          [
+            "rsi_bajo",
+            14,
+            75
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y SOL en 4 h: pérdida del grupo de EMAs 21/55 con RSI entre 25 y 55 y MACD negativo (CA Demand Reclaim en espejo, Crypto_Andy_, corto, aproximado)",
+      "fuente": "Crypto_Andy_, script de código abierto 'CA Demand Reclaim & Trendline Breakout Strategy v1' en TradingView (https://www.tradingview.com/script/Y9ppyIk2/): el script permite activar el espejo corto (zona de oferta, línea de tendencia alcista rota y cierre bajo el grupo de EMAs). Aproximado: pérdida del mínimo de 10 velas bajo las EMAs 21 y 55.",
+      "idea": "En ETH y SOL, vender en corto cuando el precio pierde un soporte y queda bajo las EMAs 21 y 55 con el impulso a la baja.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "sobre_ema",
+            21
+          ],
+          [
+            "sobre_ema",
+            55
+          ],
+          [
+            "rsi_alto",
+            14,
+            45
+          ],
+          [
+            "rsi_bajo",
+            14,
+            75
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP en 4 h: momento lento y rápido positivos sobre la EMA de tendencia (Crypto Momentum Rotation, TradingClue, aproximado)",
+      "fuente": "TradingClue, 'Crypto Momentum Rotation Strategy' en TradingView (https://es.tradingview.com/script/lqVKZssy-Crypto-Momentum-Rotation-Strategy/): rota entre BTC, ETH, SOL, XRP y TON en 4 h; un activo es elegible si está sobre su EMA de tendencia con momento lento positivo y puntuación (momento/volatilidad) suficiente; sale cuando deja de estar elegido o con stop de emergencia del 20 %. Aproximado por activo: sobre la EMA 50, subida en 30 días y en 7 días, salida al perder la EMA o el momento lento.",
+      "idea": "En ETH, SOL y XRP, estar comprado solo mientras el precio está sobre su EMA de tendencia y sube tanto a 7 como a 30 días.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_sube",
+            180,
+            0.0
+          ],
+          [
+            "impulso_sube",
+            42,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ],
+          [
+            "impulso_baja",
+            180,
+            0.0
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y BTC en 4 h: RSI que baja de 45 con ADX fuerte y vela que supera el máximo anterior (Vic Patel, retrocesos con RSI y ADX, aproximado)",
+      "fuente": "Vic Patel en UseTheBitcoin, 'How To Trade Pullbacks Using RSI and ADX' (https://usethebitcoin.com/how-to-trade-pullbacks-using-rsi-and-adx/): con ADX sobre 25 y +DI sobre -DI, comprar cuando el RSI(14) baja de 45 y luego romper el máximo de la primera vela alcista; stop bajo esa vela; ejemplos en ETH/USD y BTC/USD de 4 h. Aproximado con medida de tendencia y EMA 50 en lugar de los DI.",
+      "idea": "En ETH y BTC con tendencia fuerte, comprar el retroceso con RSI bajo 45 cuando el precio vuelve a superar el máximo de la vela anterior.",
+      "activos": [
+        "ETH-EUR",
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            14,
+            0.3
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ],
+          [
+            "rompe_maximo",
+            1
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            5
+          ],
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH y BTC en 4 h: RSI que sube de 55 en tendencia bajista fuerte y vela que pierde el mínimo anterior (Vic Patel, corto, aproximado)",
+      "fuente": "Vic Patel en UseTheBitcoin, 'How To Trade Pullbacks Using RSI and ADX' (https://usethebitcoin.com/how-to-trade-pullbacks-using-rsi-and-adx/): versión corta (ADX sobre 25 con -DI sobre +DI, RSI que sube de 55 y venta bajo el mínimo de la primera vela bajista, stop sobre ella; el ejemplo corto es de ETH/USD en 4 h).",
+      "idea": "En ETH y BTC bajistas, vender en corto el rebote con RSI sobre 55 cuando el precio pierde el mínimo de la vela anterior.",
+      "activos": [
+        "ETH-EUR",
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            14,
+            0.3
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ],
+          [
+            "rompe_maximo",
+            1
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            5
+          ],
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP: corto en el rebote del gato muerto rechazado entre las EMAs 9 y 20 (TradeZero, aproximado)",
+      "fuente": "TradeZero, 'The Dead Cat Bounce: A Short Seller's Guide to Fading Strength' (https://tradezero.com/en-at/blog/the-dead-cat-bounce-a-short-seller-s-guide-to-fading-strength): tras una caída fuerte, el rebote suele llegar con menos volumen y frenarse en la EMA 9 o la EMA 20; esperar el rechazo y la confirmación del rebote fallido, stop sobre el máximo. Aproximado: caída de más del 10 % en 10 velas, precio entre la EMA 9 y la EMA 20 y vela roja.",
+      "idea": "En SOL y XRP, tras un desplome, vender en corto el rebote que se frena en las EMAs 9-20, con stop si supera el máximo reciente.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            10,
+            0.1
+          ],
+          [
+            "bajo_ema",
+            9
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "pierde_minimo",
+            5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: EMA 50 sobre la 200 con giro del estocástico y ruptura de máximos cortos (Babypips, alerta técnica de XRP/USD, aproximado)",
+      "fuente": "Babypips, 'TA Alert of the Day: XRP/USD Flashes a Bullish EMA Crossover' (https://www.babypips.com/trading/ta-alert-of-the-day-xrp-usd-flashes-a-bullish-ema-crossover): en diario, EMA 50 cruza sobre la EMA 200 y el estocástico %K cruza sobre %D; entrar con cierre sobre la resistencia o en un retroceso que gira al alza, stop bajo el nivel y objetivo de +29 %. Aproximado con medias, RSI(9) bajo 50 y ruptura del máximo de 3 días.",
+      "idea": "En XRP diario, con la media de 50 sobre la de 200, comprar cuando un retroceso se da la vuelta y supera el máximo de los últimos días.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rsi_bajo",
+            9,
+            50
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.25,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: medias rápidas 10/50 con filtro de pendiente y stop móvil del 5 % (inwCoin HMA Strategy, aproximado)",
+      "fuente": "Real_inwCoin, script 'inwCoin HMA Strategy' en TradingView (https://fr.tradingview.com/script/QwzM5wSc-inwCoin-HMA-Strategy/), 17/11/2018: medias de Hull 10 y 50 en BTC de 1 h, entrada cuando la rápida se alinea con la lenta, filtro de pendiente para evitar baja volatilidad, stop móvil del 5 % desde el máximo (activado a partir del +20 %); para contado, solo largos y sin apalancamiento. Aproximado con medias simples y stop móvil del 5 % desde el principio.",
+      "idea": "En BTC, comprar cuando la media de 10 velas está sobre la de 50 y el mercado tiene dirección, protegiendo con un stop móvil del 5 %.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            10,
+            50
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ],
+          [
+            "en_tendencia",
+            20,
+            0.2
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            10,
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.05,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC y ETH en 1 h: recuperación del VWAP confirmada por un cierre sobre el máximo reciente (VWAP Reclaim Signals, bitpunk_labs, aproximado)",
+      "fuente": "bitpunk_labs, script de código abierto 'VWAP Reclaim Signals [bitpunk]' en TradingView (https://in.tradingview.com/script/h18TYUQu/): un cierre que cruza el VWAP del día hacia arriba fija una 'puerta'; la señal larga llega si en las 5 velas siguientes un cierre supera esa puerta sin haber vuelto bajo el VWAP; un cierre bajo el VWAP la cancela. Aproximado: precio sobre el VWAP con la EMA de 8 aún por debajo (cruce reciente) y cierre sobre el máximo de 3 velas.",
+      "idea": "En BTC y ETH, comprar cuando el precio acaba de recuperar el VWAP del día y lo confirma superando el máximo reciente, saliendo si vuelve a perderlo.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            1
+          ],
+          [
+            "ema_bajo_vwap",
+            8
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            1
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 1 h: pérdida del VWAP confirmada por un cierre bajo el mínimo reciente (VWAP Reclaim Signals en espejo, bitpunk_labs, corto, aproximado)",
+      "fuente": "bitpunk_labs, script de código abierto 'VWAP Reclaim Signals [bitpunk]' en TradingView (https://in.tradingview.com/script/h18TYUQu/): la señal corta es el espejo (cruce del VWAP a la baja y cierre posterior bajo la puerta en 5 velas). Aproximado: precio bajo el VWAP con la EMA de 8 aún por encima y cierre bajo el mínimo de 3 velas.",
+      "idea": "En SOL y XRP, vender en corto cuando el precio acaba de perder el VWAP del día y lo confirma con un nuevo mínimo, cerrando si lo recupera.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            1
+          ],
+          [
+            "ema_bajo_vwap",
+            8
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            1
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 1 h: retroceso hacia la EMA 20 con EMAs 9/20 al alza sobre el VWAP y vela verde sobre la EMA 9 (Gate Learn, aproximado)",
+      "fuente": "Gate Learn, 'How to Use an EMA VWAP Strategy for Pullback Entries' (https://www.gate.com/learn/articles/ema-vwap-strategy-pullback-entries): precio sobre el VWAP de la sesión, EMA 9 sobre EMA 20 subiendo, retroceso hacia la EMA 20 sin romper el último mínimo creciente y entrada con una vela verde que cierra sobre la EMA 9; stop bajo el mínimo, objetivo 2:1. Pensado para 5-15 minutos; aquí en 1 h.",
+      "idea": "En ETH, comprar el final de un pequeño retroceso cuando una vela verde vuelve sobre la EMA 9 con las medias y el VWAP a favor.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            20
+          ],
+          [
+            "cruce_alcista",
+            9,
+            20
+          ],
+          [
+            "sobre_ema",
+            9
+          ],
+          [
+            "impulso_baja",
+            4,
+            0.005
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "En mercado lateral, la EMA 21 recupera el VWAP del día (Anchored VWAP Mean Reversion de Veksi, aproximado)",
+      "fuente": "Veksi, 'Anchored VWAP Mean Reversion' (https://veksi.com/docs/strategies_popular_vwap_reversion.php): en mercado lateral con flujo en ambos sentidos y en los pares más líquidos, comprar cuando el precio y una media rápida (EMA o HMA de 13-21) recuperan el VWAP anclado al día; vender cuando lo pierden al cierre. Aproximado en 1 h con medida de lateralidad.",
+      "idea": "Cuando el mercado va de lado, comprar en el momento en que la EMA 21 vuelve sobre el VWAP del día y salir cuando lo pierde.",
+      "regla": {
+        "entry": [
+          [
+            "ema_cruza_vwap",
+            21
+          ],
+          [
+            "mercado_lateral",
+            48,
+            0.25
+          ],
+          [
+            "sobre_ema",
+            21
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP y SOL: corto con tendencia bajista y RSI(5) sobrecomprado, objetivo fijo del 4 % (Wrecking Ball, SuperTrend + RSI, aproximado)",
+      "fuente": "Script de código abierto 'Wrecking Ball' en TradingView (https://in.tradingview.com/script/7qdC9OeM-Wrecking-Ball): cortos solo con el SuperTrend bajista cuando el RSI cierra sobre el nivel de sobrecompra, con stop y objetivo fijos. Aproximado: bajo la media de 50, precio más bajo que hace 20 velas y RSI(5) sobre 75; objetivo del 4 %.",
+      "idea": "En XRP y SOL bajistas, vender en corto los rebotes que dejan el RSI rápido sobrecomprado y recoger un 4 %.",
+      "activos": [
+        "XRP-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_sube",
+            20,
+            0.0
+          ],
+          [
+            "rsi_bajo",
+            5,
+            25
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            5,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario: sobre la EMA de 21 semanas y la media de 50 semanas, con la primera sobre la segunda (newbitcoinuser1, aproximado)",
+      "fuente": "newbitcoinuser1, idea en TradingView 'Watch this Bitcoin trend change confirmation' (https://cn.tradingview.com/chart/BTCUSD/pcFhOH2S-Watch-this-Bitcoin-trend-change-confirmation), 23/1/2023: en semanal, dos cierres sobre la EMA 21 sugieren cambio de tendencia y la confirmación llega al superar la media de 50 semanas y cruzar la EMA 21 sobre ella (como en 2019). Aproximado en diario: EMA de 147 días, media de 350 días y salida al perder la EMA de 147.",
+      "idea": "En BTC, comprar el cambio de ciclo confirmado cuando el precio está sobre las medias de 21 y 50 semanas y la rápida supera a la lenta.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            147
+          ],
+          [
+            "sobre_media",
+            350
+          ],
+          [
+            "cruce_alcista",
+            147,
+            350
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            147
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.8,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Diario: recuperación de la media de 50 con cruce dorado y subida anual de más del 15 % (Gemini Trend Following System, bluedutch, aproximado)",
+      "fuente": "bluedutch, script de código abierto 'Gemini Trend Following System' en TradingView (https://www.tradingview.com/script/Spu9dNSo-Gemini-Trend-Following-System/), 8/8/2025: régimen con SMA 50 sobre SMA 200, ROC de un año sobre el 15 % y SMA 200 subiendo; entrada cuando el precio cierra bajo la SMA 50 y la recupera en 10 velas; salida con el cruce de la muerte y stop de seguridad lejano. Aproximado: precio sobre la SMA 50 pero más bajo que hace 10 días.",
+      "idea": "En diario, en un mercado alcista de largo plazo, comprar cuando el precio recupera la media de 50 tras perderla y salir solo con el cruce de la muerte.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "impulso_sube",
+            365,
+            0.15
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_baja",
+            10,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            50,
+            200
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP en 4 h: ruptura del canal de Donchian de 20 con subida de 3 velas y volumen sobre su media (Larry Williams Donchian Breakout, aproximado)",
+      "fuente": "Script de código abierto 'Larry Williams Donchian Breakout Strategy' en TradingView (https://in.tradingview.com/script/72LSDcg6-Larry-Williams-Donchian-Breakout-Strategy): largo cuando el precio cierra sobre la banda alta del canal de Donchian varias velas seguidas, filtro opcional de volumen sobre su media de 30 velas, stop referido a la línea media del canal y objetivo por relación riesgo/beneficio. Aproximado: cierre sobre el máximo de 20 velas tras subir un 3 % en 3 velas, salida bajo el mínimo de 10.",
+      "idea": "En SOL y XRP, comprar la ruptura del máximo de 20 velas cuando viene con fuerza y volumen, y salir al perder el mínimo de 10.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.03
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Trade Wave: precio sobre la EMA 12 que gira al alza con la 50 sobre la 200 (FXCM, aproximado)",
+      "fuente": "FXCM Insights, 'Trade Wave System' (https://www.fxcm.com/eu/insights/trade-wave-system/): EMA 50 sobre EMA 200 marca tendencia alcista; entrar cuando el precio rompe sobre la EMA 12 y esta gira al alza; salir con un cierre bajo la EMA 12; stop inicial bajo la entrada (o 1,5-2 ATR) y riesgo del 2 % por operación.",
+      "idea": "Con la EMA 50 sobre la 200, comprar cuando el precio vuelve sobre la EMA 12 y salir en cuanto cierre por debajo.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "sobre_ema",
+            12
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP: Trade Wave en corto, precio bajo la EMA 12 con la 50 bajo la 200 (FXCM, aproximado)",
+      "fuente": "FXCM Insights, 'Trade Wave System' (https://www.fxcm.com/eu/insights/trade-wave-system/): versión corta (EMA 50 bajo EMA 200, el precio rompe bajo la EMA 12 que gira a la baja; salir con un cierre sobre la EMA 12; stop sobre la entrada o 1,5-2 ATR).",
+      "idea": "En ETH, SOL y XRP bajistas, vender en corto cuando el precio cae bajo la EMA 12 y cerrar en cuanto vuelva a cerrar por encima.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "sobre_ema",
+            12
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0,
+        "lado": "corto",
+        "salida_siempre": true
+      }
     }
   ]
 }
