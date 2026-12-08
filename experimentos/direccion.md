@@ -47,6 +47,11 @@
    ⏭️ **(Siguiente)** Probar en el banco a fecha si la selección real debería usar desde 2018 en vez de desde 2022; después la idea de internet de la vuelta de las 10:00 si trae algo nuevo de verdad, o ideas que cambien qué agentes existen (los de horizonte más largo, que sí aprueban), en vez de seguir buscando dirección a 1–4 días (7 familias sin ventaja).
 5. **Cada día (vuelta de las 10:00):** leer en internet cómo se entrenan hoy los agentes de trading con IA (métodos, papers, librerías) y elegir de ahí la prueba del día si es mejor que la del plan.
 
+## Prioridad (08/12/2026, Abril)
+- **Entrenar muy bien a los agentes a la baja** (más y mejores cortos, de los 4 mercados, que sepan *cuándo* va a caer, no solo que el año fue bajista).
+- **Buscar datos nuevos** que puedan dar esa ventaja y, si hace falta conectar una fuente (cuenta, clave, pago), pedírselo a Abril con un aviso "hacer".
+- Abril pregunta por qué no se aprovechan las subidas y bajadas dentro del día (velas de 1 h y menos): sigue abierta si aparece un dato nuevo que lo haga previsible (hasta hoy, con velas de 1 h, 4 h y 6 h y flujo de órdenes, nada gana al azar fuera del entreno).
+
 ## Ampliación (29/11/2026, Abril): libertad total
 Abril autoriza a cambiar **cualquier cosa** (también USDC, condiciones del equipo, cortos, órdenes limitadas, mercados, podio, fábrica, exámenes…) si hay un buen razonamiento con datos de que acerca a la **máxima rentabilidad**. Cada cambio de este tipo se explica en el registro (por qué, con qué datos) y en el resumen de las 21:00.
 
