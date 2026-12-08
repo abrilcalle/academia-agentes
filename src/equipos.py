@@ -43,9 +43,10 @@ PARAMS = [dict(reserva=r, cap=c, modo=m) for r, c, m in itertools.product([0.1, 
 HIST = "2022-01-01"                 # desde aquí se recuerdan las operaciones de cada agente para estimar probabilidades
 P1 = ("2024-01-01", "2025-12-31")   # se buscan con estos años
 P2_FROM = "2026-01-01"              # y deben cumplir también en 2026 hasta hoy
-SELECCION_DESDE = "2022-01-01"      # los equipos se forman mirando 2022–25 (2022 fue bajista): así cuentan también los agentes que ganan
-                                    # cuando el mercado cae. Con solo 2024–25 (alcista) los gemelos en corto parecían malos y nunca
-                                    # entraban; en nov. 2026 BTC cayó un 33 % y los equipos no lo aprovecharon (cambio 04/12/2026)
+SELECCION_DESDE = "2023-01-01"      # los equipos se forman mirando los 3 últimos años cerrados (2023–25). Laboratorio 08/12/2026 (banco
+                                    # "a fecha", 2019–23): con 3 años el equipo gana bastante más que con 4–5 (2022 +18 % frente a +5 %,
+                                    # 2023 +38 % frente a +19 %) y cumple igual; con 1 año, peor. Antes (04/12): 2022–25, porque con solo
+                                    # 2024–25 los cortos nunca entraban; eso lo cubre ahora MIN_CORTOS (siempre 1 corto en el equipo).
 MIN_CORTOS = 1                      # cada equipo empieza con el mejor agente en corto (si hay), para poder ganar cuando baja.
                                     # Prueba 04/12/2026 eligiendo el 18/10 y mirando el vivo 19/10–3/12: +7,8 % y 100 % de semanas en verde
                                     # frente a +7,3 % / 86 % del modo anterior; 2022–23 +54 % (antes +12 %) y caída máx 8 % (antes 14 %)
@@ -531,8 +532,8 @@ def ataques(ac, mem, prm, k2, days):
 
 def build(ac, last_day, log=print):
     """1) Pasan todos los agentes que ganaron dinero (tras comisiones) en su examen de 2024–25.
-    2) Con ellos se forman equipos usando 2022–25 (los que más ganan cumpliendo las condiciones; 2022 fue bajista, así
-       también cuentan los que ganan cuando cae), empezando por el mejor agente en corto, con cada grado de prudencia.
+    2) Con ellos se forman equipos usando los 3 últimos años cerrados, 2023–25 (los que más ganan cumpliendo las
+       condiciones), empezando por el mejor agente en corto, con cada grado de prudencia.
     3) Cada equipo hace la prueba de 2026 (enero–hoy).
     4) Se quedan los 3 mejores (podio): primero los que ganan más semanas, y entre parecidos, el que más gana.
     Devuelve dict puesto -> propuesta."""
@@ -590,7 +591,7 @@ def build(ac, last_day, log=print):
     for pr in PRUDENCIAS:
         for prm in (BOLSA_PARAMS if BOLSA else PARAMS):
             team, cur = [], -1e9
-            if MIN_CORTOS:  # empieza con el agente en corto que mejor funciona en el equipo en 2022–25
+            if MIN_CORTOS:  # empieza con el agente en corto que mejor funciona en el equipo en 2023–25
                 best = None
                 for j in [c for c in chosen if is_short(cands[c])]:
                     v, _ = simulate(R[[j], :k1], E[[j], :k1], P[[j], :k1], G[[j], :k1], pr, prm, L=L[[j], :k1], fx=FX[:k1], coste=coste_reparto(ac))
@@ -599,7 +600,7 @@ def build(ac, last_day, log=print):
                         best = (sc, j)
                 if best:
                     team = [best[1]]
-            while len(team) < MAX_MIEMBROS:  # elige con 2022–25  # elige con 2024–25: va añadiendo al que más mejora al equipo
+            while len(team) < MAX_MIEMBROS:  # elige con 2023–25: va añadiendo al que más mejora al equipo
                 add = None
                 for j in chosen:
                     if j in team:
@@ -685,7 +686,7 @@ def update(ac, log=print):
         teams.pop(k)
     cond = "usdc" if ac.cfg.get("cotizar_en_usdc") else "eur"
     if SELECCION_DESDE != P1[0] or MIN_CORTOS:
-        cond += "|2022+corto"
+        cond += f"|{SELECCION_DESDE[:4]}+corto"  # al cambiar la ventana, los equipos se rehacen la próxima noche
     if BOLSA:
         cond += "|bolsa"  # bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
     # se rehacen si no existen, el día 1 de cada mes, o si han cambiado las condiciones (por ejemplo, pasar a USDC)

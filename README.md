@@ -27,7 +27,7 @@ El primer día nacen 100 agentes; después, 10 nuevos cada día, para que siempr
 - Un **equipo** es un grupo de agentes (pueden ser de BTC, ETH, SOL y XRP a la vez) que comparte **una sola cartera de 100 € ficticios**.
 - Cómo se forman (`src/equipos.py`), automáticamente:
   1. Pasan **todos los agentes que ganaron dinero** (tras comisiones) en su examen de 2024–25 (sin clones).
-  2. Con ellos se forman equipos usando **solo 2024–25**: los que más ganan cumpliendo las condiciones (`objetivo_equipo`: ganar más de la mitad de las semanas, al menos un 10 % al año y no caer más de un 25 %), con cada **grado de prudencia** y cada forma de repartir.
+  2. Con ellos se forman equipos usando **los 3 últimos años cerrados (2023–25)**, empezando siempre por el mejor agente en corto (laboratorio 08/12/2026: con 3 años ganan más que con 4–5 y cumplen igual): los que más ganan cumpliendo las condiciones (`objetivo_equipo`: ganar más de la mitad de las semanas, al menos un 10 % al año y no caer más de un 25 %), con cada **grado de prudencia** y cada forma de repartir.
   3. Cada equipo hace la **prueba de 2026** (enero–hoy).
   4. Se queda el **podio**: Halcón (1º), Lobo (2º) y Tortuga (3º); primero los que cumplen las condiciones en 2026, luego los que más semanas ganan y, entre parecidos, el que más gana.
 - **Todos buscan ganar lo máximo.** La prudencia solo cambia cómo priorizan: cada agente estima, para su operación abierta, la probabilidad de que acabe ganando y cuánto suele ganar (con su historial y el tipo de mercado); el dinero va primero a las operaciones con más probabilidad^prudencia × ganancia (1 = nada conservador, 3 = muy conservador).
