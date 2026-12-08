@@ -42,7 +42,8 @@
    ❌ **(07/12 10:05) Más dinero para los cortos en la bolsa (ver registro):** riesgo y tope ×1,5/×2/×3 para las operaciones en corto suben 2022 pero empeoran 2018 (el otro año bajista) y el total (185 → 158–176). No se integra.
    ❌ **(07/12 15:05) Tamaño del equipo con la bolsa (ver registro):** 4/8/10 miembros y 3 por mercado: con 3 por mercado gana más en años de subida pero cumple mucho menos en 2018 y 2022 (185 → 150–164); 8 con 2 por mercado, igual. Se queda 6 miembros y 2 por mercado.
    ❌ **(07/12 21:05) Asegurar la mitad con la bolsa (ver registro):** al +5/+10/+20 % o nunca: cuanto menos se asegura, más gana en años de subida y en 2023 (sin asegurar: total 185 → 199) pero peor cumple en 2018 y 2022 (19 → 12). No se integra; candidata si se prioriza rentabilidad. Pendiente: asegurar solo en régimen bajista.
-   ⏭️ **(Siguiente)** Fase 5: la idea de internet de la vuelta de las 10:00 si trae algo nuevo de verdad; si no, ideas que cambien qué agentes existen (los de horizonte más largo, que sí aprueban), en vez de seguir buscando dirección a 1–4 días (7 familias sin ventaja).
+   ❌ **(08/12 10:05) Asegurar la mitad solo en régimen bajista (ver registro):** media 100/200 d o tendencia 50 d quedan entre asegurar siempre y nunca (podios 191 → 188–195; 2022 19 → 14–16, 2023 26 → 30–32). No se integra; familia "asegurar" cerrada.
+   ⏭️ **(Siguiente)** Medir el coste de rehacer los equipos fuera del lunes (propuesta del 06/12); después la idea de internet de la vuelta de las 10:00 si trae algo nuevo de verdad, o ideas que cambien qué agentes existen (los de horizonte más largo, que sí aprueban), en vez de seguir buscando dirección a 1–4 días (7 familias sin ventaja).
 5. **Cada día (vuelta de las 10:00):** leer en internet cómo se entrenan hoy los agentes de trading con IA (métodos, papers, librerías) y elegir de ahí la prueba del día si es mejor que la del plan.
 
 ## Ampliación (29/11/2026, Abril): libertad total
