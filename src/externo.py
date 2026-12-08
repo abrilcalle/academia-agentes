@@ -11,6 +11,10 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
   * Deribit (BTC-PERPETUAL y ETH-PERPETUAL desde 08/2018-2019), cada hora: funding_deribit_<sym>.csv
     (ts,rate = financiación de esa hora). BitMEX responde 403 desde GitHub (01/12/2026), Deribit lo sustituye.
 
+- Bolsa y economía de EE. UU. (FRED, Reserva Federal de St. Louis, diario, sin clave; añadido el 08/12/2026 a
+  petición de Abril: "que los agentes estén al día de todo"): Nasdaq (NASDAQCOM), S&P 500 (SP500), volatilidad VIX
+  (VIXCLS), dólar (DTWEXBGS) y bono a 10 años (DGS10): fred_<serie>.csv (date,value).
+
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
 import csv
@@ -76,6 +80,31 @@ def update_fng(folder, log=print):
     rows.update(new)
     _save(path, rows, ["date", "value"])
     log(f"Miedo y codicia: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+FRED_SERIES = ["NASDAQCOM", "SP500", "VIXCLS", "DTWEXBGS", "DGS10"]
+
+
+def parse_fred(text):
+    out = {}
+    for row in csv.reader(io.StringIO(text)):
+        if len(row) < 2 or not row[0][:1].isdigit():
+            continue
+        try:
+            out[row[0]] = str(float(row[1]))
+        except ValueError:  # "." = día sin dato (festivo)
+            continue
+    return out
+
+
+def update_fred(folder, sid, log=print):
+    path = os.path.join(folder, f"fred_{sid.lower()}.csv")
+    rows = _load(path)
+    rows.update(parse_fred(_raw(FRED.format(sid=sid), timeout=60).decode()))
+    _save(path, rows, ["date", "value"])
+    log(f"FRED {sid}: {len(rows)} días ({min(rows)} -> {max(rows)})")
     return rows
 
 
@@ -211,6 +240,8 @@ def update_all(root, today=None, budget_s=600, log=print):
         tareas.append((f"deribit_{a}", lambda a=a: update_deribit(folder, a, deadline, today, log)))
     for a in BINANCE_SYMS:
         tareas.append((f"binance_{a}", lambda a=a: update_binance(folder, a, deadline, today, log)))
+    for sid in FRED_SERIES:
+        tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
     for name, fn in tareas:
         if time.time() > deadline:
             fallos.append(f"{name} (sin tiempo)")
