@@ -14,6 +14,8 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
 - Bolsa y economía de EE. UU. (FRED, Reserva Federal de St. Louis, diario, sin clave; añadido el 08/12/2026 a
   petición de Abril: "que los agentes estén al día de todo"): Nasdaq (NASDAQCOM), S&P 500 (SP500), volatilidad VIX
   (VIXCLS), dólar (DTWEXBGS) y bono a 10 años (DGS10): fred_<serie>.csv (date,value).
+- Oro (08/12/2026, Abril): Bitvavo no tiene tokens de oro, así que el oro solo se usa como DATO. Precio diario de
+  PAXG (token respaldado 1:1 por una onza de oro) en Binance spot, desde que cotiza (2019-2020): paxg_1d.csv (date,close).
 
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
@@ -186,6 +188,49 @@ def update_binance(folder, asset, deadline, today, log=print):
     return rows
 
 
+PAXG_ZIP = "https://data.binance.vision/data/spot/monthly/klines/PAXGUSDT/1d/PAXGUSDT-1d-{ym}.zip"
+
+
+def parse_klines_zip(blob):
+    """Velas diarias de Binance spot: fecha -> cierre (marca de tiempo en ms o, desde 2025, en µs)."""
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            for row in csv.reader(io.StringIO(z.read(name).decode())):
+                if len(row) < 5 or not row[0].strip().isdigit():
+                    continue
+                t = int(row[0])
+                t = t / 1e6 if t > 1e14 else t / 1e3
+                out[dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat()] = repr(float(row[4]))
+    return out
+
+
+def update_paxg(folder, deadline, today, log=print):
+    path = os.path.join(folder, "paxg_1d.csv")
+    rows = _load(path)
+    have = {k[:7] for k in rows}
+    y, m, n, fallos = 2019, 9, 0, 0
+    lim = today - dt.timedelta(days=40)
+    while (y, m) < (today.year, today.month) and time.time() < deadline:
+        ym = f"{y}-{m:02d}"
+        if ym not in have or (y, m) >= (lim.year, lim.month):
+            try:
+                got = parse_klines_zip(_raw(PAXG_ZIP.format(ym=ym)))
+                rows.update(got)
+                n += len(got)
+            except Exception:  # noqa: BLE001  (mes sin fichero: aún no cotizaba)
+                fallos += 1
+                if fallos >= 15 and not rows:
+                    raise RuntimeError("data.binance.vision no tiene PAXGUSDT")
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    if rows:
+        _save(path, rows, ["date", "close"])
+        log(f"Oro (PAXG): +{n} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 def parse_deribit(payload):
     out = {}
     for it in payload.get("result") or []:
@@ -240,6 +285,7 @@ def update_all(root, today=None, budget_s=600, log=print):
         tareas.append((f"deribit_{a}", lambda a=a: update_deribit(folder, a, deadline, today, log)))
     for a in BINANCE_SYMS:
         tareas.append((f"binance_{a}", lambda a=a: update_binance(folder, a, deadline, today, log)))
+    tareas.append(("oro_paxg", lambda: update_paxg(folder, deadline, today, log)))
     for sid in FRED_SERIES:
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
     for name, fn in tareas:
