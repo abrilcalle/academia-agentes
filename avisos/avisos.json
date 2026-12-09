@@ -100,6 +100,14 @@
    "titulo": "Mapas de liquidaciones",
    "texto": "Usar los niveles donde se cerrarían a la fuerza muchas posiciones apalancadas (el precio suele ir a buscarlos) como información extra para los agentes. Visto en un vídeo de Alejo Rolls. Pegas: los datos suelen ser de pago (Coinglass) y sin historial de años, que es lo que hace falta para examinar a los agentes.",
    "estado": "pendiente"
+  },
+  {
+   "id": "fred-api-key",
+   "fecha": "2026-12-09",
+   "tipo": "hacer",
+   "titulo": "Clave gratuita de FRED para los datos de la bolsa de EE. UU.",
+   "texto": "Para probar si la bolsa de EE. UU. (Nasdaq, S&P 500), el dólar y el bono avisan de las caídas de las cripto, hace falta descargarlos cada noche. Sin clave, FRED no responde desde GitHub y Yahoo y Stooq lo bloquean (el VIX sí llega, de CBOE). Pasos (5 minutos, gratis): 1) crea una cuenta en fredaccount.stlouisfed.org y pide una 'API key' en 'API Keys'; 2) en GitHub, repositorio academia-agentes → Settings → Secrets and variables → Actions → New repository secret, nombre FRED_API_KEY, valor la clave. Desde esa noche el sistema la usa solo.",
+   "estado": "pendiente"
   }
  ]
 }

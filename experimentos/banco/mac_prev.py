@@ -28,7 +28,7 @@ def serie(*names):
 
 NAS, NASr = serie('fred_nasdaqcom', 'yahoo_nasdaq')
 SPX, _ = serie('yahoo_sp500', 'fred_sp500')
-VIX, _ = serie('fred_vixcls', 'yahoo_vix')
+VIX, _ = serie('cboe_vix', 'fred_vixcls', 'yahoo_vix')
 USD, _ = serie('yahoo_dolar', 'fred_dtwexbgs')
 B10, _ = serie('fred_dgs10', 'yahoo_bono10')
 ORO, _ = serie('yahoo_oro', 'paxg_1d')

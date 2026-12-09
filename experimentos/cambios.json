@@ -94,5 +94,9 @@
  {
   "fecha": "2026-12-08",
   "texto": "Los equipos se forman ahora con los 3 últimos años (2023–25) en vez de 4 (2022–25). Probado en 2019–23: con 3 años de historia los equipos ganan bastante más (2022 +18 % frente a +5 %, 2023 +38 % frente a +19 %) y cumplen igual; con más años, peor. Los equipos se rehacen esta noche."
+ },
+ {
+  "fecha": "2026-12-09",
+  "texto": "Arreglada la descarga de datos de EE. UU.: FRED no respondía desde GitHub (y Yahoo/Stooq lo bloquean). Ya llega el VIX (CBOE, desde 2015); para Nasdaq, S&P 500, dólar y bono hace falta una clave gratuita de FRED (aviso nuevo). Probado hoy: ni el VIX ni el oro avisan de las caídas de las cripto fuera del entreno (igual que el azar); no se cambia nada de los equipos."
  }
 ]
