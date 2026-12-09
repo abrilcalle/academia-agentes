@@ -31,6 +31,7 @@ import io
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -402,8 +403,9 @@ def update_deribit(folder, asset, deadline, today, log=print, since=dt.date(2018
 # una petición cada 5 s. Se baja por trozos de 6 meses (para que la resolución sea diaria) y solo lo que falta.
 GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode={mode}&format=csv"
          "&startdatetime={a}000000&enddatetime={b}235959")
-GDELT_TEMAS = {"bitcoin": "bitcoin", "ethereum": "ethereum", "solana": "solana",
-               "xrp": "(xrp OR ripple)", "cripto": "(cryptocurrency OR crypto)"}
+GDELT_TEMAS = {"bitcoin": "bitcoin", "cripto": "(cryptocurrency OR crypto)", "ethereum": "ethereum",
+               "xrp": "(xrp OR ripple)", "solana": "solana"}
+GDELT_DIAS = 366  # trozos de un año (si GDELT devolviera menos resolución que diaria, se parte en trozos de 6 meses)
 GDELT_MODOS = {"tono": "timelinetone", "vol": "timelinevolraw"}
 
 
@@ -418,6 +420,8 @@ def parse_gdelt(text, modo):
             d = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
         d = d[:10]
         if len(d) != 10 or not d[:4].isdigit():
+            continue
+        if "total" in row[1].lower():  # volraw trae también "Total Monitored Articles" (todas las noticias del día)
             continue
         try:
             v = float(row[2])
@@ -437,11 +441,29 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
     ini = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=3)) if rows else dt.date(2017, 1, 1)
     q = urllib.parse.quote(GDELT_TEMAS[tema])
     n0 = len(rows)
+    dias = GDELT_DIAS
     while ini < today and time.time() < deadline:
-        fin = min(today - dt.timedelta(days=1), ini + dt.timedelta(days=181))
+        fin = min(today - dt.timedelta(days=1), ini + dt.timedelta(days=dias - 1))
         url = GDELT.format(q=q, mode=GDELT_MODOS[modo], a=ini.strftime("%Y%m%d"), b=fin.strftime("%Y%m%d"))
-        txt = _raw_nav(url, timeout=60, intentos=2).decode("utf-8", "replace")
+        txt = None
+        for espera in (0, 30, 60, 120):  # GDELT da 429 desde GitHub si se pregunta seguido (09/12/2026)
+            if espera:
+                if time.time() + espera > deadline:
+                    break
+                time.sleep(espera)
+            try:
+                txt = _raw_nav(url, timeout=60, intentos=1).decode("utf-8", "replace")
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    raise
+        if txt is None:
+            raise RuntimeError("GDELT 429 (demasiadas peticiones)")
         got = parse_gdelt(txt, modo)
+        if got and len(got) < 0.8 * ((fin - ini).days + 1) and dias > 60:
+            dias = dias // 2  # resolución más gruesa que diaria: trozos más cortos
+            time.sleep(6)
+            continue
         if not got and "<" in txt[:200]:
             raise RuntimeError(txt[:120].replace("\n", " "))
         rows.update(got)
