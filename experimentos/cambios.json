@@ -98,5 +98,9 @@
  {
   "fecha": "2026-12-09",
   "texto": "Arreglada la descarga de datos de EE. UU.: FRED no respondía desde GitHub (y Yahoo/Stooq lo bloquean). Ya llega el VIX (CBOE, desde 2015); para Nasdaq, S&P 500, dólar y bono hace falta una clave gratuita de FRED (aviso nuevo). Probado hoy: ni el VIX ni el oro avisan de las caídas de las cripto fuera del entreno (igual que el azar); no se cambia nada de los equipos."
+ },
+ {
+  "fecha": "2026-12-09",
+  "texto": "Noticias: desde hoy el sistema descarga de GDELT (gratis) el tono y la cantidad de noticias de cada día sobre bitcoin, ethereum, XRP, solana y las cripto en general, desde 2017, para probar si avisan de las caídas. GDELT limita las descargas desde GitHub, así que el historial se completa poco a poco (cada 4 horas); la prueba se hará en cuanto esté completo."
  }
 ]

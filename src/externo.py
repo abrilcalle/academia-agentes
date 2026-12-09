@@ -435,7 +435,12 @@ def parse_gdelt(text, modo):
     return {d: f"{s:.0f}" for d, (s, n) in acc.items()}
 
 
+_GDELT_429 = [0]  # si GDELT sigue diciendo 429 tras los reintentos dos veces, se deja para la próxima ejecución
+
+
 def update_gdelt(folder, tema, modo, deadline, today, log=print):
+    if _GDELT_429[0] >= 2:
+        raise RuntimeError("GDELT 429: se deja para la próxima ejecución")
     path = os.path.join(folder, f"gdelt_{modo}_{tema}.csv")
     rows = _load(path)
     ini = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=3)) if rows else dt.date(2017, 1, 1)
@@ -458,6 +463,7 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
                 if e.code != 429:
                     raise
         if txt is None:
+            _GDELT_429[0] += 1
             raise RuntimeError("GDELT 429 (demasiadas peticiones)")
         got = parse_gdelt(txt, modo)
         if got and len(got) < 0.8 * ((fin - ini).days + 1) and dias > 60:
@@ -475,8 +481,9 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
     return rows
 
 
-def update_all(root, today=None, budget_s=600, log=print):
-    """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron."""
+def update_all(root, today=None, budget_s=600, log=print, solo=None):
+    """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron.
+    solo="gdelt": solo las noticias (el flujo datos-externos lo lanza cada 4 h hasta tener todo el historial)."""
     folder = os.path.join(root, "data", "externo")
     today = today or dt.datetime.now(dt.timezone.utc).date()
     deadline = time.time() + budget_s
@@ -500,6 +507,8 @@ def update_all(root, today=None, budget_s=600, log=print):
         for modo in GDELT_MODOS:
             tareas.append((f"gdelt_{modo}_{tema}",
                            lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
+    if solo:
+        tareas = [t for t in tareas if t[0].startswith(solo)]
     for name, fn in tareas:
         if time.time() > deadline:
             fallos.append(f"{name} (sin tiempo)")
