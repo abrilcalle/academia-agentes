@@ -88,6 +88,8 @@ def update_fng(folder, log=print):
 
 
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+FRED_API = ("https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_key={key}&file_type=json"
+            "&observation_start={desde}")
 FRED_SERIES = ["NASDAQCOM", "SP500", "VIXCLS", "DTWEXBGS", "DGS10"]
 
 
@@ -125,7 +127,12 @@ def update_fred(folder, sid, log=print):
     path = os.path.join(folder, f"fred_{sid.lower()}.csv")
     rows = _load(path)
     desde = (max(rows)[:4] + "-01-01") if rows else "2015-01-01"
-    rows.update(parse_fred(_raw_nav(FRED.format(sid=sid) + f"&cosd={desde}").decode()))
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:  # API oficial con clave gratuita (la página de gráficos no responde desde GitHub, 09/12/2026)
+        got = json.loads(_raw_nav(FRED_API.format(sid=sid, key=key, desde=desde), timeout=30))
+        rows.update({o["date"]: str(float(o["value"])) for o in got.get("observations", []) if o.get("value") not in (".", None, "")})
+    else:
+        rows.update(parse_fred(_raw_nav(FRED.format(sid=sid) + f"&cosd={desde}", timeout=20, intentos=1).decode()))
     _save(path, rows, ["date", "value"])
     log(f"FRED {sid}: {len(rows)} días ({min(rows)} -> {max(rows)})")
     return rows
@@ -160,12 +167,67 @@ def update_yahoo(folder, name, today, log=print):
         a = int(dt.datetime.fromisoformat(max(rows)).replace(tzinfo=dt.timezone.utc).timestamp()) - 20 * 86400
     b = int(dt.datetime.combine(today, dt.time(), dt.timezone.utc).timestamp()) + 86400
     url = YAHOO.format(sym=quote(YAHOO_SYMS[name]), a=a, b=b)
-    got = parse_yahoo(json.loads(_raw_nav(url, timeout=30)))
+    got = parse_yahoo(json.loads(_raw_nav(url, timeout=30, intentos=1)))
     if not got:
         raise RuntimeError(f"Yahoo sin datos para {YAHOO_SYMS[name]}")
     rows.update(got)
     _save(path, rows, ["date", "close"])
     log(f"Yahoo {name}: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+# Otras fuentes sin clave (09/12/2026: desde GitHub FRED no responde y Yahoo da 429):
+# - Stooq (CSV diario): Nasdaq, S&P 500, dólar (DXY), bono 10 años EE. UU., oro -> stooq_<nombre>.csv (date,close)
+# - CBOE: historia oficial del VIX -> cboe_vix.csv (date,close)
+STOOQ = "https://stooq.com/q/d/l/?s={sym}&i=d"
+STOOQ_SYMS = {"nasdaq": "^ndq", "sp500": "^spx", "dolar": "dx.f", "bono10": "10usy.b", "oro": "xauusd"}
+CBOE_VIX = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+
+
+def parse_csv_close(text, col_fecha=0, col_close=None):
+    out = {}
+    rd = list(csv.reader(io.StringIO(text)))
+    if not rd:
+        return out
+    head = [h.strip().lower() for h in rd[0]]
+    ci = col_close if col_close is not None else (head.index("close") if "close" in head else len(head) - 1)
+    for row in rd[1:]:
+        if len(row) <= ci:
+            continue
+        f = row[col_fecha].strip()
+        try:
+            if "/" in f:  # CBOE: MM/DD/AAAA
+                m, d, y = f.split("/")
+                f = f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
+            dt.date.fromisoformat(f)
+            out[f] = repr(float(row[ci]))
+        except ValueError:
+            continue
+    return out
+
+
+def update_stooq(folder, name, log=print):
+    path = os.path.join(folder, f"stooq_{name}.csv")
+    rows = _load(path)
+    got = parse_csv_close(_raw_nav(STOOQ.format(sym=STOOQ_SYMS[name]), timeout=30, intentos=1).decode(errors="replace"))
+    got = {k: v for k, v in got.items() if k >= "2015-01-01"}
+    if not got:
+        raise RuntimeError(f"Stooq sin datos para {STOOQ_SYMS[name]}")
+    rows.update(got)
+    _save(path, rows, ["date", "close"])
+    log(f"Stooq {name}: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+def update_cboe_vix(folder, log=print):
+    path = os.path.join(folder, "cboe_vix.csv")
+    rows = _load(path)
+    got = parse_csv_close(_raw_nav(CBOE_VIX, timeout=30, intentos=1).decode(errors="replace"))
+    if not got:
+        raise RuntimeError("CBOE sin datos del VIX")
+    rows.update({k: v for k, v in got.items() if k >= "2015-01-01"})
+    _save(path, rows, ["date", "close"])
+    log(f"CBOE VIX: {len(rows)} días ({min(rows)} -> {max(rows)})")
     return rows
 
 
@@ -347,6 +409,9 @@ def update_all(root, today=None, budget_s=600, log=print):
     tareas.append(("oro_paxg", lambda: update_paxg(folder, deadline, today, log)))
     for sid in FRED_SERIES:
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
+    tareas.append(("cboe_vix", lambda: update_cboe_vix(folder, log)))
+    for name in STOOQ_SYMS:
+        tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
         tareas.append((f"yahoo_{name}", lambda name=name: update_yahoo(folder, name, today, log)))
     for name, fn in tareas:

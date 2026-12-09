@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Descargar
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=600)"
       - name: Guardar
         run: |

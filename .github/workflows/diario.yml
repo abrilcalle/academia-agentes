@@ -45,6 +45,7 @@ jobs:
       - name: Ejecutar el día
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python run_daily.py --kronos-tiempo 1200
 
       - name: Guardar resultados
