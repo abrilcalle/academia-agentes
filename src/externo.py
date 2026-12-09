@@ -19,6 +19,10 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
 - Oro (08/12/2026, Abril): Bitvavo no tiene tokens de oro, así que el oro solo se usa como DATO. Precio diario de
   PAXG (token respaldado 1:1 por una onza de oro) en Binance spot, desde que cotiza (2019-2020): paxg_1d.csv (date,close).
 
+- Noticias (09/12/2026, paso 2 del orden de Abril): GDELT DOC 2.0 (gratis, sin clave; las líneas de tiempo llegan
+  hasta el 01/01/2017). Por tema (bitcoin, ethereum, solana, xrp, cripto en general), por día: tono medio de las
+  noticias (gdelt_tono_<tema>.csv) y número de artículos (gdelt_vol_<tema>.csv), (date,value).
+
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
 import csv
@@ -27,6 +31,7 @@ import io
 import json
 import os
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -393,6 +398,61 @@ def update_deribit(folder, asset, deadline, today, log=print, since=dt.date(2018
     return rows
 
 
+# Noticias: GDELT DOC 2.0 (timelinetone = tono medio; timelinevolraw = número de artículos). GDELT pide no más de
+# una petición cada 5 s. Se baja por trozos de 6 meses (para que la resolución sea diaria) y solo lo que falta.
+GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode={mode}&format=csv"
+         "&startdatetime={a}000000&enddatetime={b}235959")
+GDELT_TEMAS = {"bitcoin": "bitcoin", "ethereum": "ethereum", "solana": "solana",
+               "xrp": "(xrp OR ripple)", "cripto": "(cryptocurrency OR crypto)"}
+GDELT_MODOS = {"tono": "timelinetone", "vol": "timelinevolraw"}
+
+
+def parse_gdelt(text, modo):
+    """CSV de GDELT -> {AAAA-MM-DD: valor diario}. Tono: media del día; volumen: suma del día."""
+    acc = {}
+    for row in csv.reader(io.StringIO(text.lstrip("\ufeff"))):
+        if len(row) < 3:
+            continue
+        d = row[0].strip().replace("/", "-")
+        if len(d) >= 8 and d[:8].isdigit():
+            d = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+        d = d[:10]
+        if len(d) != 10 or not d[:4].isdigit():
+            continue
+        try:
+            v = float(row[2])
+        except ValueError:
+            continue
+        a = acc.setdefault(d, [0.0, 0])
+        a[0] += v
+        a[1] += 1
+    if modo == "tono":
+        return {d: f"{s / n:.4f}" for d, (s, n) in acc.items() if n}
+    return {d: f"{s:.0f}" for d, (s, n) in acc.items()}
+
+
+def update_gdelt(folder, tema, modo, deadline, today, log=print):
+    path = os.path.join(folder, f"gdelt_{modo}_{tema}.csv")
+    rows = _load(path)
+    ini = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=3)) if rows else dt.date(2017, 1, 1)
+    q = urllib.parse.quote(GDELT_TEMAS[tema])
+    n0 = len(rows)
+    while ini < today and time.time() < deadline:
+        fin = min(today - dt.timedelta(days=1), ini + dt.timedelta(days=181))
+        url = GDELT.format(q=q, mode=GDELT_MODOS[modo], a=ini.strftime("%Y%m%d"), b=fin.strftime("%Y%m%d"))
+        txt = _raw_nav(url, timeout=60, intentos=2).decode("utf-8", "replace")
+        got = parse_gdelt(txt, modo)
+        if not got and "<" in txt[:200]:
+            raise RuntimeError(txt[:120].replace("\n", " "))
+        rows.update(got)
+        _save(path, rows, ["date", "value"])
+        ini = fin + dt.timedelta(days=1)
+        time.sleep(5.5)
+    if rows:
+        log(f"GDELT {modo} {tema}: {len(rows)} días (+{len(rows) - n0}; {min(rows)} -> {max(rows)})")
+    return rows
+
+
 def update_all(root, today=None, budget_s=600, log=print):
     """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron."""
     folder = os.path.join(root, "data", "externo")
@@ -414,6 +474,10 @@ def update_all(root, today=None, budget_s=600, log=print):
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
         tareas.append((f"yahoo_{name}", lambda name=name: update_yahoo(folder, name, today, log)))
+    for tema in GDELT_TEMAS:
+        for modo in GDELT_MODOS:
+            tareas.append((f"gdelt_{modo}_{tema}",
+                           lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
     for name, fn in tareas:
         if time.time() > deadline:
             fallos.append(f"{name} (sin tiempo)")

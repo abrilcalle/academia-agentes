@@ -1,6 +1,6 @@
 name: Datos externos
 
-# Descarga solo los datos externos (FRED, Yahoo, financiación, oro, miedo/codicia) a data/externo/ sin
+# Descarga solo los datos externos (FRED, Yahoo, noticias GDELT, financiación, oro, miedo/codicia) a data/externo/ sin
 # ejecutar la academia. La ejecución diaria ya los descarga; esto sirve para que el laboratorio los tenga
 # en el momento tras arreglar una fuente (09/12/2026).
 on:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   externo:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
       - name: Descargar
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=600)"
+        run: python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=2100)"
       - name: Guardar
         run: |
           git config user.name "academia-bot"
