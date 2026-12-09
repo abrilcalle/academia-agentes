@@ -1,0 +1,36 @@
+name: Datos externos
+
+# Descarga solo los datos externos (FRED, Yahoo, financiación, oro, miedo/codicia) a data/externo/ sin
+# ejecutar la academia. La ejecución diaria ya los descarga; esto sirve para que el laboratorio los tenga
+# en el momento tras arreglar una fuente (09/12/2026).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: academia
+  cancel-in-progress: false
+
+jobs:
+  externo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Descargar
+        run: python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=600)"
+      - name: Guardar
+        run: |
+          git config user.name "academia-bot"
+          git config user.email "academia-bot@users.noreply.github.com"
+          git add data/externo
+          git diff --cached --quiet || git commit -m "Datos externos"
+          git pull --rebase -X theirs origin main
+          git push

@@ -14,6 +14,8 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
 - Bolsa y economía de EE. UU. (FRED, Reserva Federal de St. Louis, diario, sin clave; añadido el 08/12/2026 a
   petición de Abril: "que los agentes estén al día de todo"): Nasdaq (NASDAQCOM), S&P 500 (SP500), volatilidad VIX
   (VIXCLS), dólar (DTWEXBGS) y bono a 10 años (DGS10): fred_<serie>.csv (date,value).
+  Si FRED no responde, la misma información llega de Yahoo Finance (09/12/2026): yahoo_<nombre>.csv (date,close)
+  con nasdaq, sp500, vix, dolar (DXY), bono10 y oro (futuro del oro, desde 2015).
 - Oro (08/12/2026, Abril): Bitvavo no tiene tokens de oro, así que el oro solo se usa como DATO. Precio diario de
   PAXG (token respaldado 1:1 por una onza de oro) en Binance spot, desde que cotiza (2019-2020): paxg_1d.csv (date,close).
 
@@ -101,12 +103,69 @@ def parse_fred(text):
     return out
 
 
+UA_NAVEGADOR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                              "Chrome/120.0 Safari/537.36", "Accept": "text/csv,*/*"}
+
+
+def _raw_nav(url, timeout=45, intentos=2):
+    """Como _raw pero con cabecera de navegador y reintento (FRED se quedaba colgado desde GitHub el 09/12/2026)."""
+    err = None
+    for i in range(intentos):
+        try:
+            req = urllib.request.Request(url, headers=UA_NAVEGADOR)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(2 + 3 * i)
+    raise err
+
+
 def update_fred(folder, sid, log=print):
     path = os.path.join(folder, f"fred_{sid.lower()}.csv")
     rows = _load(path)
-    rows.update(parse_fred(_raw(FRED.format(sid=sid), timeout=60).decode()))
+    desde = (max(rows)[:4] + "-01-01") if rows else "2015-01-01"
+    rows.update(parse_fred(_raw_nav(FRED.format(sid=sid) + f"&cosd={desde}").decode()))
     _save(path, rows, ["date", "value"])
     log(f"FRED {sid}: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+# Yahoo Finance (gráfico diario, sin clave): misma información que FRED desde otra fuente, por si FRED falla
+# (09/12/2026: FRED se quedó sin responder desde GitHub). Además el oro (futuro GC=F) con historia desde 2000,
+# más larga que PAXG. Fichero yahoo_<nombre>.csv (date,close).
+YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={a}&period2={b}&interval=1d"
+YAHOO_SYMS = {"nasdaq": "^IXIC", "sp500": "^GSPC", "vix": "^VIX", "dolar": "DX-Y.NYB", "bono10": "^TNX", "oro": "GC=F"}
+
+
+def parse_yahoo(payload):
+    out = {}
+    res = ((payload.get("chart") or {}).get("result") or [None])[0] or {}
+    ts = res.get("timestamp") or []
+    q = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+    cl = q.get("close") or []
+    for t, c in zip(ts, cl):
+        if c is None:
+            continue
+        out[dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d")] = repr(round(float(c), 6))
+    return out
+
+
+def update_yahoo(folder, name, today, log=print):
+    from urllib.parse import quote
+    path = os.path.join(folder, f"yahoo_{name}.csv")
+    rows = _load(path)
+    a = int(dt.datetime(2015, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+    if rows:
+        a = int(dt.datetime.fromisoformat(max(rows)).replace(tzinfo=dt.timezone.utc).timestamp()) - 20 * 86400
+    b = int(dt.datetime.combine(today, dt.time(), dt.timezone.utc).timestamp()) + 86400
+    url = YAHOO.format(sym=quote(YAHOO_SYMS[name]), a=a, b=b)
+    got = parse_yahoo(json.loads(_raw_nav(url, timeout=30)))
+    if not got:
+        raise RuntimeError(f"Yahoo sin datos para {YAHOO_SYMS[name]}")
+    rows.update(got)
+    _save(path, rows, ["date", "close"])
+    log(f"Yahoo {name}: {len(rows)} días ({min(rows)} -> {max(rows)})")
     return rows
 
 
@@ -288,6 +347,8 @@ def update_all(root, today=None, budget_s=600, log=print):
     tareas.append(("oro_paxg", lambda: update_paxg(folder, deadline, today, log)))
     for sid in FRED_SERIES:
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
+    for name in YAHOO_SYMS:
+        tareas.append((f"yahoo_{name}", lambda name=name: update_yahoo(folder, name, today, log)))
     for name, fn in tareas:
         if time.time() > deadline:
             fallos.append(f"{name} (sin tiempo)")
