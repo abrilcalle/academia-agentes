@@ -128,6 +128,7 @@ python run_daily.py --sin-kronos
 ## Antes de pasar a dinero real (revisar el día que se decida)
 - **Cortos:** comprobar si Bitvavo ya permite margin/cortos por API; si no, los agentes con `usa_cortos` no pueden operar solos.
 - **Órdenes limitadas:** la ejecución real debe ponerlas igual que el simulador (al último cierre y, si no se llenan, a mercado).
+- **Ejecutar cada hora:** el simulador calcula a los agentes de 1 h y 4 h como si actuaran cada hora. Si con dinero real solo actuaran una vez al día (como la ejecución diaria de GitHub, que además arranca 1–8 h tarde), el equipo cumpliría mucho menos (laboratorio 09/12/2026: podios 191 → 104–153 en 2018–23). Los diarios sí aguantan ese retraso. Hará falta un ejecutor horario fiable.
 - **Repositorio privado** antes de conectar la cuenta, y la clave de la API de Bitvavo solo en GitHub Secrets, nunca en el código.
 - Revisión de seguridad completa (clave de Bitvavo, permisos, repositorio) antes de conectar la cuenta.
 - Empezar con poco dinero y solo con el equipo que cumpla el objetivo semanal durante 3 meses.
