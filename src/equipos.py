@@ -78,10 +78,13 @@ BOLSA = True                        # BOLSA COMÚN (laboratorio 05/12/2026, pedi
                                     # los BOLSA_PLAZO días (las que ganan siguen). 2018–23: podios que cumplen 167 → 196 de 360, 2022 1 → 29,
                                     # 2023 18 → 25. False = reparto de antes (PARAMS + reserva).
 BOLSA_RIESGO = {1: 0.02, 2: 0.015, 3: 0.01}  # parte de la cartera que se arriesga por operación (regla del 1–2 %) según la prudencia
-BOLSA_PLAZO = 7                     # días máximos de una operación que no va ganando
+BOLSA_PLAZO = 4                     # días máximos de una operación que no va ganando. Laboratorio 10/12/2026: con la ventana de 3 años
+                                    # (banco a fecha 2019–23) 4 días en vez de 7: 2022 equipos que cumplen 3 → 11 de 18 (+12 → +24 %), 2023 igual
+                                    # (18 de 18, +26 %); 2–4 días ayudan en 2022, 5–14 no. Coste: algo menos en los años muy alcistas.
 BOLSA_SIGUE_SI_GANA = True          # al llegar al plazo, si la operación va ganando, sigue hasta que el agente cierre o la tendencia la bloquee
 BOLSA_COSTE = 0.0008                # coste de entrar o salir antes que el agente (comisión + deslizamiento USDC)
-BOLSA_PARAMS = [dict(tope=c, rmult=r, bolsa=True) for c in (0.3, 0.45, 0.6) for r in (0.75, 1.0, 1.5)]
+BOLSA_PARAMS = [dict(tope=c, rmult=r, bolsa=True, plazo=BOLSA_PLAZO) for c in (0.3, 0.45, 0.6) for r in (0.75, 1.0, 1.5)]
+BOLSA_PLAZO_ANTES = 7               # plazo de los periodos en vivo hechos antes del 10/12/2026 (sin 'plazo' en sus params: no se reescriben)
 BLOQUEADO = -1.0                    # valor de P para una operación a la que el equipo no da dinero (va contra la tendencia)
 
 
@@ -391,7 +394,8 @@ def pool_step(S, p, e, g, l, prudencia, prm):
             done[j] = False
         if st[j] > 0:
             cerro, bloq = e[j] <= 0.05, p[j] < 0
-            plazo = bool(BOLSA_PLAZO and age[j] >= BOLSA_PLAZO)
+            pz = prm.get("plazo", BOLSA_PLAZO_ANTES)
+            plazo = bool(pz and age[j] >= pz)
             if plazo and BOLSA_SIGUE_SI_GANA and st[j] >= ent[j]:
                 plazo = False
             if cerro or bloq or plazo:
@@ -688,7 +692,7 @@ def update(ac, log=print):
     if SELECCION_DESDE != P1[0] or MIN_CORTOS:
         cond += f"|{SELECCION_DESDE[:4]}+corto"  # al cambiar la ventana, los equipos se rehacen la próxima noche
     if BOLSA:
-        cond += "|bolsa"  # bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
+        cond += "|bolsa" + (f"{BOLSA_PLAZO}d" if BOLSA_PLAZO != 7 else "")  # (10/12/2026) al cambiar el plazo se rehacen; bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
     # se rehacen si no existen, el día 1 de cada mes, o si han cambiado las condiciones (por ejemplo, pasar a USDC)
     need = {t for t in TIPOS if t not in teams or not teams[t].get("periodos") or start.weekday() == 0
             or teams[t]["periodos"][-1].get("condiciones", "eur") != cond}

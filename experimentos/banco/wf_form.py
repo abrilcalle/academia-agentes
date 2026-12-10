@@ -20,7 +20,7 @@ D = np.array([d.toordinal() for d in days])
 
 
 def sim(team, s, pr, prm):
-    v, _ = pool.simulate_pool(R[team, s], E[team, s], P[team, s], G[team, s], pr, prm, L=L[team, s], fx=FXR[s], maxd=7, sd=SD[team])
+    v, _ = pool.simulate_pool(R[team, s], E[team, s], P[team, s], G[team, s], pr, prm, L=L[team, s], fx=FXR[s], maxd=int(os.environ.get('MAXD','7')), sd=SD[team])
     return eq.stats(days[s], v)
 
 
@@ -65,7 +65,7 @@ def form(s):
 
 mons = [k for k, d in enumerate(days) if d.weekday() == 0 and dt.date(2019, 1, 1) <= d <= dt.date(2023, 12, 31)]
 part, nparts = [int(x) for x in os.environ.get("PART", "0/1").split("/")]
-mons = mons[part::nparts]
+mons = mons[::int(os.environ.get("CADA","1"))][part::nparts]
 out = {}
 import time
 for k in mons:
