@@ -4,7 +4,12 @@ name: Datos externos
 # ejecutar la academia. La ejecución diaria ya los descarga; esto sirve para que el laboratorio los tenga
 # en el momento tras arreglar una fuente (09/12/2026).
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: "Solo las fuentes que empiezan por (p. ej. cadena, gdelt); vacío = todas"
+        required: false
+        default: ""
   schedule:
     - cron: "15 3-23/4 * * *"   # noticias GDELT por trozos (GitHub recibe 429 si se pregunta mucho); al estar al día tarda 1-2 min
 
@@ -30,7 +35,7 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then SOLO='"gdelt"'; else SOLO=None; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then SOLO='"gdelt"'; elif [ -n "${{ github.event.inputs.solo }}" ]; then SOLO='"${{ github.event.inputs.solo }}"'; else SOLO=None; fi
           python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=1800, solo=$SOLO)"
       - name: Guardar
         run: |

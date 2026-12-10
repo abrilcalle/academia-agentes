@@ -23,6 +23,12 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
   hasta el 01/01/2017). Por tema (bitcoin, ethereum, solana, xrp, cripto en general), por día: tono medio de las
   noticias (gdelt_tono_<tema>.csv) y número de artículos (gdelt_vol_<tema>.csv), (date,value).
 
+- Datos de la cadena y stablecoins (10/12/2026, paso 3 del orden de Abril), gratis y con historial:
+  * Coin Metrics Community API (sin clave), por activo y día: direcciones activas, transacciones, MVRV, entradas y
+    salidas de exchanges, saldo en exchanges... (solo las métricas que la versión gratuita da):
+    cm_<activo>_<métrica>.csv (date,value).
+  * DefiLlama: dinero total en stablecoins (USD) por día desde 2017: llama_stables.csv (date,value).
+
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
 import csv
@@ -481,6 +487,73 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
     return rows
 
 
+# Datos de la cadena (10/12/2026): Coin Metrics Community (gratis, sin clave; 10 peticiones cada 6 s) y DefiLlama.
+CM = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets={a}&metrics={m}&frequency=1d"
+      "&start_time={ini}&page_size=10000")
+CM_ACTIVOS = ("btc", "eth", "xrp", "sol")
+CM_METRICAS = ("AdrActCnt", "TxCnt", "CapMVRVCur", "FlowInExNtv", "FlowOutExNtv", "SplyExNtv", "TxTfrValAdjUSD",
+               "HashRate", "NVTAdj", "CapMrktCurUSD", "SplyAct1d", "AdrBalUSD10KCnt")
+LLAMA_STABLES = "https://stablecoins.llama.fi/stablecoincharts/all"
+
+
+def parse_cm(payload, metrica):
+    out = {}
+    for r in payload.get("data", []):
+        v = r.get(metrica)
+        if v not in (None, ""):
+            out[r["time"][:10]] = v
+    return out
+
+
+def update_cm(folder, activo, metrica, today, log=print):
+    path = os.path.join(folder, f"cm_{activo}_{metrica}.csv")
+    rows = _load(path)
+    ini = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=3)) if rows else dt.date(2017, 1, 1)
+    if rows and ini >= today - dt.timedelta(days=4):
+        return rows
+    url = CM.format(a=activo, m=metrica, ini=ini.isoformat())
+    n0 = len(rows)
+    for _ in range(10):
+        try:
+            payload = json.loads(_raw(url, timeout=60))
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 403, 404):  # métrica no disponible en la versión gratuita: se apunta y se sigue
+                raise RuntimeError(f"no disponible ({e.code})")
+            raise
+        rows.update(parse_cm(payload, metrica))
+        url = payload.get("next_page_url")
+        time.sleep(0.7)
+        if not url:
+            break
+    if rows:
+        _save(path, rows, ["date", "value"])
+        log(f"Coin Metrics {activo} {metrica}: {len(rows)} días (+{len(rows) - n0}; {min(rows)} -> {max(rows)})")
+    return rows
+
+
+def parse_llama(payload):
+    out = {}
+    for r in payload:
+        try:
+            d = dt.datetime.fromtimestamp(int(r["date"]), dt.timezone.utc).date().isoformat()
+            v = r.get("totalCirculatingUSD") or r.get("totalCirculating") or {}
+            out[d] = f"{sum(float(x) for x in v.values()):.0f}"
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def update_llama(folder, log=print):
+    path = os.path.join(folder, "llama_stables.csv")
+    rows = _load(path)
+    got = parse_llama(json.loads(_raw(LLAMA_STABLES, timeout=60)))
+    rows.update(got)
+    if rows:
+        _save(path, rows, ["date", "value"])
+        log(f"DefiLlama stablecoins: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 def update_all(root, today=None, budget_s=600, log=print, solo=None):
     """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron.
     solo="gdelt": solo las noticias (el flujo datos-externos lo lanza cada 4 h hasta tener todo el historial)."""
@@ -499,6 +572,10 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
     for sid in FRED_SERIES:
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
     tareas.append(("cboe_vix", lambda: update_cboe_vix(folder, log)))
+    tareas.append(("cadena_llama", lambda: update_llama(folder, log)))
+    for a in CM_ACTIVOS:
+        for m in CM_METRICAS:
+            tareas.append((f"cadena_cm_{a}_{m}", lambda a=a, m=m: update_cm(folder, a, m, today, log)))
     for name in STOOQ_SYMS:
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
