@@ -490,9 +490,10 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
 # Datos de la cadena (10/12/2026): Coin Metrics Community (gratis, sin clave; 10 peticiones cada 6 s) y DefiLlama.
 CM = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets={a}&metrics={m}&frequency=1d"
       "&start_time={ini}&page_size=10000")
-CM_ACTIVOS = ("btc", "eth", "xrp", "sol")
-CM_METRICAS = ("AdrActCnt", "TxCnt", "CapMVRVCur", "FlowInExNtv", "FlowOutExNtv", "SplyExNtv", "TxTfrValAdjUSD",
-               "HashRate", "NVTAdj", "CapMrktCurUSD", "SplyAct1d", "AdrBalUSD10KCnt")
+# Solo las métricas que la versión gratuita da (comprobado el 10/12/2026; SOL no tiene ninguna, el resto da 403/400).
+_CM_BASE = ("AdrActCnt", "TxCnt", "CapMVRVCur", "CapMrktCurUSD")
+_CM_EXCH = ("FlowInExNtv", "FlowOutExNtv", "SplyExNtv")
+CM_METRICAS = {"btc": _CM_BASE + _CM_EXCH + ("HashRate",), "eth": _CM_BASE + _CM_EXCH, "xrp": _CM_BASE}
 LLAMA_STABLES = "https://stablecoins.llama.fi/stablecoincharts/all"
 
 
@@ -573,8 +574,8 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
     tareas.append(("cboe_vix", lambda: update_cboe_vix(folder, log)))
     tareas.append(("cadena_llama", lambda: update_llama(folder, log)))
-    for a in CM_ACTIVOS:
-        for m in CM_METRICAS:
+    for a, metricas in CM_METRICAS.items():
+        for m in metricas:
             tareas.append((f"cadena_cm_{a}_{m}", lambda a=a, m=m: update_cm(folder, a, m, today, log)))
     for name in STOOQ_SYMS:
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))

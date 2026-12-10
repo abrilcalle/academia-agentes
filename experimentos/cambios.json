@@ -102,5 +102,9 @@
  {
   "fecha": "2026-12-09",
   "texto": "Noticias: desde hoy el sistema descarga de GDELT (gratis) el tono y la cantidad de noticias de cada día sobre bitcoin, ethereum, XRP, solana y las cripto en general, desde 2017, para probar si avisan de las caídas. GDELT limita las descargas desde GitHub, así que el historial se completa poco a poco (cada 4 horas); la prueba se hará en cuanto esté completo."
+ },
+ {
+  "fecha": "2026-12-10",
+  "texto": "Datos nuevos: desde hoy el sistema descarga cada noche datos de la cadena (Coin Metrics, gratis: cuánto bitcoin y ether entra y sale de los exchanges, MVRV, direcciones activas, transacciones) y el dinero total en stablecoins (DefiLlama), desde 2017. Probado hoy: no avisan de la dirección a 1–7 días mejor que el azar fuera del entreno (2022–23), así que los agentes y equipos no cambian; quedan para el «comité» por mercado."
  }
 ]
