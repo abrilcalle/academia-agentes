@@ -54463,6 +54463,1025 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "ETH diario: la onda de Weis gira al alza con la EMA 8 del cierre sobre la de la apertura (wjsharples1, aproximado)",
+      "fuente": "wjsharples1, idea de TradingView 'Simple and Profitable Cryptocurrency Trading Strategy' (https://in.tradingview.com/chart/ETHUSD/Bya5h7aP-Simple-and-Profitable-Cryptocurrency-Trading-Strategy): en ETH diario, Weis Wave Volume (LazyBear, 5) que cambia de color con la EMA 8 del cierre separada de la EMA 8 de la apertura; salida cuando la onda de Weis cambia de lado. Probado por el autor en 4 h y superiores. Aproximado: precio que sube en 2 velas, cierre sobre la EMA 8 y subida del 2 % en 8 velas; salida en cuanto baja 2 velas seguidas.",
+      "idea": "En ETH, comprar cuando la onda de precio y volumen se da la vuelta al alza con las medias cortas a favor, y salir en cuanto se gira.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ],
+          [
+            "sobre_ema",
+            8
+          ],
+          [
+            "impulso_sube",
+            8,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            2,
+            0.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH diario: la onda de Weis gira a la baja bajo la EMA 8 (wjsharples1, corto, aproximado)",
+      "fuente": "wjsharples1, idea de TradingView 'Simple and Profitable Cryptocurrency Trading Strategy' (https://in.tradingview.com/chart/ETHUSD/Bya5h7aP-Simple-and-Profitable-Cryptocurrency-Trading-Strategy): en ETH diario, Weis Wave Volume (LazyBear, 5) que cambia de color con la EMA 8 del cierre separada de la EMA 8 de la apertura; salida cuando la onda de Weis cambia de lado. Probado por el autor en 4 h y superiores. Versión de venta del mismo autor; aproximada igual que la de compra, con el gráfico dado la vuelta.",
+      "idea": "En ETH, vender en corto cuando la onda de precio y volumen se gira a la baja con las medias cortas en contra, y recomprar al girarse.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ],
+          [
+            "sobre_ema",
+            8
+          ],
+          [
+            "impulso_sube",
+            8,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            2,
+            0.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: ruptura de 10 velas sobre la EMA 233 con tendencia limpia (moonshot hypertrender de theasgard, aproximado)",
+      "fuente": "theasgard, script de TradingView 'moonshot hypertrender supertrend strategy' (https://in.tradingview.com/script/SxY5Jjbw-moonshot-hypertrender-supertrend-strategy) y su versión 'ms hypersupertrend' (https://www.tradingview.com/script/fZhs5ZOx-ms-hypersupertrend/): en ETHUSDT de 8 h, al menos dos de tres Supertrend en verde y por encima de una EMA 233; salida cuando dos se ponen en rojo, con stop de ATR; en lateral (EMA azul) no se opera. Aproximado: los Supertrend en verde se sustituyen por un cierre sobre el máximo de 10 velas y el filtro de lateral por la eficiencia de Kaufman; salida al perder el mínimo de 10 velas.",
+      "idea": "En ETH, comprar solo cuando el precio está sobre la EMA 233 y rompe máximos cortos en un mercado con tendencia, y salir al perder los mínimos cortos.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            233
+          ],
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.75,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: pérdida de 10 velas bajo la EMA 233 con tendencia limpia (moonshot hypertrender de theasgard, corto, aproximado)",
+      "fuente": "theasgard, script de TradingView 'moonshot hypertrender supertrend strategy' (https://in.tradingview.com/script/SxY5Jjbw-moonshot-hypertrender-supertrend-strategy) y su versión 'ms hypersupertrend' (https://www.tradingview.com/script/fZhs5ZOx-ms-hypersupertrend/): en ETHUSDT de 8 h, al menos dos de tres Supertrend en verde y por encima de una EMA 233; salida cuando dos se ponen en rojo, con stop de ATR; en lateral (EMA azul) no se opera. El autor describe los cortos como el caso inverso. Aproximado igual que la versión larga, con el gráfico dado la vuelta.",
+      "idea": "En ETH, vender en corto cuando el precio está bajo la EMA 233 y pierde mínimos cortos con tendencia bajista clara, y recomprar al superar los máximos cortos.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            233
+          ],
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Tendencia fuerte con dirección alcista en 4 h o diario, fuera cuando se gira (ADX Trend Strength Entry Bot, CMA Technologies, aproximado)",
+      "fuente": "CMA Technologies, script de TradingView 'ADX Trend Strength Entry Bot' (https://my.tradingview.com/script/TlslNEJa-CMA-Technologies-ADX-Trend-Strength-Entry-Bot): ADX(14) sobre 25 con +DI sobre -DI para largos (al revés para cortos), salida cuando las DI se cruzan; recomendado en 4 h, 12 h y diario. Aproximado: ADX alto como eficiencia de Kaufman de 14 velas sobre 0,35, +DI sobre -DI como subida en 14 velas, y el cruce de las DI como bajada en 14 velas. Piramida hasta 5 veces: aquí añade con cada 5 % a favor.",
+      "idea": "Comprar cuando el mercado está en tendencia fuerte y la dirección es alcista, y salir cuando la dirección se da la vuelta.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            14,
+            0.35
+          ],
+          [
+            "impulso_sube",
+            14,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            14,
+            0.0
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.05,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Tendencia fuerte con dirección bajista en 4 h o diario, fuera cuando se gira (ADX Trend Strength Entry Bot, CMA Technologies, corto, aproximado)",
+      "fuente": "CMA Technologies, script de TradingView 'ADX Trend Strength Entry Bot' (https://my.tradingview.com/script/TlslNEJa-CMA-Technologies-ADX-Trend-Strength-Entry-Bot): ADX(14) sobre 25 con +DI sobre -DI para largos (al revés para cortos), salida cuando las DI se cruzan; recomendado en 4 h, 12 h y diario. Versión de cortos del mismo script, aproximada igual con el gráfico dado la vuelta.",
+      "idea": "Vender en corto cuando el mercado está en tendencia fuerte y la dirección es bajista, y recomprar cuando la dirección se da la vuelta.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            14,
+            0.35
+          ],
+          [
+            "impulso_sube",
+            14,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            14,
+            0.0
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC: toque de la banda superior de un Keltner estrecho (9, 1) con objetivo del 5 % y stop amplio (chanu_lev10k, aproximado)",
+      "fuente": "chanu_lev10k, script de TradingView 'Optimized Keltner Channels SL/TP Strategy for BTC' (https://www.tradingview.com/script/eH0FxdMp/): canal de Keltner con EMA 9, multiplicador 1 y ATR 18-19; señal cuando el precio toca la banda y la vela cierra, entrada en la apertura siguiente; ajustes propuestos stop 20 % y objetivo 5 %. Aproximado: banda de Keltner como 1 desviación sobre la media de 9; stop de 4 ATR en lugar del 20 %; salida también si toca la banda inferior.",
+      "idea": "En BTC, comprar cuando el precio cierra en la banda alta de un canal muy estrecho y recoger un 5 % con un stop lejano.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            9,
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            9,
+            1.0
+          ]
+        ],
+        "stop": 4,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC: toque de la banda inferior de un Keltner estrecho (9, 1) en corto con objetivo del 5 % (chanu_lev10k, corto, aproximado)",
+      "fuente": "chanu_lev10k, script de TradingView 'Optimized Keltner Channels SL/TP Strategy for BTC' (https://www.tradingview.com/script/eH0FxdMp/): canal de Keltner con EMA 9, multiplicador 1 y ATR 18-19; señal cuando el precio toca la banda y la vela cierra, entrada en la apertura siguiente; ajustes propuestos stop 20 % y objetivo 5 %. El script opera ambos lados; versión de venta aproximada igual con el gráfico dado la vuelta.",
+      "idea": "En BTC, vender en corto cuando el precio cierra en la banda baja de un canal muy estrecho y recomprar con un 5 % de bajada.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            9,
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            9,
+            1.0
+          ]
+        ],
+        "stop": 4,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario: cierre sobre la media y fuera del Keltner con stop móvil y salida por tiempo (Nexus Protocol Robot, AlgoChadLin, aproximado)",
+      "fuente": "AlgoChadLin, script de TradingView 'BTCUSD Daily Nexus Protocol Robot' (https://my.tradingview.com/script/LykYvTd7-BTCUSD-Daily-Nexus-Protocol-Robot-AlgoChadLin): en BTC diario, confirmación con el cierre sobre el VWAP, entrada por encima de la banda superior de Keltner, stop móvil con Supertrend y ATR y cierre tras un número de velas. Los valores por defecto no se publican: aquí media de 20 en lugar del VWAP, 1,5 desviaciones, stop móvil del 8 % y 20 días máximo.",
+      "idea": "En BTC diario, comprar cuando el precio sale por arriba del canal con el cierre sobre su media, y dejar que un stop móvil o el tiempo cierren la operación.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "z_alto",
+            20,
+            1.5
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP: rejilla geométrica de pasos del 1,5 % comprando caídas en rango (XRP Grid Bot Long de 3Commas, aproximado)",
+      "fuente": "3Commas, '[3Commas] XRP Grid Bot - Long Strategy' en TradingView (https://ar.tradingview.com/script/3VLM19TH-3Commas-XRP-Grid-Bot-Long-Strategy/): 23 niveles geométricos (cerca del 1,5 % cada uno) en un rango fijo de XRP; compra cuando el cierre cruza un nivel hacia abajo y vende en el nivel de arriba, sin stop. Aproximado con escalera del 1,5 % solo en mercado lateral y con stop.",
+      "idea": "En XRP, comprar una caída dentro de un rango lateral y gestionarla con escalones del 1,5 %, como un hueco de una rejilla.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            48,
+            0.2
+          ],
+          [
+            "z_bajo",
+            48,
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            48,
+            1.2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.015
+      }
+    },
+    {
+      "nombre": "XRP diario: retesteo de la media de 50 que aguanta tras cruzarla (PrimeXBT, aproximado)",
+      "fuente": "PrimeXBT, 'How To Trade Ripple And The XRPUSD & XRPBTC Pairs' (https://primexbt.com/blog/how-to-trade-ripple/): entrar cuando el precio cruza la media de 50 días y luego la vuelve a probar y aguanta; si el retesteo falla, el precio se queda pegado a la media y no hay que operar. Aproximado: sobre la media de 50, retroceso del 2 % en 3 velas y vela verde; salida al cerrar bajo la media.",
+      "idea": "En XRP diario, comprar el primer retroceso que aguanta sobre la media de 50 y salir si la pierde.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_baja",
+            3,
+            0.02
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            60
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: cierre que cruza al alza la media de Bollinger con objetivo en la banda superior (PrimeXBT, aproximado)",
+      "fuente": "PrimeXBT, 'How To Trade Ripple And The XRPUSD & XRPBTC Pairs' (https://primexbt.com/blog/how-to-trade-ripple/): en velas diarias, una vela que cierra tras cruzar la banda media de Bollinger desde abajo es señal de compra, y el precio suele ir hacia la banda opuesta. Aproximado: cierre recién sobre la media de 20 (a menos de media desviación), salida en la banda superior o al volver bajo la media.",
+      "idea": "En XRP diario, comprar cuando el cierre recupera la media de Bollinger y vender en la banda alta o si vuelve a perderla.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "z_bajo",
+            20,
+            -0.5
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            2.0
+          ],
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: cierre que cruza a la baja la media de Bollinger en corto con objetivo en la banda inferior (PrimeXBT, corto, aproximado)",
+      "fuente": "PrimeXBT, 'How To Trade Ripple And The XRPUSD & XRPBTC Pairs' (https://primexbt.com/blog/how-to-trade-ripple/): la vela diaria que cierra tras cruzar la banda media desde arriba es señal de venta. Aproximado igual que la versión de compra, con el gráfico dado la vuelta.",
+      "idea": "En XRP diario, vender en corto cuando el cierre pierde la media de Bollinger y recomprar en la banda baja o si la recupera.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "z_bajo",
+            20,
+            -0.5
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            2.0
+          ],
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP diario: comprar una corrección del 15 % con RSI bajo y vender con un 25 % de ganancia (Bitget Wiki, aproximado)",
+      "fuente": "Bitget Wiki, 'When to buy and sell XRP' (https://www.bitget.com/amp/wiki/when-to-buy-and-sell-xrp): comprar en correcciones del 15-25 % desde el máximo reciente, mejor con miedo en el mercado, y vender la mitad tras un 25 % de subida, con stop puesto antes de entrar. Aproximado: caída del 15 % en 20 días con RSI bajo 40, objetivo del 25 % o RSI sobre 70.",
+      "idea": "En XRP, comprar después de una corrección fuerte y vender tras una subida del 25 % o con el RSI en sobrecompra.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            20,
+            0.15
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.25,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL: ruptura de resistencia con volumen y MACD positivo, stop corto y objetivo del 10 % (Tradingstrategyguides, aproximado)",
+      "fuente": "Tradingstrategyguides, 'Solana Trading Strategy: A Comprehensive Breakout Guide' (https://tradingstrategyguides.com/solana-trading-strategy/): comprar cuando SOL rompe la resistencia con volumen y MACD a favor (vender en corto al perder el soporte), stop de no más del 5 % y objetivo de al menos el doble (10 %). Aproximado: ruptura con volumen 1,5 veces la media de 20 velas, stop de 2 ATR y salida también al perder el mínimo de 10 velas.",
+      "idea": "En SOL, comprar la ruptura de una resistencia si viene con volumen y MACD a favor, buscando el doble de lo que se arriesga.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            1.5
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL: pérdida del soporte con volumen y MACD negativo en corto, objetivo del 10 % (Tradingstrategyguides, corto, aproximado)",
+      "fuente": "Tradingstrategyguides, 'Solana Trading Strategy: A Comprehensive Breakout Guide' (https://tradingstrategyguides.com/solana-trading-strategy/): comprar cuando SOL rompe la resistencia con volumen y MACD a favor (vender en corto al perder el soporte), stop de no más del 5 % y objetivo de al menos el doble (10 %). Versión de venta de la misma guía; aproximada igual con el gráfico dado la vuelta.",
+      "idea": "En SOL, vender en corto cuando pierde un soporte con volumen y MACD en contra, buscando el doble de lo que se arriesga.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            1.5
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "4 h: las medias 8, 13 y 21 todas sobre la 55, fuera cuando la 21 la pierde (55 EMA Swing Trades de XBTCope, aproximado)",
+      "fuente": "XBTCope, idea de TradingView '55 EMA Swing Trades (Simple but Boring)' (https://kr.tradingview.com/chart/XBTUSD/WPDEcZSG-55-EMA-Swing-Trades-Simple-but-Boring): en 3 h, las EMAs 8, 13 y 21 tienen que cruzar todas la EMA 55 para entrar; se sale (o se da la vuelta) cuando la 21 vuelve a cruzar la 55. Largos y cortos. Aproximado con medias simples y en 4 h.",
+      "idea": "Comprar solo cuando las tres medias cortas están por encima de la de 55 y aguantar hasta que la de 21 vuelva a cruzarla hacia abajo.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            8,
+            55
+          ],
+          [
+            "cruce_alcista",
+            13,
+            55
+          ],
+          [
+            "cruce_alcista",
+            21,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            21,
+            55
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "4 h: las medias 8, 13 y 21 todas bajo la 55 en corto, fuera cuando la 21 la recupera (55 EMA Swing Trades de XBTCope, corto, aproximado)",
+      "fuente": "XBTCope, idea de TradingView '55 EMA Swing Trades (Simple but Boring)' (https://kr.tradingview.com/chart/XBTUSD/WPDEcZSG-55-EMA-Swing-Trades-Simple-but-Boring): en 3 h, las EMAs 8, 13 y 21 tienen que cruzar todas la EMA 55 para entrar; se sale (o se da la vuelta) cuando la 21 vuelve a cruzar la 55. Largos y cortos. El autor mantiene el corto hasta que la 21 cruza sobre la 55. Aproximado con medias simples y en 4 h.",
+      "idea": "Vender en corto cuando las tres medias cortas están por debajo de la de 55 y recomprar cuando la de 21 vuelva a cruzarla hacia arriba.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            8,
+            55
+          ],
+          [
+            "cruce_alcista",
+            13,
+            55
+          ],
+          [
+            "cruce_alcista",
+            21,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            21,
+            55
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Vela marubozu alcista a favor de la tendencia, entrada en la vela siguiente (Bybit Learn, aproximado)",
+      "fuente": "Bybit Learn, 'How to Use Marubozu Candlestick Pattern to Predict the Trend Direction' (https://www.bybit.com/en/learn/candlestick/trading-crypto-with-marubozu-candle-pattern): entrar en la vela siguiente a un marubozu, que es patrón de continuación, con stop bajo el último mínimo (sobre el último máximo en el bajista); evitarlo al final de tendencias maduras. Aproximado: vela de más del 4 % con volumen alto sobre la media de 50, stop de 2 ATR, stop móvil del 6 % y salida al perder la media de 20.",
+      "idea": "Tras una vela alcista muy grande y sin mechas en plena tendencia, comprar en la siguiente esperando que la subida continúe.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            1,
+            0.04
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Vela marubozu bajista en tendencia bajista, corto en la vela siguiente (Bybit Learn, corto, aproximado)",
+      "fuente": "Bybit Learn, 'How to Use Marubozu Candlestick Pattern to Predict the Trend Direction' (https://www.bybit.com/en/learn/candlestick/trading-crypto-with-marubozu-candle-pattern): entrar en la vela siguiente a un marubozu, que es patrón de continuación, con stop bajo el último mínimo (sobre el último máximo en el bajista); evitarlo al final de tendencias maduras. Versión bajista del mismo artículo, aproximada igual con el gráfico dado la vuelta.",
+      "idea": "Tras una vela bajista muy grande y sin mechas en plena caída, vender en corto en la siguiente esperando que la bajada continúe.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            1,
+            0.04
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Patrón de rango ancho de Toby Crabel: tras un movimiento grande de 2 velas, seguir la ruptura y salir a las 10 (Oxfordstrat, aproximado)",
+      "fuente": "Toby Crabel, 'Day Trading with Short Term Price Patterns and Opening Range Breakout' (1990); prueba de Oxfordstrat 'Wide Range Pattern' (https://oxfordstrat.com/trading-strategies/wide-range-pattern/): el rango de 2 días más ancho de los últimos 20, entrada con ruptura de la apertura más un 'stretch', salida a los 10 días, stop de 6 ATR. Oxfordstrat le da nota D (peor que los rangos estrechos). Aproximado: subida del 5 % en 2 velas que rompe el máximo de 20, stop de 4 ATR y 10 días.",
+      "idea": "Después de dos velas con un recorrido muy grande, ir a favor de la ruptura y cerrar como mucho a los 10 días.",
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            2,
+            0.05
+          ],
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            2
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Envolvente de Nadaraya-Watson: comprar el cierre bajo la banda inferior y vender en la superior (Julien_Exe, aproximado)",
+      "fuente": "Julien_Exe, script de TradingView 'Nadaraya-Watson Envelope Strategy (Non-Repainting) Log Scale' (https://in.tradingview.com/script/HrZicISx-Nadaraya-Watson-Envelope-Strategy-Non-Repainting-Log-Scale): regresión de núcleo de Nadaraya-Watson con envolventes de ATR en escala logarítmica; compra cuando el precio cruza la envolvente inferior y venta en la superior. Aproximado con bandas de 2,5 desviaciones sobre la media de 50.",
+      "idea": "Comprar cuando el precio cae muy por debajo de su curva suavizada y vender cuando sube muy por encima.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            50,
+            2.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            50,
+            2.0
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Envolvente de Nadaraya-Watson con RSI(5) bajo 30: comprar la vuelta dentro de la banda inferior (SwiftEdge NW Envelope, aproximado)",
+      "fuente": "SwiftEdge, script de TradingView 'SwiftEdge NW Envelope' (https://www.tradingview.com/script/ye5936xi-SwiftEdge-NW-Envelope): compra cuando el precio cruza al alza la banda inferior de la envolvente Nadaraya-Watson (longitud 25) con el RSI(5) bajo 30; venta al cruzar a la baja la banda superior con el RSI(5) sobre 70. Aproximado: precio bajo 1,8 desviaciones de la media de 25 con RSI(5) bajo 30 y vela verde; salida en la banda superior o con RSI(5) sobre 70.",
+      "idea": "Comprar cuando el precio está en la banda baja de la envolvente y el RSI rápido marca sobreventa, y salir cuando llega arriba o el RSI se recalienta.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            25,
+            1.8
+          ],
+          [
+            "rsi_bajo",
+            5,
+            30
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            25,
+            1.5
+          ],
+          [
+            "rsi_alto",
+            5,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Envolvente de Nadaraya-Watson con RSI(5) sobre 70: corto en la vuelta dentro de la banda superior (SwiftEdge NW Envelope, corto, aproximado)",
+      "fuente": "SwiftEdge, script de TradingView 'SwiftEdge NW Envelope' (https://www.tradingview.com/script/ye5936xi-SwiftEdge-NW-Envelope): compra cuando el precio cruza al alza la banda inferior de la envolvente Nadaraya-Watson (longitud 25) con el RSI(5) bajo 30; venta al cruzar a la baja la banda superior con el RSI(5) sobre 70. Versión de venta del mismo script; aproximada igual con el gráfico dado la vuelta.",
+      "idea": "Vender en corto cuando el precio está en la banda alta de la envolvente y el RSI rápido marca sobrecompra, y recomprar cuando llega abajo.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            25,
+            1.8
+          ],
+          [
+            "rsi_bajo",
+            5,
+            30
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            25,
+            1.5
+          ],
+          [
+            "rsi_alto",
+            5,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Diario: ruptura con volumen solo con la media de 50 sobre la de 200, stop bajo el nivel y objetivo 2:1 (Altrady, tendencia y ruptura, aproximado)",
+      "fuente": "Altrady, 'Trend, Breakout and Moving Average Setups for Crypto Swing Trading' (https://www.altrady.com/blog/swing-trading/trend-breakout-moving-average-setups-crypto-swing-trading): ejemplo combinado de tendencia (media de 50 sobre la de 200) y ruptura de una consolidación con volumen, stop justo bajo el nivel roto, objetivo de al menos 2 a 1 y riesgo del 1-2 % por operación. Aproximado: ruptura de 30 velas con volumen 1,5 veces la media, stop de 2 ATR, objetivo del 12 %.",
+      "idea": "En tendencia alcista de fondo, comprar la ruptura de una consolidación con volumen y buscar al menos el doble de lo que se arriesga.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "ruptura_volumen",
+            30,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
     }
   ]
 }
