@@ -33,6 +33,9 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
   Wikipedia (API de Wikimedia, gratis, sin clave, desde 07/2015; una petición por artículo): wiki_<artículo>.csv
   (date,value) para Bitcoin, Ethereum, XRP (antes "Ripple (payment protocol)"), Solana y Cryptocurrency, en inglés.
 
+- Bolsa, dólar y bono sin clave (11/12/2026, mientras no haya clave de FRED): BCE (EUR/USD), Tesoro de EE. UU.
+  (bono a 2 y 10 años), Nasdaq.com (Nasdaq Composite y S&P 500) y CBOE (VXN): macro_<nombre>.csv.
+
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
 import csv
@@ -244,6 +247,110 @@ def update_cboe_vix(folder, log=print):
     rows.update({k: v for k, v in got.items() if k >= "2015-01-01"})
     _save(path, rows, ["date", "close"])
     log(f"CBOE VIX: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+# Bolsa, dólar y bono SIN clave (11/12/2026: la clave de FRED sigue pendiente; Yahoo y Stooq bloquean a GitHub).
+# - BCE (Banco Central Europeo, gratis): cambio EUR/USD diario desde 1999 -> macro_eurusd.csv (date,value); el dólar
+#   sube cuando EUR/USD baja.
+# - Tesoro de EE. UU. (CSV por año, gratis): rentabilidad del bono a 2 y 10 años -> macro_bono2.csv / macro_bono10.csv
+# - Nasdaq.com (API pública de la web): índice Nasdaq Composite (COMP) y S&P 500 (SPX) -> macro_nasdaq.csv / macro_sp500.csv
+# - CBOE: volatilidad del Nasdaq (VXN) -> macro_vxn.csv
+ECB_EURUSD = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod={desde}"
+TESORO = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
+          "?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+NASDAQ_API = ("https://api.nasdaq.com/api/quote/{sym}/historical?assetclass=index&fromdate={a}&todate={b}"
+              "&limit=9999")
+NASDAQ_SYMS = {"nasdaq": "COMP", "sp500": "SPX"}
+CBOE_VXN = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv"
+
+
+def update_ecb(folder, log=print):
+    path = os.path.join(folder, "macro_eurusd.csv")
+    rows = _load(path)
+    desde = (max(rows)[:4] + "-01-01") if rows else "2015-01-01"
+    txt = _raw_nav(ECB_EURUSD.format(desde=desde), timeout=40, intentos=2).decode(errors="replace")
+    rd = list(csv.reader(io.StringIO(txt)))
+    head = rd[0]
+    it, iv = head.index("TIME_PERIOD"), head.index("OBS_VALUE")
+    n0 = len(rows)
+    for r in rd[1:]:
+        try:
+            rows[r[it]] = repr(float(r[iv]))
+        except (ValueError, IndexError):
+            continue
+    if len(rows) == n0 and not rows:
+        raise RuntimeError("BCE sin datos")
+    _save(path, rows, ["date", "value"])
+    log(f"BCE EUR/USD: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+def update_tesoro(folder, today, log=print):
+    p2, p10 = os.path.join(folder, "macro_bono2.csv"), os.path.join(folder, "macro_bono10.csv")
+    r2, r10 = _load(p2), _load(p10)
+    y0 = int(max(r10)[:4]) if r10 else 2015
+    for y in range(y0, today.year + 1):
+        txt = _raw_nav(TESORO.format(y=y), timeout=40, intentos=2).decode(errors="replace")
+        rd = list(csv.reader(io.StringIO(txt)))
+        if not rd:
+            continue
+        head = [h.strip() for h in rd[0]]
+        i2, i10 = head.index("2 Yr"), head.index("10 Yr")
+        for r in rd[1:]:
+            try:
+                m, d, yy = r[0].split("/")
+                f = f"{int(yy):04d}-{int(m):02d}-{int(d):02d}"
+                if r[i2]:
+                    r2[f] = repr(float(r[i2]))
+                if r[i10]:
+                    r10[f] = repr(float(r[i10]))
+            except (ValueError, IndexError):
+                continue
+        time.sleep(1)
+    if not r10:
+        raise RuntimeError("Tesoro sin datos")
+    _save(p2, r2, ["date", "value"])
+    _save(p10, r10, ["date", "value"])
+    log(f"Tesoro bono 10 años: {len(r10)} días ({min(r10)} -> {max(r10)})")
+    return r10
+
+
+def update_nasdaq_api(folder, name, today, log=print):
+    path = os.path.join(folder, f"macro_{name}.csv")
+    rows = _load(path)
+    a = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=20)) if rows else dt.date(2015, 1, 1)
+    url = NASDAQ_API.format(sym=NASDAQ_SYMS[name], a=a.isoformat(), b=today.isoformat())
+    hdr = dict(UA_NAVEGADOR, Accept="application/json, text/plain, */*", Origin="https://www.nasdaq.com",
+               Referer="https://www.nasdaq.com/")
+    req = urllib.request.Request(url, headers=hdr)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        payload = json.loads(r.read())
+    filas = (((payload.get("data") or {}).get("tradesTable") or {}).get("rows") or [])
+    n = 0
+    for f in filas:
+        try:
+            m, d, y = f["date"].split("/")
+            rows[f"{int(y):04d}-{int(m):02d}-{int(d):02d}"] = repr(float(str(f["close"]).replace(",", "")))
+            n += 1
+        except (KeyError, ValueError):
+            continue
+    if not n:
+        raise RuntimeError(f"Nasdaq.com sin datos para {NASDAQ_SYMS[name]}")
+    _save(path, rows, ["date", "close"])
+    log(f"Nasdaq.com {name}: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+def update_cboe_vxn(folder, log=print):
+    path = os.path.join(folder, "macro_vxn.csv")
+    rows = _load(path)
+    got = parse_csv_close(_raw_nav(CBOE_VXN, timeout=30, intentos=1).decode(errors="replace"))
+    if not got:
+        raise RuntimeError("CBOE sin datos del VXN")
+    rows.update({k: v for k, v in got.items() if k >= "2015-01-01"})
+    _save(path, rows, ["date", "close"])
+    log(f"CBOE VXN: {len(rows)} días ({min(rows)} -> {max(rows)})")
     return rows
 
 
@@ -621,6 +728,11 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
     for sid in FRED_SERIES:
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
     tareas.append(("cboe_vix", lambda: update_cboe_vix(folder, log)))
+    tareas.append(("macro_eurusd", lambda: update_ecb(folder, log)))
+    tareas.append(("macro_tesoro", lambda: update_tesoro(folder, today, log)))
+    for name in NASDAQ_SYMS:
+        tareas.append((f"macro_{name}", lambda name=name: update_nasdaq_api(folder, name, today, log)))
+    tareas.append(("macro_vxn", lambda: update_cboe_vxn(folder, log)))
     tareas.append(("cadena_llama", lambda: update_llama(folder, log)))
     for a, metricas in CM_METRICAS.items():
         for m in metricas:
