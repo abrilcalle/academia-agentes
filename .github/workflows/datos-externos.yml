@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: "15 3-23/4 * * *"   # noticias GDELT por trozos (GitHub recibe 429 si se pregunta mucho); al estar al día tarda 1-2 min
+    - cron: "15 * * * *"   # noticias GDELT por trozos (GitHub recibe 429 si se pregunta mucho; GitHub salta muchas programadas: cada hora desde el 11/12/2026); al estar al día tarda 1-2 min
 
 permissions:
   contents: write

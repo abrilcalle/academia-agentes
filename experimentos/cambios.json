@@ -118,5 +118,9 @@
  {
   "fecha": "2026-12-11",
   "texto": "Dato nuevo sin necesitar la clave de FRED: desde hoy se descargan cada noche el Nasdaq, el dólar (BCE), el bono de EE. UU. a 2 y 10 años y la volatilidad del Nasdaq (VXN), desde 2015. Probado con 2018–23: no avisan de las caídas ni de las subidas de las cripto mejor que el azar (4 señales pasan frente a 13 por azar, ninguna en corto), así que los agentes y equipos no cambian. Ya no tienes que crear la clave de FRED."
+ },
+ {
+  "fecha": "2026-12-11",
+  "texto": "Noticias: la descarga del historial de GDELT iba muy lenta (GitHub se salta muchas ejecuciones y GDELT corta las preguntas seguidas). Ahora se intenta cada hora y con más paciencia, para poder probar cuanto antes si las noticias avisan de las caídas. Primer vistazo con 2018–20: el tono de las noticias de bitcoin no avisa de nada; los agentes y equipos no cambian."
  }
 ]

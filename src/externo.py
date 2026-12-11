@@ -552,11 +552,12 @@ def parse_gdelt(text, modo):
     return {d: f"{s:.0f}" for d, (s, n) in acc.items()}
 
 
-_GDELT_429 = [0]  # si GDELT sigue diciendo 429 tras los reintentos dos veces, se deja para la próxima ejecución
+_GDELT_429 = [0]  # si GDELT sigue diciendo 429 tras los reintentos 4 veces, se deja para la próxima ejecución
+GDELT_ESPERAS = (0, 30, 60, 120, 240, 300, 300)  # 11/12/2026: con 30/60/120 s solo salía ~1 trozo por ejecución
 
 
 def update_gdelt(folder, tema, modo, deadline, today, log=print):
-    if _GDELT_429[0] >= 2:
+    if _GDELT_429[0] >= 4:
         raise RuntimeError("GDELT 429: se deja para la próxima ejecución")
     path = os.path.join(folder, f"gdelt_{modo}_{tema}.csv")
     rows = _load(path)
@@ -568,7 +569,7 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
         fin = min(today - dt.timedelta(days=1), ini + dt.timedelta(days=dias - 1))
         url = GDELT.format(q=q, mode=GDELT_MODOS[modo], a=ini.strftime("%Y%m%d"), b=fin.strftime("%Y%m%d"))
         txt = None
-        for espera in (0, 30, 60, 120):  # GDELT da 429 desde GitHub si se pregunta seguido (09/12/2026)
+        for espera in GDELT_ESPERAS:  # GDELT da 429 desde GitHub si se pregunta seguido (09/12/2026)
             if espera:
                 if time.time() + espera > deadline:
                     break
@@ -743,8 +744,8 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
         tareas.append((f"yahoo_{name}", lambda name=name: update_yahoo(folder, name, today, log)))
-    for tema in GDELT_TEMAS:
-        for modo in GDELT_MODOS:
+    for modo in GDELT_MODOS:  # 11/12/2026: primero el tono de todos los temas (bitcoin y cripto antes), luego el volumen
+        for tema in GDELT_TEMAS:
             tareas.append((f"gdelt_{modo}_{tema}",
                            lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
     if solo:
