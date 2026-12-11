@@ -34,7 +34,7 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
   (date,value) para Bitcoin, Ethereum, XRP (antes "Ripple (payment protocol)"), Solana y Cryptocurrency, en inglés.
 
 - Bolsa, dólar y bono sin clave (11/12/2026, mientras no haya clave de FRED): BCE (EUR/USD), Tesoro de EE. UU.
-  (bono a 2 y 10 años), Nasdaq.com (Nasdaq Composite y S&P 500) y CBOE (VXN): macro_<nombre>.csv.
+  (bono a 2 y 10 años), Nasdaq.com (Nasdaq Composite) y CBOE (VXN): macro_<nombre>.csv.
 
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
@@ -254,14 +254,14 @@ def update_cboe_vix(folder, log=print):
 # - BCE (Banco Central Europeo, gratis): cambio EUR/USD diario desde 1999 -> macro_eurusd.csv (date,value); el dólar
 #   sube cuando EUR/USD baja.
 # - Tesoro de EE. UU. (CSV por año, gratis): rentabilidad del bono a 2 y 10 años -> macro_bono2.csv / macro_bono10.csv
-# - Nasdaq.com (API pública de la web): índice Nasdaq Composite (COMP) y S&P 500 (SPX) -> macro_nasdaq.csv / macro_sp500.csv
+# - Nasdaq.com (API pública de la web): índice Nasdaq Composite (COMP) -> macro_nasdaq.csv
 # - CBOE: volatilidad del Nasdaq (VXN) -> macro_vxn.csv
 ECB_EURUSD = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod={desde}"
 TESORO = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
           "?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
 NASDAQ_API = ("https://api.nasdaq.com/api/quote/{sym}/historical?assetclass=index&fromdate={a}&todate={b}"
               "&limit=9999")
-NASDAQ_SYMS = {"nasdaq": "COMP", "sp500": "SPX"}
+NASDAQ_SYMS = {"nasdaq": "COMP"}  # SPX no lo da Nasdaq.com (11/12/2026)
 CBOE_VXN = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv"
 
 
