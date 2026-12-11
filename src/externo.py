@@ -29,6 +29,10 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
     cm_<activo>_<métrica>.csv (date,value).
   * DefiLlama: dinero total en stablecoins (USD) por día desde 2017: llama_stables.csv (date,value).
 
+- Atención del público (11/12/2026, sustituto de GDELT mientras GDELT dé 429): visitas diarias a los artículos de
+  Wikipedia (API de Wikimedia, gratis, sin clave, desde 07/2015; una petición por artículo): wiki_<artículo>.csv
+  (date,value) para Bitcoin, Ethereum, XRP (antes "Ripple (payment protocol)"), Solana y Cryptocurrency, en inglés.
+
 Todo es opcional y con tope de tiempo: si una fuente falla, se sigue sin ella.
 """
 import csv
@@ -555,6 +559,50 @@ def update_llama(folder, log=print):
     return rows
 
 
+# Atención (11/12/2026): visitas a Wikipedia. Wikimedia pide un User-Agent con contacto.
+WIKI = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{p}.wikipedia/all-access/user/"
+        "{art}/daily/{a}00/{b}00")
+WIKI_ARTS = {"bitcoin": ("Bitcoin",), "ethereum": ("Ethereum",), "cripto": ("Cryptocurrency",),
+             "xrp": ("XRP_Ledger", "Ripple_(payment_protocol)"), "solana": ("Solana_(blockchain_platform)",)}
+WIKI_UA = {"User-Agent": "academia-agentes/1.0 (https://github.com/abrilcalle/academia-agentes; laboratorio)"}
+
+
+def parse_wiki(payload):
+    out = {}
+    for r in payload.get("items", []):
+        t = str(r.get("timestamp", ""))
+        if len(t) >= 8 and t[:8].isdigit():
+            out[f"{t[:4]}-{t[4:6]}-{t[6:8]}"] = int(r.get("views", 0))
+    return out
+
+
+def update_wiki(folder, tema, today, log=print, proyecto="en"):
+    """Visitas diarias (suma de los títulos del tema; un artículo renombrado guarda las visitas viejas en el título antiguo)."""
+    path = os.path.join(folder, f"wiki_{tema}.csv")
+    rows = _load(path)
+    if rows and dt.date.fromisoformat(max(rows)) >= today - dt.timedelta(days=2):
+        return rows
+    tot = {}
+    for art in WIKI_ARTS[tema]:
+        url = WIKI.format(p=proyecto, art=urllib.parse.quote(art, safe="_()"), a="20150701", b=today.strftime("%Y%m%d"))
+        try:
+            req = urllib.request.Request(url, headers=WIKI_UA)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                got = parse_wiki(json.loads(r.read()))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:  # título sin datos (p. ej. aún no existía)
+                continue
+            raise
+        for d, v in got.items():
+            tot[d] = tot.get(d, 0) + v
+        time.sleep(1)
+    if tot:
+        rows = {d: str(v) for d, v in tot.items()}
+        _save(path, rows, ["date", "value"])
+        log(f"Wikipedia {tema}: {len(rows)} días ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 def update_all(root, today=None, budget_s=600, log=print, solo=None):
     """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron.
     solo="gdelt": solo las noticias (el flujo datos-externos lo lanza cada 4 h hasta tener todo el historial)."""
@@ -577,6 +625,8 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
     for a, metricas in CM_METRICAS.items():
         for m in metricas:
             tareas.append((f"cadena_cm_{a}_{m}", lambda a=a, m=m: update_cm(folder, a, m, today, log)))
+    for tema in WIKI_ARTS:
+        tareas.append((f"wiki_{tema}", lambda t=tema: update_wiki(folder, t, today, log)))
     for name in STOOQ_SYMS:
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
