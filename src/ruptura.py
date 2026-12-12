@@ -8,12 +8,19 @@ Reglas elegidas SOLO con 2018-21 (experimentos/banco/ruptura_agente.py) y una mi
 primer tipo de agente que gana a entradas al azar fuera del entreno (dos lados juntos: z +2,2 en 2022 y +1,7 en 2023)
 y, dentro de los equipos (banco a fecha 2019-23), los equipos eligen sus agentes en corto como su corto: cumplen 87 de
 90 equipo-años frente a 83, en 2022 16 de 18 (+45 %) frente a 13 (+23 %) y en 2023 18 de 18 (+28 %) frente a +26 %.
+
+(12/12/2026 21:05) Alza en velas de 1 HORA: compra cuando la vela de 1 h cierra por encima del máximo de las 168 velas
+anteriores (7 días) con 3 veces el volumen medio; mantiene 3 días, sin stop. Elegida solo con 2018-21
+(experimentos/banco/ruptura_1h.py); fuera del entreno gana al azar (z +1,7 en 2022 y +1,5 en 2023; 1 h tarde, +2,1 y +1,6).
+En el banco a fecha 2019-23 los equipos ganan más en 2022 (+45 → +55 %, caída 19 → 15 %) y 2023 (+28 → +29 %); con la
+vecina (volumen 2×) 2022 +54 % y 2023 +38 %. El corto en 1 h no gana al azar y no se usa.
 """
 import numpy as np
 
 REGLAS = {
     "alza": dict(n=20, vol=1.5, dias=3, stop=0.05),
     "corto": dict(n=20, vol=2.5, dias=3, stop=0.05),
+    "alza_1h": dict(n=168, vol=3.0, dias=3, stop=0.0, tf="1h"),  # (12/12/2026 21:05)
 }
 MERCADOS = ("BTC-EUR", "ETH-EUR", "XRP-EUR", "SOL-EUR")
 
@@ -40,7 +47,7 @@ def exposure(I, bpd, regla):
     while i < N:
         if sig[i]:
             p0, k = c[i], min(i + hb, N - 1)
-            for j in range(i + 1, k + 1):
+            for j in (range(i + 1, k + 1) if stop else ()):
                 if lado * (c[j] / p0 - 1) <= -stop:
                     k = j
                     break
@@ -51,6 +58,11 @@ def exposure(I, bpd, regla):
 
 
 def describe(regla):
+    tfl = "1 h" if regla.get("tf") == "1h" else "4 h"
+    fin = (f"sale si pierde un {regla['stop'] * 100:.0f} %" if regla.get("stop") else "sin stop")
+    if regla.get("tf") == "1h":
+        return (f"Compra cuando la vela de {tfl} cierra por encima del máximo de las {regla['n']} anteriores con "
+                f"{regla['vol']:g} veces el volumen normal; mantiene {regla['dias']} días, {fin}").replace(".", ",")
     if regla.get("lado") == "corto":
         return (f"VENDE EN CORTO cuando la vela de 4 h cierra por debajo del mínimo de las {regla['n']} anteriores con "
                 f"{regla['vol']:g} veces el volumen normal; mantiene {regla['dias']} días o sale si pierde un "

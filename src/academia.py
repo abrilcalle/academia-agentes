@@ -618,12 +618,13 @@ class Academia:
         for act in ruptura.MERCADOS:
             for lado, regla in ruptura.REGLAS.items():
                 aid = f"rup_{act[:3].lower()}_{lado}"
-                ag = dict(id=aid, name=f"Ruptura {act[:3]} {'↓' if lado == 'corto' else '↑'}", activo=act, tf="4h",
+                tf = regla.get("tf", "4h")  # (12/12/2026 21:05) también alza en velas de 1 h
+                ag = dict(id=aid, name=f"Ruptura{' 1h' if tf == '1h' else ''} {act[:3]} {'↓' if lado == 'corto' else '↑'}", activo=act, tf=tf,
                           lado=lado if lado == "corto" else "alza")
                 if aid in have or not self.has_market(ag):
                     continue
                 regla = dict(regla, lado=lado)
-                ag.update(born=self.today.isoformat(), tf_label=TF_LABEL.get("4h", "velas de 4 horas"), personalidad="equilibrado",
+                ag.update(born=self.today.isoformat(), tf_label=TF_LABEL.get(tf, "velas de 4 horas"), personalidad="equilibrado",
                           estilo="ruptura", eleccion="ruptura", regla=regla, label="Ruptura con volumen",
                           usa_cortos=lado == "corto", desc=ruptura.describe(regla))
                 mk = self.m(ag)
@@ -634,7 +635,7 @@ class Academia:
                 if lado == "corto":
                     ag["validacion_corto"] = rv.summary()
                 ag.update(status="simulado", paper_start=start,
-                          motivo=("Agente de laboratorio (12/12/2026): ruptura con volumen en 4 h, la primera regla que gana al "
+                          motivo=(f"Agente de laboratorio (12/12/2026): ruptura con volumen en {'1 h' if tf == '1h' else '4 h'}, la primera regla que gana al "
                                   f"azar fuera del entreno. En 2022–23 {pc(rv.ret)}, en 2024–25 {pc(re.ret)}. Entra directo en simulado."))
                 self.state["agents"].append(ag)
                 self.exam2(ag)

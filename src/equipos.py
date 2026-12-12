@@ -694,7 +694,7 @@ def update(ac, log=print):
     if BOLSA:
         cond += "|bolsa" + (f"{BOLSA_PLAZO}d" if BOLSA_PLAZO != 7 else "")
     if any(a.get("estilo") == "ruptura" for a in st["agents"]):
-        cond += "|rup"  # (12/12/2026) llegan los agentes de ruptura con volumen: los equipos se rehacen esa noche  # (10/12/2026) al cambiar el plazo se rehacen; bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
+        cond += "|rup" + ("2" if any(a.get("estilo") == "ruptura" and a.get("tf") == "1h" for a in st["agents"]) else "")  # (12/12/2026 21:05) llegan los de 1 h: se rehacen  # (12/12/2026) llegan los agentes de ruptura con volumen: los equipos se rehacen esa noche  # (10/12/2026) al cambiar el plazo se rehacen; bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
     # se rehacen si no existen, el día 1 de cada mes, o si han cambiado las condiciones (por ejemplo, pasar a USDC)
     need = {t for t in TIPOS if t not in teams or not teams[t].get("periodos") or start.weekday() == 0
             or teams[t]["periodos"][-1].get("condiciones", "eur") != cond}
