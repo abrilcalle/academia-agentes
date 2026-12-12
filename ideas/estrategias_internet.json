@@ -56623,6 +56623,1078 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "SOL en 4 h: recuperar el racimo de EMAs 20/50 sobre la EMA 200 (Quant_Trading_Pro, TradingView)",
+      "fuente": "Quant_Trading_Pro, idea de TradingView 'SOL 4H: Testing EMA Cluster at 204 – Will Fib Support Hold?' (https://www.tradingview.com/chart/SOLUSD/aoLWMzPv-SOL-4H-Testing-EMA-Cluster-at-204-Will-Fib-Support-Hold), 30/08/2025, 4 h: el precio se apoya en las EMAs 20 y 50 con la EMA 200 por debajo; recuperar el último máximo confirma la continuación alcista y perder el racimo lleva al Fibonacci. Aproximado: sobre la EMA 200 y la EMA 50, y cierre sobre el máximo de 6 velas; salida al perder la EMA 50.",
+      "idea": "Comprar SOL cuando rebota en el racimo de EMAs 20/50 por encima de la EMA 200 y recupera el último máximo.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rompe_maximo",
+            6
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: corto en el retesteo fallido tras perder el soporte (ByteSignals, TradingView)",
+      "fuente": "ByteSignals, idea de TradingView 'ETH Breakdown Retest in Progress – More Downside Ahead' (https://in.tradingview.com/chart/ETHUSDT/Ipr9404c-ETH-Breakdown-Retest-in-Progress-More-Downside-Ahead), 04/06/2025, 4 h: tras romper el soporte, ETH vuelve a probarlo por debajo; vela bajista fuerte de rechazo y cierre bajo el mínimo como gatillo, stop sobre la resistencia y objetivos en los soportes anteriores (unos -5 % y -14 %). Aproximado: bajo la media de 50, rebote de más del 3 % en 5 velas y vela roja de más del 1 %.",
+      "idea": "Vender ETH en corto cuando el rebote hacia el soporte perdido se rechaza con una vela bajista fuerte.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.03
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: bandera bajista que rompe en la sesión de Nueva York (itsvinayadav, TradingView, corto)",
+      "fuente": "itsvinayadav (@tradebyvinay en YouTube), idea de TradingView 'ETH Gave a Perfect Bear Flag Breakdown During NY Session' (https://in.tradingview.com/chart/ETHUSDT/Z2BTKNGs-ETH-Gave-a-Perfect-Bear-Flag-Breakdown-During-NY-Session/), mayo de 2025, 4 h: mástil bajista y canal de consolidación débil al alza que se rompe en la sesión de Nueva York; la caída posterior mide lo mismo que el mástil. Aproximado: bandera tras caer más de un 4 % y vela entre las 13 y las 21 h UTC; objetivo del 5 %.",
+      "idea": "Vender ETH en corto cuando una bandera bajista se rompe durante la sesión de Nueva York, buscando una caída igual al mástil.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            20,
+            0.04
+          ],
+          [
+            "franja_horaria",
+            13,
+            8
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_soporte",
+            20,
+            0.02
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: bandera bajista bajo las EMAs 50 y 200 con volumen creciente (Yashu Gola, FXEmpire, corto)",
+      "fuente": "Yashu Gola, FXEmpire 'XRP's textbook bear flag pattern hints at further selloffs in May' (https://www.fxempire.com/forecasts/article/xrps-textbook-bear-flag-pattern-hints-at-further-selloffs-in-may-1521232), 25/05/2025, 4 h: mástil de 2,58 a 2,30, canal alcista débil y ruptura por abajo con más volumen; precio bajo las EMAs 50 y 200 y RSI 36 sin sobreventa; objetivo en la proyección del mástil (unos -10 %).",
+      "idea": "Vender XRP en corto cuando rompe una bandera bajista con volumen estando por debajo de sus EMAs de 50 y 200.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            30,
+            0.08
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: ruptura bajista del triángulo simétrico con retesteo rechazado (ManiMarkets, TradingView, corto)",
+      "fuente": "ManiMarkets, idea de TradingView 'XRPUSD 4H: Key Triangle Breakdown Leads to $2.70 Test' (https://www.tradingview.com/chart/XRPUSD/GdB8eOxW-XRPUSD-4H-Key-Triangle-Breakdown-Leads-to-2-70-Test), 10/10/2025, 4 h: XRP pierde la directriz inferior del triángulo, retestea la zona rota y la rechaza; primer objetivo en el soporte (unos -5 %) y después más abajo. Aproximado: triángulo de 60 velas en el gráfico invertido, bajo la media de 100 y vela roja de rechazo.",
+      "idea": "Vender XRP en corto cuando sale del triángulo por abajo y el retesteo de la directriz rota es rechazado.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "triangulo",
+            60,
+            0.03
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.005
+          ]
+        ],
+        "exit": [
+          [
+            "rebote_soporte",
+            40,
+            0.02
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.07,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: hombro-cabeza-hombro bajo la media de 144 con objetivos escalonados (AltWhales, TradingView, corto)",
+      "fuente": "AltWhales, idea de TradingView 'Perfect Setup to Short' (https://it.tradingview.com/chart/SOLUSDT/MMl0XYqc-Perfect-Setup-to-Short), 13/06/2021, 4 h: hombro-cabeza-hombro en SOL con SMMA de 5 y WMA de 144; entrada 33,9, stop 34,6 (unos 2 %) y objetivos 31,7, 28,7 y 25,1. Aproximado con la escalera: escalón del 2 % (stop a un escalón, objetivo a dos) bajo la media de 144.",
+      "idea": "Vender SOL en corto al completar un hombro-cabeza-hombro por debajo de la media de 144, subiendo el objetivo escalón a escalón.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "hch_invertido",
+            60,
+            0.03
+          ],
+          [
+            "sobre_media",
+            144
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            5
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.02,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: corto en el retroceso al soporte dinámico perdido (Lamassu_Trade, TradingView)",
+      "fuente": "Lamassu_Trade, idea de TradingView 'SOL/USDT Bearish Setup Developing' (https://www.tradingview.com/chart/SOLUSDT/VZ14JJKI-SOL-USDT-Bearish-Setup-Developing), 19/05/2025, 4 h: SOL rompe su soporte dinámico y retrocede hacia él; esperar señales de rechazo en el retroceso para validar el corto. Aproximado: bajo la EMA de 50, rebote de más del 4 % en 6 velas, RSI de 14 sin pasar de 55 y vela roja.",
+      "idea": "Vender SOL en corto cuando el rebote hacia la media que perdió se rechaza sin recuperar fuerza.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_baja",
+            6,
+            0.04
+          ],
+          [
+            "rsi_bajo",
+            14,
+            55
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.008
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            30,
+            2.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.09,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario: corto en el rechazo de la media de 200 días tras un rebote de mercado bajista (OptionsPlay, TradingView)",
+      "fuente": "OptionsPlay, idea de TradingView '200 Day MA Rejection targets 7000 level again' (https://fr.tradingview.com/chart/BTCUSD/VnutE0qk-200-Day-MA-Rejection-targets-7000-level-again), 27/04/2018, diario: bitcoin rebota desde 7.000 hasta la SMA de 200 días, es rechazado y se espera que vuelva al soporte. Aproximado: bajo la SMA 200, subida de más del 8 % en 10 días y día rojo de más del 2 %.",
+      "idea": "Vender bitcoin en corto cuando un rebote de mercado bajista llega a la media de 200 días y es rechazado.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_baja",
+            10,
+            0.08
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP diario: recuperar la media de 21 días y la de 100 con ruptura de la directriz (Dhwani Mehta, FXStreet)",
+      "fuente": "Dhwani Mehta, FXStreet 'Ripple Technical Report: XRP remains bearish while below 21-DMA' (https://www.fxstreet.com/cryptocurrencies/news/ripple-technical-report-xrp-remains-bearish-while-below-21-dma-202007041227), 04/07/2020, diario: XRP es lateral-bajista mientras siga bajo la media de 21 días; la cuña descendente se confirma al superar la directriz y la confluencia de las medias de 100 y 5 días. Aproximado: sobre las medias de 21 y 100 y cierre en máximo de 20 días; salida al perder la de 21.",
+      "idea": "Comprar XRP en diario solo cuando recupera la media de 21 días y la de 100 a la vez rompiendo el máximo de 20 días.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            21
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: comprar el toque a la EMA de 21 semanas en mercado alcista (billcondrad, TradingView)",
+      "fuente": "billcondrad, idea de TradingView 'XRP touching it's 21weekly EMA' (https://tw.tradingview.com/chart/XRPUSDT/kQwcLLAP-XRP-touching-it-s-21weekly-EMA), 16/11/2021: XRP retrocede hasta la EMA de 21 semanas, soporte del mercado alcista, y se busca entrada larga. Aproximado en diario: EMA de 147 días, caída de más del 15 % en 14 días y RSI bajo 40 sin perder la EMA; salida si cierra bajo ella.",
+      "idea": "Comprar XRP cuando una corrección fuerte lo lleva a la EMA de 21 semanas sin perderla.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            147
+          ],
+          [
+            "impulso_baja",
+            14,
+            0.15
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            147
+          ],
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.25,
+        "trail": 0,
+        "hold": 40,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: horario de bolsa de Nueva York en fin de semana (QuantPedia, anomalías intradía 2022)",
+      "fuente": "QuantPedia 'Are There Seasonal Intraday or Overnight Anomalies in Bitcoin?' (https://quantpedia.com/are-there-seasonal-intraday-or-overnight-anomalies-in-bitcoin/), 18/02/2022: con la bolsa de EE. UU. cerrada (fines de semana y festivos), el rendimiento de bitcoin entre las 10:00 y las 16:00 de Nueva York es más fuerte y estable que el nocturno. Aproximado: sábado y domingo de 14 a 20 h UTC.",
+      "idea": "Tener bitcoin solo durante el horario de bolsa de Nueva York de sábados y domingos, cuando la bolsa está cerrada.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              5,
+              6
+            ]
+          ],
+          [
+            "franja_horaria",
+            14,
+            1
+          ]
+        ],
+        "exit": [
+          [
+            "franja_horaria",
+            20,
+            18
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: cierre sobre el canal de Keltner con RSI sobre 70 sin vender por sobrecompra (Babypips, TA Alert)",
+      "fuente": "Toshi Moshi (Babypips), 'TA Alert: BTC/USD Upper Keltner Channel Breach' (https://www.babypips.com/trading/ta-alert-btcusd-upper-keltner-channel-breach-2026-09-22), 22/09/2026, diario: bitcoin cierra sobre la banda superior de Keltner con RSI 72, que no se toma como venta; largos en cierre sobre la resistencia con stop al volver dentro del rango y objetivos +4 % y +13 % con stop dinámico. Aproximado: precio 1,5 desviaciones sobre su media de 20, máximo de 20 días y RSI sobre 70.",
+      "idea": "Comprar bitcoin cuando cierra por encima del canal de Keltner con RSI alto, tratando la sobrecompra como fuerza y no como venta.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            20,
+            1.5
+          ],
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.13,
+        "trail": 0.06,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC diario: corto al perder el techo del rango anterior tras el rechazo en la banda de Keltner (Babypips, TA Alert)",
+      "fuente": "Toshi Moshi (Babypips), 'TA Alert: BTC/USD Upper Keltner Channel Breach' (https://www.babypips.com/trading/ta-alert-btcusd-upper-keltner-channel-breach-2026-09-22), 22/09/2026, diario: escenario bajista con corto en cierre diario bajo el antiguo techo del rango (unos -4 % desde la banda) o tras el rechazo en la resistencia, stop al volver sobre la banda y objetivo en la zona de demanda (unos -5 %). Aproximado: precio por debajo de su media de 20 tras caer más del 4 % en 5 días.",
+      "idea": "Vender bitcoin en corto cuando, tras tocar la banda superior, cae de nuevo dentro del rango anterior.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            5,
+            0.04
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "rsi_bajo",
+            14,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Cruce del RSI por la línea de 50: comprar al cerrar encima y vender al cerrar debajo (oumarovangelos, TradingView)",
+      "fuente": "oumarovangelos, script de TradingView 'RSI 50 Crossover Strategy' (https://in.tradingview.com/script/Y7GoIQlk-RSI-50-Crossover-Strategy): compra cuando una vela cierra con el RSI sobre 50 y vende cuando cierra por debajo. Se añade un filtro mínimo de régimen (media de 100) para no operar en contra de la tendencia.",
+      "idea": "Estar comprado mientras el RSI está por encima de 50 y salir en cuanto cierra por debajo.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_bajo",
+            14,
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP: primero el soporte y después la ruptura del canal bajista y del último máximo (TheSignalyst, TradingView)",
+      "fuente": "TheSignalyst (Richard Nasr), idea de TradingView 'XRP: Support First, Breakout Second' (https://cn.tradingview.com/chart/XRPUSDT/KnjdWPI2-XRP-Support-First-Breakout-Second), 01/12/2025: mientras XRP aguanta la zona de soporte se buscan largos, pero el giro solo se confirma al romper el canal descendente y el último máximo. Aproximado: rebote en soporte de 40 velas, cierre sobre el máximo de 15 y la EMA de 20.",
+      "idea": "Comprar XRP solo si, tras defender el soporte, rompe el canal bajista superando el último máximo.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            40,
+            0.02
+          ],
+          [
+            "rompe_maximo",
+            15
+          ],
+          [
+            "sobre_ema",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            15
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL diario: retesteo de la media de 200 días tras romperla, confirmado por el cruce dorado (jonnieking, TradingView)",
+      "fuente": "jonnieking, idea de TradingView 'SOL Breakout 200DMA, Now Retest' (https://in.tradingview.com/chart/SOLUSD/vmppl9ao-SOL-Breakout-200DMA-Now-Retest), 15/10/2024: SOL rompe la media de 200 días y la retestea como soporte; esperar el cruce dorado como confirmación. Aproximado: media de 50 sobre la de 200, precio sobre la de 200, retroceso de más del 7 % en 7 días y cierre en máximo de 3 días.",
+      "idea": "Comprar SOL cuando retrocede hacia la media de 200 días ya rota con la de 50 cruzada por encima, al reanudar la subida.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_baja",
+            7,
+            0.07
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.18,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL diario: ruptura de la directriz bajista con stop bajo los últimos mínimos (Axel Rudolph, IG)",
+      "fuente": "Axel Rudolph FSTA, IG 'Solana breaks key resistance but rally stalls' (https://www.ig.com/uk/news-and-trade-ideas/_solana-breaks-key-resistance-but-rally-stalls-260318), 18/03/2026, diario: SOL cierra sobre la directriz bajista de octubre a marzo; alcista a corto plazo mientras no pierda el mínimo reciente y con objetivo en la cifra redonda (unos +15 %). Aproximado: aún bajo la media de 200, cierre sobre el máximo de 30 días y salida al perder el mínimo de 7.",
+      "idea": "Comprar SOL cuando, todavía en mercado bajista, rompe su directriz bajista con un cierre diario sobre el máximo de 30 días.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            200
+          ],
+          [
+            "rompe_maximo",
+            30
+          ],
+          [
+            "impulso_sube",
+            30,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            7
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL en 1 h: superar la zona de valor de la sesión anterior con la EMA de 21 sobre el VWAP (SiDec, TradingView)",
+      "fuente": "SiDec, idea de TradingView 'SOL Bulls Strike Back – But Is It Sustainable?' (https://tr.tradingview.com/chart/SOLUSDT/VO2EBmuh-SOL-Bulls-Strike-Back-But-Is-It-Sustainable), 15/04/2025: VWAP anclado, EMA de 21 diaria y apertura semanal como niveles; largo para continuación al romper la apertura semanal y recompra tras un retesteo limpio desde arriba, con stop ajustado. Aproximado en intradía: rompe el VAH de la sesión anterior con la EMA de 21 sobre el VWAP del día; salida al volver bajo el POC.",
+      "idea": "Comprar SOL en intradía cuando supera la zona de valor del día anterior con la EMA de 21 por encima del VWAP.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_vah",
+            0.003
+          ],
+          [
+            "ema_sobre_vwap",
+            21
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_poc",
+            0.003
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.035,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.012,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Perfil de volumen: migración del valor en día de tendencia, ruptura del VAH con volumen (NinjaTrader, Zero to Hero)",
+      "fuente": "NinjaTrader Team, 'Zero to Hero: Mastering Volume Profile Trading Strategies for Beginners, Part 1' (https://ninjatrader.com/futures/blogs/how-to-trade-with-volume-profile-part-1/), 24/03/2026: en una ruptura con impulso y expansión de volumen se busca continuación, y la idea se anula si el precio vuelve dentro del valor anterior; en tendencia, el POC que sube hace de soporte. Aproximado: rompe el VAH de la sesión anterior con volumen 1,5 veces y tendencia eficiente; salida al perder el POC.",
+      "idea": "Comprar cuando el precio sale de la zona de valor del día anterior con volumen y tendencia, saliendo si vuelve al POC.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_vah",
+            0.002
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ],
+          [
+            "en_tendencia",
+            24,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_poc",
+            0.002
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Perfil de volumen: vuelta al POC en mercado equilibrado tras estirarse por abajo (NinjaTrader, Zero to Hero)",
+      "fuente": "NinjaTrader Team, 'Zero to Hero: Mastering Volume Profile Trading Strategies for Beginners, Part 1' (https://ninjatrader.com/futures/blogs/how-to-trade-with-volume-profile-part-1/), 24/03/2026: en mercados equilibrados, cuando el precio se aleja del POC y muestra agotamiento, se espera la vuelta hacia el POC; stop fuera de la estructura. Aproximado: mercado lateral, precio 1,5 desviaciones bajo su media de 24 velas y rebote en el POC de la sesión anterior; salida al volver a la media.",
+      "idea": "En mercado lateral, comprar cuando el precio se estira por debajo y rebota en el POC, buscando la vuelta a la media.",
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            24,
+            0.2
+          ],
+          [
+            "z_bajo",
+            24,
+            1.5
+          ],
+          [
+            "rebota_poc",
+            0.004
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            24,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004
+      }
+    },
+    {
+      "nombre": "BTC en 4 h: corto con cruce bajista de medias solo bajo la tendencia larga (str1nger, EMA crossover BTC/USD 4hr)",
+      "fuente": "str1nger, script de TradingView 'EMA crossover BTC/USD 4hr' (https://es.tradingview.com/script/ocbewlnh-EMA-crossover-BTC-USD-4hr): cruce de medias con medias distintas para entrar y salir y una línea de tendencia larga que decide si solo se abren largos (mercado alcista) o cortos (bajista). Los parámetros exactos están en el código; aproximado: corto cuando la media de 12 cruza bajo la de 26 por debajo de la media de 150, y se cierra cuando la de 8 vuelve sobre la de 20.",
+      "idea": "En mercado bajista, vender bitcoin en corto con el cruce bajista de medias y cerrar con un cruce más rápido de vuelta.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_bajista",
+            12,
+            26
+          ],
+          [
+            "bajo_media",
+            150
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_alcista",
+            8,
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: seguimiento de tendencia con diferencial de EMAs, posición en el rango y bandas de Bollinger (KazMohan)",
+      "fuente": "KazMohan, script de TradingView 'Advanced Bitcoin Trend Following Strategy' (https://www.tradingview.com/script/MqHtZfVP/), 10/11/2024: combina tres previsiones (posición en el rango de máximos y mínimos, diferencial de EMA rápida y lenta ajustado por volatilidad, y cercanía a las bandas de Bollinger) y entra cuando la tendencia supera un umbral, con tamaño según volatilidad. Código cerrado; aproximado: EMA 16 sobre EMA 64, máximo de 40 días y precio 1 desviación sobre la media de 20; salida bajo la EMA de 64.",
+      "idea": "Comprar bitcoin cuando las tres medidas de tendencia (medias, rango y Bollinger) apuntan arriba a la vez.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            16
+          ],
+          [
+            "sobre_ema",
+            64
+          ],
+          [
+            "rompe_maximo",
+            40
+          ],
+          [
+            "z_alto",
+            20,
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            64
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.1,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Factor de tendencia CTREND: medias, MACD, RSI y volumen alineados, revisado cada semana (Fieberg y otros, JFQA)",
+      "fuente": "Fieberg, Liedtke, Poddig, Walker y Zaremba, 'A Trend Factor for the Cross Section of Cryptocurrency Returns', Journal of Financial and Quantitative Analysis 60(7), 2025 (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109024000747): 28 señales técnicas (medias de 3 a 200 días, MACD, RSI, volumen y Bollinger) agregadas predicen el rendimiento semanal de las criptomonedas. Aproximado para un solo mercado: precio sobre las medias de 20, 50 y 200, MACD positivo, RSI sobre 50 y volumen normal o alto; mínimo una semana.",
+      "idea": "Comprar cuando las señales de tendencia de medias, MACD, RSI y volumen coinciden, manteniendo al menos una semana.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 7,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH: corto en el máximo decreciente con cruce bajista de medias cortas (LEOLALENS-OFFICIAL, TradingView)",
+      "fuente": "LEOLALENS-OFFICIAL, idea de TradingView 'ETHUSD Lowers High Formation After Recent Peak, Eyes 4010' (https://in.tradingview.com/chart/ETHUSD/1ViFfjmL-ETHUSD-Lowers-High-Formation-After-Recent-Peak-Eyes-4010/), 17/08/2025: tras el pico, ETH marca un máximo más bajo con las medias cortas cruzando a la baja; corto en el rechazo de la resistencia, stop sobre la zona de oferta (unos 1,5 %) y objetivos a -5 % y -9 %. Aproximado: media de 5 bajo la de 20 y rechazo en resistencia (rebote de soporte en el gráfico invertido).",
+      "idea": "Vender ETH en corto cuando forma un máximo más bajo y las medias cortas ya han cruzado a la baja.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            5,
+            20
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.09,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: hombro-cabeza-hombro invertido con volumen aunque el marco mayor sea bajista (King_BennyBag, TradingView)",
+      "fuente": "King_BennyBag, idea de TradingView 'Solana (SOL/USDT) 4H Reverse H&S Pattern' (https://cn.tradingview.com/chart/SOLUSDT.P/FDpCbfqX-Solana-SOL-USDT-4H-Reverse-H-S-Pattern), 01/07/2025, 4 h: hombro-cabeza-hombro invertido que rompe la resistencia con pico de volumen (OBV) aunque el marco mayor es bajista; stop si vuelve bajo la resistencia y objetivo en 160 (unos +12 %), alcanzado el 19/07. Aproximado: patrón de 60 velas, volumen 1,5 veces y aún bajo la media de 200.",
+      "idea": "Comprar SOL cuando completa un hombro-cabeza-hombro invertido con volumen, aunque siga por debajo de la media de 200.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "hch_invertido",
+            60,
+            0.03
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ],
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
     }
   ]
 }
