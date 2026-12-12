@@ -17,7 +17,7 @@ Agentes de trading que aprenden solos sobre BTC-EUR (Bitvavo) y se ejecutan grat
    - **gestión activa de la operación** (sin apalancamiento): empezar con media posición y completarla si va a favor, subir el stop al precio de entrada al ganar un 2–5 %, acercar el stop si la operación no avanza en 1–7 días y ajustar el stop cada vez más cuanto más gana.
    Tras un stop o un objetivo, no vuelve a entrar hasta que aparezca una señal de entrada nueva.
 4. **Elige (2022–2023):** compara su mejor estrategia conocida con la suya en dos años que no usó para ajustar nada y se queda con la que funciona mejor.
-5. **Examen (2024–2025):** opera sin tocar nada. Aprueba si gana al menos un 10 % tras comisiones, hace 8 operaciones o más, no cae más de un 40 % y no opera igual que otro agente.
+5. **Examen (2024–2025):** opera sin tocar nada. Aprueba si gana al menos un 10 % tras comisiones, hace 8 operaciones o más, no cae más de un 40 % y no opera igual que otro agente. Además se guarda su **ventaja frente al azar** (`azar`, z en 2022–23 y 2024–25: si sus momentos de entrada ganan a hacer las mismas operaciones en fechas al azar; > 1,65 = gana al azar). Por ahora es informativa.
 6. **Simulado:** los aprobados operan 90 días con 100 € ficticios y precios reales. Si caen más de un 25 % se retiran; si acaban con +5 % o más quedan **listos para dinero real** y siguen operando en simulado.
 
 El primer día nacen 100 agentes; después, 10 nuevos cada día, para que siempre haya alumnos buscando un nuevo ganador.

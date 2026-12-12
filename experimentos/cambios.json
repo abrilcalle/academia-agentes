@@ -122,5 +122,9 @@
  {
   "fecha": "2026-12-11",
   "texto": "Noticias: la descarga del historial de GDELT iba muy lenta (GitHub se salta muchas ejecuciones y GDELT corta las preguntas seguidas). Ahora se intenta cada hora y con más paciencia, para poder probar cuanto antes si las noticias avisan de las caídas. Primer vistazo con 2018–20: el tono de las noticias de bitcoin no avisa de nada; los agentes y equipos no cambian."
+ },
+ {
+  "fecha": "2026-12-12",
+  "texto": "Cada agente que se examine guarda ahora su «ventaja frente al azar»: si sus momentos de entrada ganan a hacer las mismas operaciones en fechas al azar. Probado entrenarlos con ese criterio (lo que pediste: que sepan que se les evaluará así): ganan al azar en los años de entreno, pero no en 2022–23, así que no se cambia el entrenamiento. De los 95 agentes en simulado ninguno gana al azar en 2022–23 y 2024–25 a la vez; por eso aún no es requisito para aprobar (dejaría los equipos vacíos)."
  }
 ]

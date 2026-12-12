@@ -359,6 +359,7 @@ class Academia:
         if re.closed and re.avg_trade * 100 < gmin:
             fails.append(f"de media gana un {re.avg_trade * 100:.1f} % por operación tras comisiones (mínimo {gmin:g} %)".replace(".", ","))
         ag.update(exam=re.summary(), examinado=self.today.isoformat())
+        ag["azar"] = self.azar(mk, w)
         if twin:
             ag["status"], ag["motivo"] = "suspendido", f"Opera exactamente igual que {twin['name']}, no aporta nada nuevo."
         elif fails:
@@ -449,6 +450,7 @@ class Academia:
         if buenos < cd["prueba_suerte"]["minimo_que_siguen_ganando"]:
             fails.insert(0, f"puede ser suerte: con pequeños cambios solo {buenos} de {len(vecinos)} versiones siguen ganando en 2022–23")
         ag.update(exam=re.summary(), exam_semanas=s, examinado=self.today.isoformat())
+        ag["azar"] = self.azar(mk, w)
         if twin:
             ag["status"], ag["motivo"] = "suspendido", f"Opera exactamente igual que {twin['name']}, no aporta nada nuevo."
         elif fails:
@@ -457,6 +459,15 @@ class Academia:
             ag["status"], ag["motivo"] = "cola", f"Aprobó el examen con {pc(re.ret)}."
             self.exam2(ag)
         return ag
+
+    def azar(self, mk, w):
+        """Ventaja frente al azar en validación (2022-23) y examen (2024-25), solo informativa (12/12/2026): z > 1,65
+        = sus momentos de entrada ganan a los mismos movimientos hechos en fechas al azar. Aún no es requisito para
+        aprobar: de los 95 agentes en simulado, ninguno la supera en las dos fases."""
+        try:
+            return {k: inventor.ventaja_azar(mk, w, *self.window(mk, k)) for k in ("validacion", "examen")}
+        except Exception:  # noqa: BLE001
+            return None
 
     def exam2(self, ag):
         """Segundo examen: el mercado de este año (2026), que no se usó para nada antes."""

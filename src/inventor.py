@@ -490,6 +490,28 @@ def robust(mk, w, window, cfg, temper):
     return 0.4 * total + 0.6 * (0.5 * (sum(scores) / len(scores)) + 0.5 * min(scores)), full
 
 
+def ventaja_azar(mk, w, a, b, nsh=200, seed=99):
+    """Ventaja frente al azar (12/12/2026, pedido de Abril): compara lo que gana la exposición del agente vela a vela con
+    la MISMA exposición desplazada a fechas al azar dentro del periodo (mismas operaciones, duración y lado, otros
+    momentos). Devuelve z: > 1,65 = gana al azar con un 95 % de confianza; ≈ 0 = sus momentos no son mejores que el azar."""
+    import numpy as np
+    I = mk.I
+    C = getattr(I, "c_u", None)
+    C = np.asarray(C if C is not None else I.c, float)
+    if b - a < 50:
+        return None
+    rr = C[a + 1:b + 1] / C[a:b] - 1
+    pos = np.asarray(w[a:b], float)
+    ok = np.isfinite(rr)
+    rr, pos = np.where(ok, rr, 0.0), np.where(ok, pos, 0.0)
+    if not np.abs(pos).sum():
+        return None
+    S, L = float(pos @ rr), len(pos)
+    ks = np.random.default_rng(seed).integers(L // 10, L - L // 10, nsh)
+    R = np.array([np.roll(pos, int(k)) @ rr for k in ks])
+    return round(float((S - R.mean()) / (R.std() or 1e-9)), 2)
+
+
 # ------------------------------------------------------------------ evolución
 
 
