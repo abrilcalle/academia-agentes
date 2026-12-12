@@ -126,5 +126,9 @@
  {
   "fecha": "2026-12-12",
   "texto": "Cada agente que se examine guarda ahora su «ventaja frente al azar»: si sus momentos de entrada ganan a hacer las mismas operaciones en fechas al azar. Probado entrenarlos con ese criterio (lo que pediste: que sepan que se les evaluará así): ganan al azar en los años de entreno, pero no en 2022–23, así que no se cambia el entrenamiento. De los 95 agentes en simulado ninguno gana al azar en 2022–23 y 2024–25 a la vez; por eso aún no es requisito para aprobar (dejaría los equipos vacíos)."
+ },
+ {
+  "fecha": "2026-12-12",
+  "texto": "Nuevos agentes de «ruptura con volumen» en velas de 4 h (8: alza y corto en BTC, ETH, XRP y SOL). Es la primera regla que gana al azar fuera del entreno (2022 y 2023). En 2019–23, con ellos los equipos cumplen más (83 → 87 de 90) y ganan más en el año bajista 2022 (+23 % → +45 %) y en 2023 (+26 % → +28 %), con menos caída; usan sobre todo su corto de ETH. Esta noche los equipos se rehacen con ellos (a cambio, en años muy alcistas como 2019 se gana algo menos)."
  }
 ]

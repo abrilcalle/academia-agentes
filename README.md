@@ -47,6 +47,13 @@ El primer día nacen 100 agentes; después, 10 nuevos cada día, para que siempr
 - Idea de Abril: al entrar, stop a 1 escalón por debajo y objetivo a 2 por encima (por ejemplo con escalones del 1 %: entra a 100, stop 99, objetivo 102). Cada vez que el precio sube un escalón, **stop y objetivo suben uno** (a 101: stop 100, objetivo 103; a 102: stop 101, objetivo 104…). Si sigue subiendo, el agente sigue dentro; si se da la vuelta, sale con la ganancia ya asegurada. Solo cobra el objetivo si el precio salta de golpe más de un escalón.
 - Es una pieza más del genoma (`escalera`: 1 %, 2 %, 3 % o 5 %): los agentes la prueban y se quedan con ella si les funciona en sus exámenes.
 
+## Agentes de ruptura con volumen (desde el 12/12/2026)
+
+- 8 agentes fijos (`src/ruptura.py`), uno de alza y uno de corto en BTC, ETH, XRP y SOL, en velas de 4 h. **Alza:** compra cuando la vela cierra por encima del máximo de las 20 anteriores con 1,5 veces el volumen normal. **Corto:** vende en corto cuando cierra por debajo del mínimo de las 20 anteriores con 2,5 veces el volumen. Mantienen 3 días o salen si pierden un 5 %.
+- Reglas elegidas solo con 2018–21. Es el **primer tipo de agente que gana a entradas al azar fuera del entreno** (los dos lados juntos: z +2,2 en 2022 y +1,7 en 2023; los 95 agentes de la fábrica están en z ≈ 0). Acierta menos de la mitad de las veces, pero gana más cuando acierta de lo que pierde cuando falla.
+- No pasan por la fábrica: se crean solos (`Academia.ruptura_agents`), se examinan como el resto, entran directos en simulado y son candidatos a equipo. Su corto no lleva el filtro de 200 días de los gemelos (se probó así); en el equipo sí pasan por el filtro de tendencia. Con `"ruptura_volumen": false` en `config.json` no se crean.
+- En el banco a fecha 2019–23 los equipos los eligen como su corto (sobre todo ETH ↓ y SOL ↓): equipo-años que cumplen 83 → 87 de 90; 2022 13 → 16 de 18 y +23 → +45 %; 2023 18 de 18 y +26 → +28 %, con menos caída. Ganan menos en 2019 (+54 → +40 %).
+
 ## Gemelos en corto
 
 - Cada agente aprobado (que solo compra) tiene un **gemelo** que hace lo mismo **vendiendo en corto, y solo cuando el mercado está en tendencia bajista** (precio bajo su media de 200 días). Así, cuando baja, también hay agentes que pueden ganar.

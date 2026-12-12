@@ -25,6 +25,7 @@ import numpy as np
 import diario
 import equipos
 import inventor
+import ruptura
 from backtest import run
 from market import TF_LABEL
 from strategies import FAMILIES, FILTERS, SIZING, STOPS, describe, signal
@@ -198,6 +199,9 @@ class Academia:
 
     def exposure(self, ag):
         """Exposición (0..1) de un agente en todas las velas de su temporalidad."""
+        if ag["id"] not in self._w and ag.get("estilo") == "ruptura":  # (12/12/2026) ruptura con volumen: lleva su lado en la regla, sin filtro de 200 días
+            mk = self.m(ag)
+            self._w[ag["id"]] = ruptura.exposure(mk.I, mk.bpd, ag["regla"])
         if ag["id"] not in self._w:
             mk = self.m(ag)
             kr = self.kr_ag(ag)
@@ -535,7 +539,7 @@ class Academia:
         have = {x.get("gemelo_de") for x in self.state["agents"]}
         made = 0
         for ag in [a for a in self.state["agents"] if a["status"] in ("simulado", "listo") and a.get("lado") != "corto"
-                   and not (a.get("regla") or {}).get("lado") == "corto" and a.get("estilo") != "diario"
+                   and not (a.get("regla") or {}).get("lado") == "corto" and a.get("estilo") not in ("diario", "ruptura")
                    and a["id"] not in have and self.has_market(a)]:
             tw = dict(ag)
             for k in ("paper", "paper_start", "exam2", "exam2_semanas", "firma2026", "firma", "padres", "exam2_nota"):
@@ -601,6 +605,45 @@ class Academia:
         self.log(f"Fábrica: {made} agente{'s' if made != 1 else ''} nuevo{'s' if made != 1 else ''} en {time.time() - t0:.0f} s.")
 
     # ------------------------------------------------------------ simulado en vivo
+    def ruptura_agents(self):
+        """(12/12/2026) Agentes de ruptura con volumen en 4 h (alza y corto) en las 4 cripto, con reglas fijas elegidas
+        con 2018-21 en el laboratorio (src/ruptura.py). No pasan por la fábrica: se crean una vez, se examinan como el
+        resto (2022-23, 2024-25, azar y 2026 informativo) y entran directamente en simulado y como candidatos a equipo."""
+        if self.cfg.get("ruptura_volumen") is False:
+            return
+        have = {x["id"] for x in self.state["agents"]}
+        cfg = self.run_cfg()
+        start = (self.daily.ts[-1] + dt.timedelta(days=1)).date().isoformat()
+        made = []
+        for act in ruptura.MERCADOS:
+            for lado, regla in ruptura.REGLAS.items():
+                aid = f"rup_{act[:3].lower()}_{lado}"
+                ag = dict(id=aid, name=f"Ruptura {act[:3]} {'↓' if lado == 'corto' else '↑'}", activo=act, tf="4h",
+                          lado=lado if lado == "corto" else "alza")
+                if aid in have or not self.has_market(ag):
+                    continue
+                regla = dict(regla, lado=lado)
+                ag.update(born=self.today.isoformat(), tf_label=TF_LABEL.get("4h", "velas de 4 horas"), personalidad="equilibrado",
+                          estilo="ruptura", eleccion="ruptura", regla=regla, label="Ruptura con volumen",
+                          usa_cortos=lado == "corto", desc=ruptura.describe(regla))
+                mk = self.m(ag)
+                w = self.exposure(ag)
+                va, ex = self.window(mk, "validacion"), self.window(mk, "examen")
+                rv, re = run(mk.I, w, va[0], va[1], cfg), run(mk.I, w, ex[0], ex[1], cfg)
+                ag.update(validacion=rv.summary(), exam=re.summary(), examinado=self.today.isoformat(), azar=self.azar(mk, w))
+                if lado == "corto":
+                    ag["validacion_corto"] = rv.summary()
+                ag.update(status="simulado", paper_start=start,
+                          motivo=("Agente de laboratorio (12/12/2026): ruptura con volumen en 4 h, la primera regla que gana al "
+                                  f"azar fuera del entreno. En 2022–23 {pc(rv.ret)}, en 2024–25 {pc(re.ret)}. Entra directo en simulado."))
+                self.state["agents"].append(ag)
+                self.exam2(ag)
+                if ag["status"] != "simulado":  # exam2 no obligatorio: solo lo suspende si opera igual que otro
+                    self.log(f"{ag['name']}: {ag['motivo']}")
+                made.append(ag["name"])
+        if made:
+            self.log(f"Agentes de ruptura con volumen creados: {', '.join(made)}.")
+
     def paper_run(self, ag):
         """Resultado del simulado de un agente desde su inicio hasta la última vela."""
         mk = self.m(ag)
@@ -723,6 +766,7 @@ class Academia:
         if fabrica:
             self.factory()
         self.short_twins()
+        self.ruptura_agents()
         self.paper()
         try:
             equipos.update(self, self.log)
