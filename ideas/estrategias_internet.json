@@ -57695,6 +57695,1006 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "Oro en 1 h: ruptura de Londres del rango de 03:00 a 08:00 con objetivo 2,5R y cierre a las 21:00 (Pinjori, MQL5)",
+      "fuente": "Shanawaz Mohammed Nabi Rasool Pinjori, blog de MQL5 'London Breakout on Gold: 3.7 Years of Backtests, What Works and What Does Not' (https://www.mql5.com/en/blogs/post/777540), 13/10/2026: rango de 03:00 a 08:00 (hora del servidor, unas 00–05 UTC), orden de compra sobre el máximo y de venta bajo el mínimo, stop al otro lado del rango (máx. 0,6 %), objetivo 2,5R, stop a la entrada en 1,5R y cierre a las 21:00; factor de beneficio 1,38 en 2023–2026. Aproximado para la pata larga en PAXG: rompe el máximo de 5 velas de 1 h entre las 5 y las 13 UTC.",
+      "idea": "Comprar oro cuando rompe por arriba el rango de la madrugada europea y cerrar al final del día.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            5,
+            8
+          ],
+          [
+            "rompe_maximo",
+            5
+          ]
+        ],
+        "exit": [
+          [
+            "franja_horaria",
+            18,
+            1
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.007,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro en 1 h: seguir la tendencia solo en el solape Londres-Nueva York (Arribas López, MQL5)",
+      "fuente": "Diego Arribas López, blog de MQL5 'Gold Trading Sessions: When XAUUSD Actually Moves (And When Your EA Should Sit Out)' (https://www.mql5.com/en/blogs/post/773690), 15/08/2026: el oro hace sus movimientos limpios en el solape Londres-Nueva York (unas 12–16 UTC), donde recomienda seguir la tendencia; evitar las rupturas asiáticas y las horas tardías de Nueva York. Aproximado: ruptura de 12 velas de 1 h en mercado con tendencia dentro de esa franja y cierre a las 20 UTC.",
+      "idea": "Operar el oro a favor de la tendencia solo en las horas en que coinciden Londres y Nueva York.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            12,
+            4
+          ],
+          [
+            "en_tendencia",
+            24,
+            0.35
+          ],
+          [
+            "rompe_maximo",
+            12
+          ]
+        ],
+        "exit": [
+          [
+            "franja_horaria",
+            20,
+            1
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.006,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro diario: sobre la media de 12 meses (250 días) (Quantified Strategies)",
+      "fuente": "Quantified Strategies, 'Gold Moving Average Strategy' (https://quantifiedstrategies.substack.com/p/gold-moving-average-strategy-best), 05/10/2025: sistema de seguimiento de tendencia del oro con la media simple de 12 meses (250 días), con resultados 'bastante buenos'. Comprar sobre la media y quedarse fuera debajo.",
+      "idea": "Tener oro solo mientras su precio está por encima de la media de los últimos 12 meses.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            250
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            250
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.8,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro diario: momento de 3 meses positivo (Dujava, Quantpedia)",
+      "fuente": "Cyril Dujava, Quantpedia, 'Cross-Asset Price-Based Regimes for Gold' (https://quantpedia.com/cross-asset-price-based-regimes-for-gold/), 04/01/2026: en 1969–2025, tener oro solo cuando su rentabilidad de 1, 3, 6 o 12 meses es positiva da Sharpe y Calmar significativos; la versión contraria funciona mucho peor. Se usa la ventana de 3 meses (63 días).",
+      "idea": "Tener oro mientras ha subido en los últimos tres meses y salir cuando ha bajado.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            63,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            63,
+            0.0
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.8,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro: comprar al cierre de Nueva York y vender en la apertura siguiente (Quantified Strategies)",
+      "fuente": "Quantified Strategies, 'A Quantitative Look at the Gold Overnight Strategy' (https://quantifiedstrategies.substack.com/p/a-quantitative-look-at-the-gold-overnight), 11/03/2026: comprar GLD al cierre (16:00 de Nueva York) y vender en la apertura (09:30); casi toda la subida del oro llega de noche y la sesión de día queda plana. Aproximado en velas de 1 h: entrar a las 21 UTC y salir a las 14 UTC.",
+      "idea": "Tener oro solo por la noche americana, entre el cierre y la apertura de la bolsa de Nueva York.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            21,
+            1
+          ]
+        ],
+        "exit": [
+          [
+            "franja_horaria",
+            14,
+            1
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro 'Power Hours': compra de martes a jueves en la mañana de Nueva York sobre la media de 50 con RSI > 60 (goldpowerqueen)",
+      "fuente": "goldpowerqueen, script de TradingView 'Gold Power Hours Strategy' (https://www.tradingview.com/script/ExAwaZzi-Gold-Power-Hours-Strategy/), 09/07/2025: solo martes, miércoles y jueves; mañana de 08:00 a 11:00 de Nueva York; compra con precio sobre la media de 50 y RSI(14) > 60; stop de 50 pips y objetivo 1:3. Aproximado en 1 h: 13–16 UTC.",
+      "idea": "Comprar oro en las horas fuertes de la mañana de Nueva York a mitad de semana si la tendencia y el RSI acompañan.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          [
+            "franja_horaria",
+            13,
+            3
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.009,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Oro 'Power Hours' en corto: venta de martes a jueves por la tarde de Nueva York bajo la media de 50 con RSI < 45 (goldpowerqueen)",
+      "fuente": "goldpowerqueen, script de TradingView 'Gold Power Hours Strategy' (https://www.tradingview.com/script/ExAwaZzi-Gold-Power-Hours-Strategy/), 09/07/2025: pata vendedora de la tarde (12:30–16:00 de Nueva York): precio bajo la media de 50 y RSI(14) < 45, stop de 50 pips y objetivo de hasta 1:2. Aproximado en 1 h: 17–21 UTC.",
+      "idea": "Vender oro en corto la tarde de Nueva York a mitad de semana cuando está bajo su media de 50 y el RSI es débil.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "dia_semana",
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          [
+            "franja_horaria",
+            17,
+            4
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.006,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Oro en 1 h: ruptura de Donchian con tendencia, la familia que sobrevivió al test de 1.321 estrategias (Monti, MQL5)",
+      "fuente": "Jacopo Monti, blog de MQL5 'We tested 1,321 gold strategies on 5 years of prop-firm data: what actually works' (https://www.mql5.com/en/blogs/post/782288), 27/11/2026: fuera de muestra (2025–2026) solo aguantaron las rupturas de Donchian, la ruptura del rango asiático y el seguimiento de tendencia; los rebotes de RSI y de Bollinger perdieron. Aproximado: ruptura del máximo de 24 velas de 1 h en mercado con tendencia, salida al perder el mínimo de 12.",
+      "idea": "En el oro, comprar rupturas de máximos del último día cuando hay tendencia, en vez de comprar rebotes.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            24
+          ],
+          [
+            "en_tendencia",
+            48,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: corto si a los 90 días del cruce de la muerte sigue bajo la media de 200 (Morgan, Cryptotwits)",
+      "fuente": "Jonathan Morgan, Cryptotwits (Stocktwits), 'The Death Cross: Statistically Meaningless?' (https://cryptotwits.stocktwits.com/p/the-death-cross-statistically-meaningless), 21/01/2026: de 12 cruces de la muerte de bitcoin, 6 fueron falsos y se resolvieron en 44–88 días; 'regla de los 90 días': si a los 90 días el precio sigue bajo la media de 200, es un mercado bajista real (caídas del 30 al 67 %). Aproximado: bajo las medias de 50 y 200 y más bajo que hace 90 días; cerrar al recuperar la de 200.",
+      "idea": "Vender bitcoin en corto solo cuando, tres meses después del cruce de la muerte, sigue sin recuperar la media de 200.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_sube",
+            90,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 4 h: ruptura de Donchian 20 a favor de la pendiente de la media de 200 con stop móvil de ATR (Sakamoto, Bitcoin Comet)",
+      "fuente": "Kenichiro Sakamoto, blog de MQL5 'Bitcoin Comet Trend Follower: Free Set Files for Each Risk Tier (BTCUSD H4)' (https://www.mql5.com/en/blogs/post/773686), 05/08/2026: entra al cerrar fuera del canal de Donchian de 20 velas de 4 h a favor de la pendiente de la SMA 200, stop de 2,75 ATR y stop móvil a la misma distancia, sin objetivo; 2018–2025 con los 8 años positivos (simulación del vendedor). Pendiente de la media = precio más alto que hace 200 velas.",
+      "idea": "Comprar bitcoin cuando rompe el máximo de 20 velas de 4 h con la media de 200 subiendo y dejar correr con stop móvil.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_sube",
+            200,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 4 h en corto: ruptura bajista de Donchian 20 con la media de 200 cayendo (Sakamoto, Bitcoin Comet)",
+      "fuente": "Kenichiro Sakamoto, blog de MQL5 'Bitcoin Comet Trend Follower' (https://www.mql5.com/en/blogs/post/773686), 05/08/2026: la misma señal en la dirección de la pendiente de la SMA 200 de 4 h, también hacia abajo (opera en ambos sentidos); stop de 2,75 ATR y stop móvil de ATR. Pata corta.",
+      "idea": "Vender bitcoin en corto cuando pierde el mínimo de 20 velas de 4 h con la media de 200 bajando.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_sube",
+            200,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: MACD horario solo con tendencia diaria y salida en la primera vela roja (Mesíček, Quantpedia)",
+      "fuente": "David Mesíček, Quantpedia, 'How to Design a Simple Multi-Timeframe Trend Strategy on Bitcoin' (https://quantpedia.com/?p=43320), 13/11/2025: compra con el MACD de 1 h positivo solo si el MACD diario está alcista, y sale al cierre de la primera vela horaria negativa; Sharpe 1,07 y Calmar 0,87 frente a 0,33 del MACD solo. Aproximado: tendencia diaria = precio sobre la EMA de 624 velas (26 días).",
+      "idea": "Comprar bitcoin con el MACD horario a favor solo cuando el marco diario es alcista y salir en cuanto una vela cierra a la baja.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "macd_pos"
+          ],
+          [
+            "sobre_ema",
+            624
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            1,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: corto en los rebotes a la resistencia del canal bajista (Paradise_Noir, TradingView)",
+      "fuente": "Paradise_Noir, idea de TradingView 'SOLUSDT: Sellers in Control, Downtrend Remains Dominant' (https://www.tradingview.com/chart/SOLUSDT/gpWuoAif-SOLUSDT-Sellers-in-Control-Downtrend-Remains-Dominant/), 15/11/2025, 4 h: vender los rebotes hasta la resistencia de 150 (techo del canal bajista); objetivos 140 y 130 (unos -13 %), cerrada con objetivo alcanzado el 18/11. Aproximado: bajo la media de 50 y rechazo en resistencia.",
+      "idea": "Vender SOL en corto cuando rebota hasta el techo de su canal bajista y es rechazado.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rebote_soporte",
+            40,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.13,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.065,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: corto en la ruptura del soporte con volumen dentro del canal bajista (tundedamian, TradingView)",
+      "fuente": "tundedamian, idea de TradingView 'SOL/USDT Technical Breakdown: 125 Support in Sight' (https://www.tradingview.com/chart/SOLUSDT/bQFL7ste-SOL-USDT-Technical-Breakdown-125-Support-in-Sight), 06/06/2025, 4 h: corto a 147–149 con confirmación de volumen o cierre bajo el soporte, stop en 155 (unos +5 %) y objetivo 125 (unos -15 %).",
+      "idea": "Vender SOL en corto cuando pierde un soporte con volumen fuerte estando bajo su media de 50.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            30,
+            1.5
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            75
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: corto al romper por abajo la cuña ascendente, stop a la entrada tras el primer objetivo (TradingView)",
+      "fuente": "Idea de TradingView 'SHORT Solana setup on 4H tf' (https://th.tradingview.com/chart/SOLUSDT/A3TchHE3-SHORT-Solana-setup-on-4H-tf), autor y fecha no visibles: cuña ascendente con varias rupturas fallidas; corto al cerrar una vela de 4 h bajo la línea de tendencia, stop sobre la cuña, stop a la entrada tras 21,10 y objetivos de unos -10 %, -15 % y -23 % (riesgo/beneficio 3,6). Aproximado: tras subir un 10 % en 60 velas, cierre bajo el mínimo de 12.",
+      "idea": "Vender SOL en corto cuando una subida en cuña pierde su línea de tendencia, protegiendo la operación tras el primer objetivo.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            60,
+            0.1
+          ],
+          [
+            "rompe_maximo",
+            12
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.23,
+        "trail": 0,
+        "hold": 12,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.1,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: bandera bajista con objetivo igual al mástil (MrDiamondHands, TradingView)",
+      "fuente": "MrDiamondHands, idea de TradingView 'Bearish Flag ETH/USD 4h' (https://in.tradingview.com/chart/ETHUSD/UAy1VJJr-Bearish-Flag-ETH-USD-4h), 27/09/2018: corto al perder el soporte de la bandera a unos 225 $, objetivo 110 $ medido con el mástil (285 → 170); cerrada con objetivo alcanzado el 06/12/2018. Aproximado: bandera tras caída del 25 % y objetivo del 35 %.",
+      "idea": "Vender ETH en corto cuando rompe por abajo una bandera bajista tras una caída fuerte y buscar un recorrido como el del mástil.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            40,
+            0.25
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.35,
+        "trail": 0,
+        "hold": 70,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.12,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: corto en el retesteo del techo del rango tras barrer sus máximos (Goldfinch_song, TradingView)",
+      "fuente": "Goldfinch_song, idea de TradingView 'ETH 4h short — Range High Sweep Short Setup' (https://www.tradingview.com/chart/ETHUSDT.P/Us1xDppq-ETH-4h-short-Range-High-Sweep-Short-Setup), 28/07/2025: tras barrer el máximo del rango, corto en el retesteo de 3.860 $ si actúa como resistencia, stop sobre el máximo del barrido y objetivo en el FVG diario de 3.457–3.477 $ (unos -10 %); cerrada con objetivo alcanzado el 03/08/2025. Aproximado: mercado lateral, rechazo en el techo y RSI alto.",
+      "idea": "Vender ETH en corto cuando, en un rango, el precio barre el techo y vuelve a ser rechazado allí.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            60,
+            0.25
+          ],
+          [
+            "rebote_soporte",
+            60,
+            0.02
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: ruptura de Donchian 23 a favor de la media de 200 con stop móvil de 3 ATR (Sakamoto, Ethereum Trend)",
+      "fuente": "Kenichiro Sakamoto, blog de MQL5 'FXEA365 Ethereum Trend: user guide, set files and FAQ' (https://www.mql5.com/en/blogs/post/779741), 09/11/2026: cierre fuera del canal de Donchian de 23 velas de 4 h solo en la dirección de la pendiente de la SMA 200, stop de 3 ATR y stop móvil a la misma distancia, sin objetivo; 2019–2026, factor de beneficio 2,7 (simulación). Pata larga.",
+      "idea": "Comprar ETH cuando rompe el máximo de 23 velas de 4 h con la media de 200 subiendo y seguir con stop móvil.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            23
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_sube",
+            200,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: ruptura tras compresión de volatilidad con un cuarto del riesgo (Sakamoto, motor 'Coil')",
+      "fuente": "Kenichiro Sakamoto, blog de MQL5 'FXEA365 Ethereum Trend' (https://www.mql5.com/en/blogs/post/779741), 09/11/2026: segundo motor (v1.55+): ruptura alcista tras una compresión de volatilidad en 4 h, solo largos, con 0,25 veces el riesgo y stop móvil de ATR propio. Aproximado: volatilidad anualizada de 30 velas bajo el 45 % y ruptura del máximo de 20.",
+      "idea": "Comprar ETH con poco tamaño cuando sale hacia arriba de una fase de volatilidad muy baja.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "vol_baja",
+            30,
+            0.45
+          ],
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: cierre sobre 2,00 tras probar la media de 100, salida del canal bajista (CryptoSanders9563, TradingView)",
+      "fuente": "CryptoSanders9563, idea de TradingView 'XRPUSDT – 4H Chart Update' (https://www.tradingview.com/chart/XRPUSDT/lGgmVL6T-XRPUSDT-4H-Chart-Update/), 29/12/2025: tras probar la media de 100 dentro de un canal bajista, un cierre de 4 h sobre 2,00 puede disparar una subida rápida hacia 2,10–2,40 (unos +20 %); esperar confirmación. Aproximado: ruptura del máximo de 7 días, sobre la media de 100 y aún más bajo que hace 60 velas.",
+      "idea": "Comprar XRP cuando cierra fuera de su canal bajista por encima de la media de 100.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            42
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "impulso_baja",
+            60,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            100
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: suelo doble y salida del canal bajista (Crypto_Mask, TradingView)",
+      "fuente": "Crypto_Mask, idea de TradingView 'Ripple's 4H TF descending channel' (https://my.tradingview.com/chart/XRPUSD/V8MQo3wG-Ripple-s-4H-TF-descending-channel), 11/12/2020: entrada larga si se forma un patrón de suelo y el precio rompe la resistencia del canal bajista. Aproximado: doble suelo de 60 velas y ruptura del máximo de 30.",
+      "idea": "Comprar XRP cuando hace un suelo y rompe el techo del canal bajista.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "doble_suelo",
+            60,
+            0.03
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.25,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.08,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: rebote en la EMA 200 con sobreventa en 4 h y diario (Innotrade_AJ, TradingView)",
+      "fuente": "Innotrade_AJ, idea de TradingView 'XRP/USDT Bullish Reversal Setup at EMA 200 + Daily Oversold' (https://www.tradingview.com/chart/XRPUSDT.P/ZnECur84-XRP-USDT-Bullish-Reversal-Setup-at-EMA-200-Daily-Oversold), 01/08/2025: tras un retroceso, el precio encuentra soporte en la EMA 200 de 4 h con el oscilador en sobreventa en 4 h y diario; entrada 3,03–3,05, stop 2,89 (unos -5 %), objetivos 3,25, 3,40 y 3,66 (+7 %, +12 %, +20 %). Aproximado: sobre la EMA 200 con RSI(14) < 35.",
+      "idea": "Comprar XRP cuando un retroceso llega a la EMA de 200 en sobreventa, sin perderla.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "rsi_bajo",
+            14,
+            35
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 8,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.065,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP diario: ruptura del triángulo con las medias de 50 y 200 a favor, tres objetivos (TradingOn, TradingView)",
+      "fuente": "TradingOn, idea de TradingView 'XRP/USDT 1D Binance Futures: Descending trendline breakout' (https://in.tradingview.com/chart/XRPUSDTPERP/Tnbs6GRI-XRP-USDT-1D-Binance-Futures-Descending-trendline-breakout), 30/07/2021, diario y sin apalancamiento (1x): ruptura de la directriz bajista de un triángulo simétrico con las medias de 50 y 200; objetivos +20 %, +35 % y +57 %, alcanzados del 9 al 12/08/2021 subiendo el stop en cada uno. Aproximado: triángulo de 45 días sobre la media de 200, objetivo +50 % con escalera.",
+      "idea": "Comprar XRP en velas diarias cuando sale de un triángulo por arriba estando sobre la media de 200 e ir subiendo el stop.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "triangulo",
+            45,
+            0.04
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.5,
+        "trail": 0,
+        "hold": 60,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.2,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.15,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL en 1 h: rebote en el POC de la sesión anterior con VWAP anclado de confluencia (SiDec, TradingView)",
+      "fuente": "SiDec, idea de TradingView 'SOL Bullish Retest in Motion: Time to Strike?' (https://kr.tradingview.com/chart/SOLUSDT/bsbBs6Ry-SOL-Bullish-Retest-in-Motion-Time-to-Strike), 24/07/2025: largo escalonado entre 182 y 180 en la apertura semanal, con confluencia del POC desnudo (180,85), el VWAP anclado (~179,90) y las SMA 200/233 de 1 h; stop 173,35 (unos -4 %) y objetivo 218 (unos +20 %, R:R 1:4,5). Aproximado: rebote en el POC de la sesión anterior sobre la media de 200 de 1 h.",
+      "idea": "Comprar SOL cuando vuelve al precio de más volumen de la sesión anterior y rebota, con la tendencia horaria a favor.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebota_poc",
+            0.005
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            75
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: retesteo del techo del canal en el 61,8 % tras el impulso (DoryFish, TradingView)",
+      "fuente": "DoryFish, idea de TradingView 'SOLUSDT Long Idea - Break and Re-Test of Channel and Fib Entry' (https://tr.tradingview.com/chart/SOLUSDT.P/82Mb3dWt-SOLUSDT-Long-Idea-Break-and-Re-Test-of-Channel-and-Fib-Entry), 09/01/2025, 4 h: tras romper el canal, entrada en el 61,8 % del impulso donde el precio vuelve a probar el techo del canal; cerrada con objetivo alcanzado el 18/01/2025. Aproximado: subida de más del 15 % en 30 velas y rebote en el antiguo techo como soporte.",
+      "idea": "Comprar SOL cuando, tras romper su canal con fuerza, vuelve a apoyarse en el antiguo techo y rebota.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            30,
+            0.15
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
     }
   ]
 }
