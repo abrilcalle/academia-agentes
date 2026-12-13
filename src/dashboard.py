@@ -255,7 +255,7 @@ def sim_html(ac, sim, cola, cfg):
     return "".join(out)
 
 
-ASSET_COL = {"BTC": "#F2A900", "ETH": "#6F7CF2", "SOL": "#14B88A", "XRP": "#3B8FD9", "EUR": "var(--line)"}
+ASSET_COL = {"BTC": "#F2A900", "ETH": "#6F7CF2", "SOL": "#14B88A", "XRP": "#3B8FD9", "PAXG": "#C9A227", "Oro": "#C9A227", "EUR": "var(--line)"}
 
 
 def robust_html(pr):
@@ -306,7 +306,7 @@ def team_card(tm, cfg, agents_by_id, lead=False):
                   else f"operación abierta · {m.get('prob', 0) * 100:.0f} % de probabilidad de ganar{extra}".replace(".", ",")
                   if m["posicion"] > 0.05 else "esperando señal")
         c = contrib.get(m["id"])
-        rows.append(f'<div class="member"><span><strong>{e(m["name"])}</strong> <span class="muted">· {e(m["activo"].split("-")[0])} · {e(m["tf"])} · {e(a.get("label", ""))}</span><br>'
+        rows.append(f'<div class="member"><span><strong>{e(m["name"])}</strong> <span class="muted">· {e(asset(m))} · {e(m["tf"])} · {e(a.get("label", ""))}</span><br>'
                     f'<span class="muted">{e(estado)}{"" if c is None else " · ha aportado " + ("+" if c >= 0 else "−") + eur(abs(c))}</span></span>'
                     f'<span class="mono" style="text-align:right">{eur(m["euros"])}</span></div>')
     p1, p2 = per["pruebas"]["p1"], per["pruebas"]["p2"]
@@ -436,7 +436,7 @@ def build(root, ac):
         running = [t for t in order if t.get("periodos") and t.get("dias", 0) > 0]
         lead = max(running, key=lambda t: t.get("valor", 0))["id"] if running and len({t.get("valor") for t in running}) > 1 else None
         sections.append('<section><h2>Tus equipos</h2><p class="muted" style="font-size:.85rem">Cada equipo tiene una cartera de '
-                        f'{eur(cfg["saldo_inicial_eur"])} ficticios y reparte el dinero entre sus agentes (de BTC, ETH, SOL o XRP) priorizando las operaciones con más probabilidad × ganancia. '
+                        f'{eur(cfg["saldo_inicial_eur"])} ficticios y reparte el dinero entre sus agentes (de BTC, ETH, SOL, XRP u oro) priorizando las operaciones con más probabilidad × ganancia. '
                         f'Son el podio de la prueba de 2026. Todos buscan ganar lo máximo; solo cambia lo prudentes que son al priorizar. Condiciones que buscamos: ganar más del {goal["semanas_en_verde_pct"]} % de las semanas, '
                         f'al menos un {goal.get("ganancia_minima_anual_pct", 0)} % al año y no caer más de un {goal.get("caida_maxima_pct", 100)} %. '
                         f'Para dinero real tendrán que repetirlo aquí durante {goal["meses"]} meses.</p>'
@@ -446,7 +446,7 @@ def build(root, ac):
     mks = st.get("mercados") or {}
     if mks:
         sections.append('<section><h2>Mercados</h2><div class="markets">' + "".join(
-            f'<div class="step"><span class="lbl">{e(k.split("-")[0])}</span><span class="mono" style="font-weight:500">{price_txt(m["precio"])}</span>'
+            f'<div class="step"><span class="lbl">{e(asset(dict(activo=k)))}</span><span class="mono" style="font-weight:500">{price_txt(m["precio"])}</span>'
             f'<span class="mono {"up" if m["semana"] >= 0 else "down"}" style="font-size:.78rem">{pct(m["semana"])} semana</span></div>' for k, m in mks.items()) + "</div></section>")
 
     # 4. cantera
@@ -485,7 +485,7 @@ def build(root, ac):
 <style>{CSS}</style></head><body><div class="wrap">
 <header style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">Dinero ficticio · actualizado {e(st.get('actualizado', ''))}</span>
 <h1>Academia de Agentes</h1>
-<p class="muted">Equipos de agentes que operan BTC, ETH, SOL y XRP en Bitvavo con dinero ficticio, precios reales y comisiones reales.</p></header>
+<p class="muted">Equipos de agentes que operan BTC, ETH, SOL y XRP (Bitvavo) y oro (PAXG, Binance) con dinero ficticio, precios reales y comisiones reales.</p></header>
 {''.join(sections)}
 <section class="foot">
 <p>{('Se opera en pares contra USDC (comisión del ' + str(cfg['usdc']['comision_pct']).replace('.', ',') + ' % más ' + str(cfg['usdc']['deslizamiento_pct']).replace('.', ',') + ' % de diferencia de precio; pasar de euros a USDC cuesta ' + str(cfg['usdc']['conversion_pct']).replace('.', ',') + ' % una vez) y todo se cuenta en euros con el cambio USDC/EUR de cada día.') if cfg.get('cotizar_en_usdc') else ('Comisiones de Bitvavo descontadas: órdenes limitadas al ' + str(cfg.get('comision_maker_pct', cfg['comision_pct'])).replace('.', ',') + ' % (si no se llenan, a mercado al ' + str(cfg['comision_pct']).replace('.', ',') + ' % más ' + str(cfg['deslizamiento_pct']).replace('.', ',') + ' % de deslizamiento).')} Datos hasta el {e(st.get('ultimo_dia_con_datos', ''))}.</p>

@@ -24,7 +24,7 @@ El primer día nacen 100 agentes; después, 10 nuevos cada día, para que siempr
 
 ## Equipos (lo principal)
 
-- Un **equipo** es un grupo de agentes (pueden ser de BTC, ETH, SOL y XRP a la vez) que comparte **una sola cartera de 100 € ficticios**.
+- Un **equipo** es un grupo de agentes (pueden ser de BTC, ETH, SOL, XRP y oro a la vez) que comparte **una sola cartera de 100 € ficticios**.
 - Cómo se forman (`src/equipos.py`), automáticamente:
   1. Pasan **todos los agentes que ganaron dinero** (tras comisiones) en su examen de 2024–25 (sin clones).
   2. Con ellos se forman equipos usando **los 3 últimos años cerrados (2023–25)**, empezando siempre por el mejor agente en corto (laboratorio 08/12/2026: con 3 años ganan más que con 4–5 y cumplen igual): los que más ganan cumpliendo las condiciones (`objetivo_equipo`: ganar más de la mitad de las semanas, al menos un 10 % al año y no caer más de un 25 %), con cada **grado de prudencia** y cada forma de repartir.
@@ -59,7 +59,7 @@ El primer día nacen 100 agentes; después, 10 nuevos cada día, para que siempr
 
 - Cada agente aprobado (que solo compra) tiene un **gemelo** que hace lo mismo **vendiendo en corto, y solo cuando el mercado está en tendencia bajista** (precio bajo su media de 200 días). Así, cuando baja, también hay agentes que pueden ganar.
 - Se le examina donde importa: en 2022–23 (con el año bajista 2022) tiene que ganar al menos un 10 %, y no puede caer más de un 40 % (`gemelos_corto` en `config.json`). Los aprobados pueden entrar en los equipos aunque pierdan en los años alcistas.
-- Los equipos tienen entre **3 y 6 agentes**, con **como mucho 2 del mismo mercado** (BTC, ETH, SOL o XRP), para repartir el riesgo.
+- Los equipos tienen entre **3 y 6 agentes**, con **como mucho 2 del mismo mercado** (BTC, ETH, SOL, XRP u oro), para repartir el riesgo.
 
 ## Hijos
 
@@ -85,7 +85,7 @@ Una parte de los agentes nuevos (30 %; era el 70 % hasta el 03/12/2026, cuando e
 ## Varios mercados, cortos y órdenes limitadas
 
 - **USDC** (desde el 24/10/2026): se opera en los pares contra USDC de Bitvavo (0,05 % por orden en vez de 0,15–0,25 %). Pasar de euros a USDC cuesta 0,10 % una vez y todo se cuenta en euros con el cambio USDC/EUR de cada día, así que si el dólar baja frente al euro se nota. `cotizar_en_usdc` y `usdc` en `config.json`.
-- **Mercados:** BTC, ETH, SOL y XRP (Bitvavo no tiene oro tokenizado), en `config.json` → `activos`. Todos entrenan con los mismos años (2018–21); SOL, que no existía entonces, entrena con la historia de ETH y hace la validación y los exámenes con la suya. Cada agente nace especializado en uno solo y estudia las ideas de internet de ese mercado (o las generales).
+- **Mercados:** BTC, ETH, SOL y XRP en Bitvavo y, desde el 13/12/2026 (decisión de Abril), **oro** con PAXG (1 token = 1 onza de oro), que Bitvavo no tiene: sus velas vienen de Binance (PAXG/USDT, desde 09/2020; `data/paxg_usdt_1d.csv` y `data/paxg_usdt_1h/`, pasadas a euros con el cambio USDC/EUR) y sus agentes pagan las comisiones de Binance (0,10 % por orden + 0,05 % de deslizamiento; Kraken cobra 0,20–0,40 %) con `config.json` → `activos` → `PAXG-EUR` → `comisiones`. Para dinero real se operaría el oro en Binance (o Kraken) además de Bitvavo. Todos entrenan con los mismos años (2018–21); SOL, que no existía entonces, entrena con la historia de ETH y hace la validación y los exámenes con la suya; el oro entrena con su propia historia (09/2020–2021, `entreno_con: propio`) porque ninguna cripto se le parece. El reparto de los equipos (bolsa común, riesgo por operación, prudencias, como mucho 2 por mercado, 1 corto) es el mismo con 5 mercados. Cada agente nace especializado en uno solo y estudia las ideas de internet de ese mercado (o las generales).
 - **Ventas en corto sin apalancamiento** (todos los agentes: los clásicos pueden ser de compra o de venta en corto, y los operadores diarios eligen según el tipo de mercado): ganan cuando el precio baja, aplicando sus reglas al gráfico "dado la vuelta" y pagando el interés por hora del préstamo. Bitvavo las permite desde la app pero **todavía no por API** (dice que lo añadirá): se guarda qué agentes las usan (`usa_cortos`) para revisarlo al pasar a dinero real. Se apagan con `permitir_cortos: false`.
 - **Órdenes limitadas:** cada orden se pone al precio del último cierre (comisión 0,15 % en vez de 0,25 % y sin deslizamiento). Si el precio no la cruza en la vela siguiente, se ejecuta a mercado.
 - **Herencia:** los agentes nuevos parten también de las reglas de los que ya van ganando en simulado (mismo mercado y temporalidad), y las mejoran.

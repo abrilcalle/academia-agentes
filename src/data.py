@@ -311,3 +311,71 @@ def update_fx(path, since=dt.datetime(2017, 12, 1), log=print):
     if have:
         save_csv(path, have)
     return {d.date(): v[3] for d, v in have.items()}
+
+
+# ------------------------------------------------------------------ velas de Binance (mercados que Bitvavo no tiene: oro PAXG)
+
+BINANCE_K = ["https://data-api.binance.vision/api/v3/klines?symbol={symbol}&interval={interval}&limit=1000&startTime={start}",
+             "https://api.binance.com/api/v3/klines?symbol={symbol}&interval={interval}&limit=1000&startTime={start}"]
+
+
+def fetch_binance(symbol, interval, since, now):
+    """Velas de Binance spot (precio en la moneda de cotización del par, p. ej. USDT) -> dict datetime -> (o,h,l,c,v)."""
+    out, start, step = {}, _secs(since) * 1000, STEP[interval]
+    while True:
+        rows = None
+        for url in BINANCE_K:
+            try:
+                rows = _get(url.format(symbol=symbol, interval=interval, start=start))
+                break
+            except Exception:  # noqa: BLE001
+                continue
+        if rows is None:
+            raise RuntimeError("Binance no responde")
+        new = {_utc(int(r[0]) / 1000): tuple(float(x) for x in r[1:6]) for r in rows}
+        new = {k: v for k, v in new.items() if k not in out}
+        if not new:
+            break
+        out.update(new)
+        last = max(new)
+        if last + dt.timedelta(seconds=step) >= now or len(rows) < 1000:
+            break
+        start = (_secs(last) + step) * 1000
+        time.sleep(0.2)
+    return out
+
+
+def update_binance(path, interval, symbol, since, log=print):
+    """Como update(), pero de Binance (13/12/2026: oro PAXG, que Bitvavo no tiene). Guarda el precio en la moneda del par."""
+    step = STEP[interval]
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+    merged = load_csv(path)
+    try:
+        start = (max(merged) - dt.timedelta(seconds=step * 5)) if merged else since
+        new = fetch_binance(symbol, interval, start, now)
+        merged.update(new)
+        log(f"Binance {symbol} {interval}: {len(new)} velas descargadas")
+    except Exception as e:  # noqa: BLE001
+        log(f"Aviso: no se pudo descargar {symbol} {interval} de Binance ({e})")
+    merged = {d: v[:5] for d, v in merged.items() if since <= d and d + dt.timedelta(seconds=step) <= now}
+    if not merged:
+        raise RuntimeError(f"No hay datos {symbol} {interval}: revisa la conexión con Binance.")
+    save_csv(path, merged)
+    return merged
+
+
+def to_eur(candles, fx):
+    """Pasa velas en dólares estables (USDT/USDC) a euros con el cambio diario {fecha: euros por USDC}.
+    Así el oro se trata como el resto de mercados (que vienen en euros) y, al cotizar en USDC, vuelve a su precio en dólares."""
+    if not fx:
+        return candles
+    keys = sorted(fx)
+    out, j, last = {}, 0, fx[keys[0]]
+    for d in sorted(candles):
+        day = d.date()
+        while j < len(keys) and keys[j] <= day:
+            last = fx[keys[j]]
+            j += 1
+        o, h, l, c, v = candles[d][:5]
+        out[d] = (o * last, h * last, l * last, c * last, v)
+    return out

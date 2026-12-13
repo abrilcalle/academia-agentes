@@ -66,7 +66,11 @@ def load_other_assets(cfg, local, today, use_intraday):
         short = market.split("-")[0].lower()
         since = dt.datetime.fromisoformat(info.get("desde", "2017-12-01"))
         try:
-            if local:
+            if info.get("fuente") == "binance":  # (13/12/2026) oro PAXG: Bitvavo no lo tiene; velas de Binance en USDT -> euros
+                d1, h1 = _binance_asset(info, local, short, slug, since, today, use_intraday)
+                if not d1:
+                    continue
+            elif local:
                 d1 = datamod.load_csv(os.path.join(local, f"{short}_1d.csv"))
                 h1p = os.path.join(local, f"{short}_1h")
                 h1 = datamod.load_csv(h1p if os.path.exists(h1p) else h1p + ".csv") if use_intraday else {}
@@ -89,6 +93,27 @@ def load_other_assets(cfg, local, today, use_intraday):
             print(f"Aviso: no se pudieron cargar los datos de {market} ({e}); hoy se sigue sin él.")
             FALLOS.append(f"No se pudieron descargar los precios de {market} ({e}). Hoy no nacen agentes de ese mercado; si se repite, lo reviso.")
     return out
+
+
+def _binance_asset(info, local, short, slug, since, today, use_intraday):
+    """Velas de un mercado que viene de Binance (precio en USDT), pasadas a euros con el cambio USDC/EUR de cada día.
+    Se guardan en dólares (data/paxg_usdt_1d.csv, data/paxg_usdt_1h/) para no mezclar el cambio con el precio."""
+    sym = info["binance"]
+    raw = slug.replace("_eur", "_usdt")  # paxg_usdt
+    if local:
+        fxp = os.path.join(local, "usdc_eur_1d.csv")
+        d1 = datamod.load_csv(os.path.join(local, f"{short}_1d.csv"))
+        h1p = os.path.join(local, f"{short}_1h")
+        h1 = datamod.load_csv(h1p if os.path.exists(h1p) else h1p + ".csv") if use_intraday else {}
+        cut = dt.datetime(today.year, today.month, today.day)
+        d1 = {k: v for k, v in d1.items() if k < cut}
+        h1 = {k: v for k, v in h1.items() if k < cut}
+    else:
+        fxp = os.path.join(ROOT, "data", "usdc_eur_1d.csv")
+        d1 = datamod.update_binance(os.path.join(ROOT, "data", f"{raw}_1d.csv"), "1d", sym, since)
+        h1 = datamod.update_binance(os.path.join(ROOT, "data", f"{raw}_1h") + "/", "1h", sym, since) if use_intraday else {}
+    fx = {d.date(): v[3] for d, v in datamod.load_csv(fxp).items()} if os.path.exists(fxp) else {}
+    return datamod.to_eur(d1, fx), datamod.to_eur(h1, fx)
 
 
 FALLOS = []

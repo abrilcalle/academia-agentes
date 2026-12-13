@@ -80,16 +80,26 @@ class Academia:
         with open(self.state_path, "w") as f:
             json.dump(self.state, f, ensure_ascii=False, indent=1)
 
-    def run_cfg(self):
+    def run_cfg(self, ag=None):
+        """Comisiones con las que se simula. Si el mercado del agente tiene las suyas (config.json → activos → mercado →
+        comisiones; 13/12/2026: oro PAXG en Binance, que Bitvavo no tiene), se usan esas."""
         c = self.cfg
         if c.get("cotizar_en_usdc"):  # pares contra USDC: comisiones más bajas
             u = c["usdc"]
-            return dict(fee=u["comision_pct"], slip=u["deslizamiento_pct"], cap=c["saldo_inicial_eur"],
-                        maker=u["comision_maker_pct"], limit=c.get("ordenes_limitadas", False),
-                        borrow_h=c.get("corto_interes_hora_pct", 0.0), usdc=True, conversion=u["conversion_pct"])
-        return dict(fee=c["comision_pct"], slip=c["deslizamiento_pct"], cap=c["saldo_inicial_eur"],
-                    maker=c.get("comision_maker_pct", c["comision_pct"]), limit=c.get("ordenes_limitadas", False),
-                    borrow_h=c.get("corto_interes_hora_pct", 0.0))
+            out = dict(fee=u["comision_pct"], slip=u["deslizamiento_pct"], cap=c["saldo_inicial_eur"],
+                       maker=u["comision_maker_pct"], limit=c.get("ordenes_limitadas", False),
+                       borrow_h=c.get("corto_interes_hora_pct", 0.0), usdc=True, conversion=u["conversion_pct"])
+        else:
+            out = dict(fee=c["comision_pct"], slip=c["deslizamiento_pct"], cap=c["saldo_inicial_eur"],
+                       maker=c.get("comision_maker_pct", c["comision_pct"]), limit=c.get("ordenes_limitadas", False),
+                       borrow_h=c.get("corto_interes_hora_pct", 0.0))
+        own = (c.get("activos", {}).get(ag.get("activo", c["mercado"]), {}) if ag else {}).get("comisiones")
+        if own:
+            out.update(fee=own["comision_pct"], maker=own.get("comision_maker_pct", own["comision_pct"]),
+                       slip=own.get("deslizamiento_pct", out["slip"]), borrow_h=own.get("corto_interes_hora_pct", out["borrow_h"]))
+            if "conversion_pct" in own and out.get("usdc"):
+                out["conversion"] = own["conversion_pct"]
+        return out
 
     def window(self, mk, key):
         a, b = self.cfg[key]
@@ -125,6 +135,8 @@ class Academia:
             return mk, kr
         main = self.cfg["mercado"]
         pref = self.cfg.get("activos", {}).get(ag.get("activo", main), {}).get("entreno_con", main)
+        if pref == "propio":  # (13/12/2026) el oro no se parece a ninguna cripto: entrena con su propia historia (desde 09/2020)
+            return mk, kr
         for cand in [pref, "ETH-EUR", main]:
             m2 = self.mk if cand == main else self.otros.get(cand)
             if m2 and ag["tf"] in m2 and m2[ag["tf"]].ts[0] <= a0 + dt.timedelta(days=60):
@@ -224,9 +236,9 @@ class Academia:
         return self._w[ag["id"]]
 
     # ------------------------------------------------------------ formación
-    def study(self, mk, temper, kr):
+    def study(self, mk, temper, kr, ag=None):
         """Prueba las estrategias conocidas en el entreno. Devuelve las 3 mejores [(puntos, genoma, params, resultado)]."""
-        cfg = self.run_cfg()
+        cfg = self.run_cfg(ag)
         a, b = self.window(mk, "entreno")
         years = (b - a + 1) / (365 * mk.bpd)
         fams = [f for f in FAMILIES if f != "kronos" or kr is not None]
@@ -254,7 +266,7 @@ class Academia:
         return allc[:3], len(found) and sum(len(FAMILIES[f]["grid"]) for f in fams) + len(extra)
 
     def school(self, ag):
-        cfg = self.run_cfg()
+        cfg = self.run_cfg(ag)
         mk = self.m(ag)
         kr = self.kr_ag(ag)
         temper = TEMPER[ag["personalidad"]]
@@ -262,7 +274,7 @@ class Academia:
 
         # 2. estudia
         mk_tr, kr_tr = self.train_market(ag, kr)
-        top, n_tested = self.study(mk_tr, temper, kr_tr)
+        top, n_tested = self.study(mk_tr, temper, kr_tr, ag)
         s_known, g, p, r_known = top[0]
 
         # 3. inventa a partir de su experiencia
@@ -395,7 +407,7 @@ class Academia:
         return s, [x.replace(".", ",") for x in f]
 
     def school_diario(self, ag):
-        cfg = self.run_cfg()
+        cfg = self.run_cfg(ag)
         mk = self.m(ag)
         kr = self.kr_ag(ag)
         temper = TEMPER[ag["personalidad"]]
@@ -480,7 +492,7 @@ class Academia:
             return True
         mk = self.m(ag)
         a, b = mk.idx(c2["periodo"][0]), min(mk.end_idx(c2["periodo"][1]), mk.n - 1)
-        r = run(mk.I, self.exposure(ag), a, b, self.run_cfg())
+        r = run(mk.I, self.exposure(ag), a, b, self.run_cfg(ag))
         ag["exam2"] = r.summary()
         fails = []
         if r.ret * 100 < c2["ganancia_minima_pct"]:
@@ -550,6 +562,7 @@ class Academia:
             mk = self.m(tw)
             w = self.exposure(tw)
             va, ex = self.window(mk, "validacion"), self.window(mk, "examen")
+            cfg = self.run_cfg(tw)
             rv, re = run(mk.I, w, va[0], va[1], cfg), run(mk.I, w, ex[0], ex[1], cfg)
             tw.update(validacion_corto=rv.summary(), exam=re.summary(), examinado=self.today.isoformat())
             fails = []
@@ -651,7 +664,7 @@ class Academia:
         a = mk.idx(ag["paper_start"])
         if a > mk.n - 1:
             return None, mk, a
-        return run(mk.I, self.exposure(ag), a, mk.n - 1, self.run_cfg()), mk, a
+        return run(mk.I, self.exposure(ag), a, mk.n - 1, self.run_cfg(ag)), mk, a
 
     def paper(self):
         sim = self.cfg["simulado"]

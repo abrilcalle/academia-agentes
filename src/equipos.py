@@ -191,7 +191,7 @@ def series(ac, ag, start, variante=None):
     if h >= mk.n - 1:
         return None
     w = ac.exposure(ag)
-    cfg = ac.run_cfg()
+    cfg = ac.run_cfg(ag)  # comisiones de su mercado (13/12/2026: el oro paga las de Binance)
     if variante == "comisiones_x2":
         cfg = dict(cfg, fee=cfg["fee"] * 2, slip=cfg["slip"] * 2, maker=cfg.get("maker", cfg["fee"]) * 2)
     elif variante == "vela_tarde":
@@ -221,7 +221,15 @@ def series(ac, ag, start, variante=None):
         else:
             vals[-1], expo[-1], last_bar[-1] = v, abs(float(w[j])), j
     vals = np.array(vals)
-    ret = np.r_[vals[0] / ac.run_cfg()["cap"] - 1, vals[1:] / vals[:-1] - 1]
+    ret = np.r_[vals[0] / cfg["cap"] - 1, vals[1:] / vals[:-1] - 1]
+    # (13/12/2026) La bolsa común cobra BOLSA_COSTE (comisión USDC de Bitvavo) al entrar; si el mercado del agente es más
+    # caro (oro en Binance), la diferencia se descuenta el día siguiente a cada entrada del agente.
+    extra = (cfg["fee"] + cfg["slip"]) / 100 - BOLSA_COSTE
+    if extra > 0:
+        e_ = np.abs(np.asarray(expo))
+        for n_ in range(1, len(days)):
+            if e_[n_ - 1] > 0.05 and (n_ < 2 or e_[n_ - 2] <= 0.05):
+                ret[n_] -= extra * e_[n_ - 1]
     P = np.zeros(len(days))
     G = np.zeros(len(days))
     L = np.zeros(len(days))  # lo que pierde si sale por el stop
