@@ -2366,3 +2366,10 @@ Regla: se ajusta solo con entreno (2018–21) y validación (2022–23); 2026 y 
 - **Conclusión: no se integra.** La ventaja de la ruptura con volumen vive solo en 4 h (los dos lados) y 1 h (alza); en 2 h, 6 h, 12 h y 1 d no aparece fuera del entreno. Mapa de plazos de la ruptura **cerrado**.
 - **Juez 2026:** no se usó.
 - **Para próximas vueltas:** probado «ruptura con volumen en 2 h y 12 h (rejilla n/volumen/plazo/stop con 2018–21), alza y corto». No repetir. Abierto: ruptura con volumen en el oro (cuando GitHub baje sus velas de 1 h; entreno solo 09/2020–2021); medir en el banco si el oro como 5.º mercado mejora a los equipos en 2022–23; número de artículos GDELT; CryptoPanic.
+
+## 2026-12-14 09:10 (revisión diaria) — oportunidad perdida: SOL −5,7 % en 7 días
+- **Mercados 7 días (cierre 06/12 → 13/12):** BTC +2,8 %, ETH +3,0 %, XRP +2,4 %, **SOL −5,7 %** (rango máximo-mínimo de la semana 9–12 %). Equipos en la misma semana: Halcón −0,26 %, Lobo −0,19 %, Tortuga −0,80 %.
+- **Causa probable:** el único corto de cada equipo está en ETH (Ruptura ETH ↓, y antes Xavi ↓/Zoe ↓ en BTC); ningún equipo lleva un corto de SOL, y los largos de SOL (Enzo 10, Ruptura 1h SOL ↑) estuvieron fuera. La regla «1 corto por equipo» deja sin cubrir las caídas propias de un solo mercado cuando ese mercado no es el del corto. Hoy los equipos están casi todo en efectivo (solo Lola 2 / Úrsula en BTC).
+- **Para el laboratorio:** medir en 2022–23 si permitir un 2.º corto (o elegir el corto por mercado con la tendencia más débil) mejora a los equipos frente a la regla actual; Ruptura SOL ↓ ya daba +13 % en 30 días al 12/12.
+- **Condiciones de Bitvavo (comprobado hoy):** comisiones sin cambios (EUR 0,15 % maker / 0,25 % taker; USDC 0,05 % / 0,05 %; USDC/EUR 0,10 %); el margen y los cortos siguen sin estar disponibles por API («not yet available over the API, but we plan to add this feature in the future»).
+- **Salud técnica:** `actualizado` 14/12, sin incidencias, datos de los 5 mercados (incluido PAXG de Binance) hasta el 13/12, tres equipos con 5–6 miembros. Nada que arreglar.
