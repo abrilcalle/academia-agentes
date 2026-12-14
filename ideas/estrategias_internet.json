@@ -58695,6 +58695,1003 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "ETH en 1 h, corto: vela envolvente bajista bajo la resistencia con RSI que aún no está sobrevendido (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#ETH. ПРОВЕРКА СОПРОТИВЛЕНИЯ ИЛИ ЕЩЕ ОДНО СНИЖЕНИЕ? ОТ 04.12.26' (https://ru.tradingview.com/chart/ETHUSD/FpVo4HN7-eth-proverka-soprotivleniya-ili-esche-odno-snizhenie-ot-04-12-26/), 04/12/2026, 1 h: envolvente bajista en la resistencia dentro de una estructura de máximos y mínimos decrecientes; un cierre por encima de 1.573 sería la primera señal de recuperación. Aproximado: rechazo en la resistencia con el precio bajo la media de 200 y RSI por encima de 55, cierre con RSI bajo 30.",
+      "idea": "Vender ETH en corto cuando, en tendencia bajista horaria, rebota hasta la resistencia y es rechazado antes de llegar a sobrecompra.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rebote_soporte",
+            48,
+            0.01
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h, corto: compresión en triángulo tras una caída fuerte antes de seguir bajando (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#ETH. СЖАТИЕ ПЕРЕД ПРОДОЛЖЕНИЕМ СНИЖЕНИЯ! ОБЗОР ОТ 14.11.26' (https://ru.tradingview.com/chart/ETHUSD/I28IVVMA-eth-szhatie-pered-prodolzheniem-snizheniya-obzor-ot-14-11-26/), 14/11/2026, 4 h: banderín bajista (compresión) entre la resistencia 1.987–2.032 y el soporte 1.874–1.896 tras la caída. Aproximado: caída de más del 12 % en 60 velas y ruptura por abajo de un triángulo de 30 velas; se cierra al recuperar la media de 20.",
+      "idea": "Vender ETH en corto cuando, tras una caída fuerte, el precio se comprime en un triángulo y lo rompe por abajo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            60,
+            0.12
+          ],
+          [
+            "triangulo",
+            30,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 8,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH diario: no comprar el cuchillo; entrar solo cuando rompe la estructura tras una caída fuerte (ILIYA_X10_TRADE, TradingView)",
+      "fuente": "ILIYA_X10_TRADE, idea de TradingView '#ETH НЕ ЛОНГУЙ - РАНО. ОБЗОР ОТ 13.12.26' (https://ru.tradingview.com/chart/ETHUSDT.P/6Doqm1aZ-eth-ne-longuj-rano-obzor-ot-13-12-26/), 13/12/2026, 1D: todavía no hay giro confirmado; zonas de compra en 1.278, 1.169 y 1.079 solo si el marco menor rompe su estructura bajista. Aproximado: caída de más del 25 % en 30 velas y cierre por encima del máximo de las 5 velas previas; salida (aunque pierda) al perder el mínimo de 10 velas.",
+      "idea": "Comprar ETH tras una caída fuerte solo cuando el precio rompe el último máximo corto, no mientras sigue cayendo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            30,
+            0.25
+          ],
+          [
+            "rompe_maximo",
+            5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 2 h, corto: rechazo en la resistencia bajo el VWAP con objetivo 1:5 (ZS_PERFECT_TRADER, TradingView)",
+      "fuente": "ZS_PERFECT_TRADER, idea de TradingView 'ETH/USD – Медвежий прогноз | Технический анализ (2H)' (https://ru.tradingview.com/chart/ETHUSD/gcbbDeVY-eth-usd-medvezhij-prognoz-tehnicheskij-analiz-2h/), diciembre de 2026, 2 h: venta en la resistencia 1.506–1.530, stop 1.555,90 (unos +2–3 %) y objetivo 1.299–1.280 (unos -14 %). Aproximado: precio bajo la media de 100, EMA de 20 bajo el VWAP del día y rechazo en la resistencia de 40 velas.",
+      "idea": "Vender ETH en corto cuando rebota hasta una resistencia por debajo del VWAP y la tendencia sigue siendo bajista, buscando un recorrido largo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "ema_sobre_vwap",
+            20
+          ],
+          [
+            "rebote_soporte",
+            40,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            75
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.14,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: compra en el soporte mensual con RSI bajo y stop corto (Wall_Street_Levels, TradingView)",
+      "fuente": "Wall_Street_Levels, idea de TradingView '$ETH: Разбор ситуации 13/11. Уровни входа в лонг' (https://ru.tradingview.com/chart/ETHUSDT.P/m1SvJhVE-eth-razbor-situatsii-13-11-urovni-vhoda-v-long/), 13/11/2026: entradas en 1.885 y 1.855 dentro del soporte mensual 1.783–1.879, stop en 1.800 (unos -3 %). Aproximado: rebote en el soporte de 120 velas de 4 h con RSI bajo 35.",
+      "idea": "Comprar ETH cuando cae hasta un soporte de largo plazo con RSI bajo, con el stop justo debajo del soporte.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            120,
+            0.015
+          ],
+          [
+            "rsi_bajo",
+            14,
+            35
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH en 1 h: falsa ruptura bajo el soporte con caída brusca y vuelta rápida al rango (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#ETH. ПРОДАВЦЫ УДЕРЖИВАЮТ СТРУКТУРУ! ОБЗОР ОТ 26.10.26' (https://ru.tradingview.com/chart/ETHUSD/PM7BSdld-eth-prodavtsy-uderzhivayut-strukturu-obzor-ot-26-10-26/), 26/10/2026, 1 h: una falsa ruptura por debajo de 2.293 con vuelta rápida por encima de 2.321 sería la señal de rebote. Aproximado: caída de más del 3 % en 6 velas que acaba rebotando en el soporte de 48 velas.",
+      "idea": "Comprar ETH cuando una caída brusca barre el soporte por abajo y el precio vuelve enseguida por encima.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            6,
+            0.03
+          ],
+          [
+            "rebote_soporte",
+            48,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH en 12 h: compra escalonada en zonas de soporte esperando a la apertura de Nueva York (ILIYA_X10_TRADE, TradingView)",
+      "fuente": "ILIYA_X10_TRADE, idea de TradingView '#ETH НОВЫЙ ЛОНГ. СМОТРИ ОБЗОР ОТ 9.11.26' (https://ru.tradingview.com/chart/ETHUSDT.P/46P5NKXL-eth-novyj-long-smotri-obzor-ot-9-11-26/), 09/11/2026, 12 h: zonas de compra en 1.973 y 1.866 con entradas escalonadas, esperando a la apertura de la sesión americana. Aproximado (agentes de 1 h y 4 h): rebote en el soporte de 48 velas con RSI bajo 40 entre las 14:00 y las 17:00 UTC.",
+      "idea": "Comprar ETH en un soporte con RSI bajo solo cuando abre la sesión de Estados Unidos, que es cuando entra el volumen.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            14,
+            3
+          ],
+          [
+            "rebote_soporte",
+            48,
+            0.015
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            68
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0.025,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH diario, corto: cruce de la muerte tras romper la línea de tendencia de varios años (RinatFin, TradingView)",
+      "fuente": "RinatFin, idea de TradingView '#ETH. ВОЗВРАЩЕНИЕ К ИСТОКАМ. 07.12.2026' (https://ru.tradingview.com/chart/ETHUSDT/jNOojEje-eth-vozvraschenie-k-istokam-07-12-2026/), 07/12/2026, 3D: rota la línea de tendencia alcista de varios años, espera rebotes correctivos en 2027 dentro del rango 880–4.900. Aproximado en diario: media de 50 cruza bajo la de 200 tras una caída de más del 30 % en 90 velas; se cierra cuando la media de 20 vuelve sobre la de 50.",
+      "idea": "Vender ETH en corto cuando, tras romperse la tendencia alcista de largo plazo, la media de 50 cruza por debajo de la de 200, y aguantar mientras la tendencia siga bajista.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "impulso_sube",
+            90,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            20,
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH en 4 h, corto: soporte perdido que se vuelve resistencia en tendencia bajista eficiente (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#ETH. МЕДВЕДИ ОТКРЫВАЮТ ДОРОГУ К НОВЫМ МИНИМУМАМ! ОТ 25.11.26' (https://ru.tradingview.com/chart/ETHUSD/YWKEgkUG-eth-medvedi-otkryvayut-dorogu-k-novym-minimumam-ot-25-11-26/), 25/11/2026, 4 h y 1D: perdido el soporte 1.650–1.658, ahora resistencia; siguiente mínimo hacia 1.538. Aproximado: tendencia bajista eficiente en 60 velas, precio bajo la EMA 50 y nuevo mínimo de 30 velas; stop dinámico del 8 %.",
+      "idea": "Vender ETH en corto en 4 h cuando la tendencia bajista es limpia y el precio marca un nuevo mínimo bajo la EMA 50, dejando correr la ganancia.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            60,
+            0.4
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h, corto: venta en el rebote estirado hacia la zona de oferta con objetivo de liquidez (RinatFin, TradingView)",
+      "fuente": "RinatFin, idea de TradingView '#SOL. АКТУАЛЬНЫЕ ШОРТЫ. 04.11.2026' (https://ru.tradingview.com/chart/SOLUSDT/gQ8xxoCj-sol-aktualbnye-shorty-04-11-2026/), 04/11/2026, 4 h: zona de cortos 100–104 (y otra más segura en 107–109) con objetivo en la liquidez hacia 80, donde está el bloque de órdenes semanal (unos -20 %). Aproximado: precio bajo la media de 200, z-score de 30 velas por encima de 1,8 y RSI sobre 65.",
+      "idea": "Vender SOL en corto cuando, en tendencia bajista, un rebote se estira demasiado hacia la zona de oferta.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "z_bajo",
+            30,
+            1.8
+          ],
+          [
+            "rsi_bajo",
+            14,
+            35
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            72
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.18,
+        "trail": 0,
+        "hold": 12,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0.06,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL diario, corto: pérdida del soporte con el bloque de órdenes bajista encima, siguiendo la tendencia (RinatFin, TradingView)",
+      "fuente": "RinatFin, idea de TradingView '#SOL. НАСКОЛЬКО ГЛУБОКИМ БУДЕТ ПАДЕНИЕ? 07.12.2026' (https://ru.tradingview.com/chart/SOLUSD/UBRnCfUz-sol-naskolbko-glubokim-budet-padenie-07-12-2026/), 07/12/2026, 3D: figura descendente, soporte perdido en 70,265 y bloque de órdenes bajista diario por encima que frena las subidas. Aproximado en diario: nuevo mínimo de 60 velas bajo la media de 50; se cierra al recuperar la media de 20, con stop dinámico del 12 %.",
+      "idea": "Vender SOL en corto en velas diarias cuando pierde el mínimo de dos meses por debajo de la media de 50 y mantener mientras siga bajo la media de 20.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            60
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL diario: swing largo escalonado en el bloque de órdenes semanal tras una caída del 30 % (RinatFin, TradingView)",
+      "fuente": "RinatFin, idea de TradingView '#SOL. ГОТОВИМ СВИНГ-ЛОНГ. 09.11.2026' (https://ru.tradingview.com/chart/SOLUSDT.P/tSrg3qGw-sol-gotovim-sving-long-09-11-2026/), 09/11/2026, 1D: entrada en tres partes entre 81 y 73, en el cruce de los bloques de órdenes diario y semanal, con objetivo lejano 220–240. Aproximado: caída de más del 30 % en 40 velas y rebote en el soporte de 90 velas; posición a medias que se amplía si sube un 5 %, stop dinámico del 15 %.",
+      "idea": "Comprar SOL por partes cuando, tras una caída grande, apoya en un soporte de largo plazo, y dejarla correr como swing.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            40,
+            0.3
+          ],
+          [
+            "rebote_soporte",
+            90,
+            0.04
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            78
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 60,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.05,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: rango lateral, comprar abajo y vender arriba (ORDERA_X, TradingView)",
+      "fuente": "ORDERA_X, idea de TradingView '#SOL залипли в боковике' (BINANCE:SOLUSDT, 4 h, otoño de 2026, publicada en https://ru.tradingview.com/ideas/solshort/): compras hacia 65,8 y ventas en 74,66 (rango de un 13 %), con liquidez en 64 y 58. Aproximado: mercado lateral en 60 velas, precio 1,5 desviaciones bajo su media de 60 y salida al subir 1,2 desviaciones por encima.",
+      "idea": "Comprar SOL en la parte baja de un rango lateral claro y vender en la parte alta.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            60,
+            0.2
+          ],
+          [
+            "z_bajo",
+            60,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            60,
+            1.2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL en 1 h, corto: retesteo por abajo del nivel roto en la zona de volumen de la sesión anterior (ORDERA_X, TradingView)",
+      "fuente": "ORDERA_X, idea de TradingView '#SOL Боковик после выхода вниз 12.12.26' (https://ru.tradingview.com/chart/SOLUSDT.P/7JuFRFQF-sol-bokovik-posle-vyhoda-vniz-12-12-26/), 12/12/2026: tras la salida por abajo vigila el retesteo del nivel de ruptura 62,33 y la zona de volumen y control en 61,8. Aproximado: precio bajo la media de 200 que sube hasta el POC de la sesión anterior y es rechazado.",
+      "idea": "Vender SOL en corto cuando, tras caer, vuelve a subir hasta el precio de más volumen del día anterior y lo rechaza.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebota_poc",
+            0.005
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 6 h: compra en sobreventa extrema solo tras romper el máximo corto (ILIYA_X10_TRADE, TradingView)",
+      "fuente": "ILIYA_X10_TRADE, idea de TradingView '#XRP НОВЫЙ ЛОНГ - БУДЕТ НИЖЕ. ОБЗОР ОТ 8.11.26' (https://ru.tradingview.com/chart/XRPUSDT.P/IJmrT85b-xrp-novyj-long-budet-nizhe-obzor-ot-8-11-26/), 08/11/2026, 6 h: largos posibles en 1,1387, 1,0991, 1,0948 y 1,0555, condicionados a una ruptura de estructura en el marco menor. Aproximado: precio 1,8 desviaciones bajo su media de 50 y cierre sobre el máximo de las 3 velas previas.",
+      "idea": "Comprar XRP cuando está muy por debajo de su media, pero solo cuando la primera vela rompe el máximo reciente.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            50,
+            1.8
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            50,
+            0.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: ruptura con volumen de la cuña descendente tras la caída (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#XRP. ПРОСТРАНСТВО ДЛЯ РАЗВОРОТА! ОБЗОР ОТ 11.11.26' (https://ru.tradingview.com/chart/XRPUSDT.P/57twpuAI-xrp-prostranstvo-dlya-razvorota-obzor-ot-11-11-26/), 11/11/2026: cuña descendente; el precio tiene que recuperar 1,0764–1,1001, con liquidez compradora por encima. Aproximado: caída de más del 15 % en 60 velas y ruptura del máximo de 20 velas con 1,5 veces el volumen; salida (aunque pierda) al perder el mínimo de 20.",
+      "idea": "Comprar XRP cuando, tras una caída en cuña, rompe por arriba con volumen fuerte.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            60,
+            0.15
+          ],
+          [
+            "ruptura_volumen",
+            20,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP corto: salida por abajo del rango con volumen tras perder el nivel de control (ORDERA_X, TradingView)",
+      "fuente": "ORDERA_X, idea de TradingView '#XRP Нижняя граница боковика под давлением | 27.10.26' (https://ru.tradingview.com/chart/XRPUSDT.P/XYF6z0Qr-xrp-nizhnyaya-granitsa-bokovika-pod-davleniem-27-10-26/), 27/10/2026: precio en el suelo del rango con el nivel de control perdido y siguiente objetivo más abajo si no lo recuperan. Aproximado: nuevo mínimo de 80 velas con 1,3 veces el volumen medio; se cierra al recuperar la media de 30.",
+      "idea": "Vender XRP en corto cuando pierde el suelo de un rango largo con volumen y cerrar si vuelve sobre su media de 30.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            80
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0.06,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 1 h: clímax de volumen en la liquidez bajo los mínimos con RSI sobrevendido (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#XRP. ПОКУПАТЕЛИ ЛОВЯТ ПАДАЮЩИЙ НОЖ! ОБЗОР ОТ 13.10.26' (https://ru.tradingview.com/chart/XRPUSDT.P/KCNGteJc-xrp-pokupateli-lovyat-padayuschij-nozh-obzor-ot-13-10-26/), 13/10/2026: los compradores recogen la liquidez bajo 1,35–1,34 y 1,318–1,320, con resistencia en 1,372–1,390. Aproximado: vela con el doble del volumen medio (los compradores recogen las ventas) y RSI bajo 30.",
+      "idea": "Comprar XRP cuando, con el RSI sobrevendido, aparece un pico de volumen que suele marcar el final de la caída.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "volumen_alto",
+            2.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 1 h, corto: ruptura de mínimo con MACD bajista en estructura de máximos y mínimos decrecientes (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#BTC. ПРОДАВЦЫ УДЕРЖИВАЮТ ИНИЦИАТИВУ! ОБЗОР ОТ 03.12.26' (https://ru.tradingview.com/chart/BTCUSD/Y0ooBS6K-btc-apdejt-prodavtsy-uderzhivayu-initsiativu-obzor-ot-03-12-26/), 03/12/2026, 1 h: máximos y mínimos decrecientes, RSI cerca de sobreventa pero el MACD sigue bajista. Aproximado: tendencia bajista eficiente en 48 velas, MACD negativo y nuevo mínimo de 24 velas; se cierra cuando el MACD se da la vuelta.",
+      "idea": "Vender BTC en corto en 1 h cuando la caída es ordenada, el MACD sigue bajista y el precio marca un nuevo mínimo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            48,
+            0.35
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rompe_maximo",
+            24
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.015,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC en 2 días, corto: retesteo del soporte roto del rango que ahora hace de resistencia (RinatFin, TradingView)",
+      "fuente": "RinatFin, idea de TradingView '#BTC. ИСТОРИЯ ПОВТОРЯЕТСЯ. 08.12.2026' (https://ru.tradingview.com/chart/BTCUSDT.P/tCohNNjU-btc-istoriya-povtoryaetsya-08-12-2026/), 08/12/2026, 2D: el soporte roto del rango (59.500) se vuelve a probar desde abajo como resistencia, como en ciclos anteriores. Aproximado en diario: caída de más del 15 % en 30 velas y rechazo en el antiguo suelo; salida (aunque pierda) al superar el máximo de 30 velas.",
+      "idea": "Vender BTC en corto cuando, tras romper el rango por abajo, vuelve a subir hasta el antiguo suelo y es rechazado.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            30,
+            0.15
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: rebote local cuando la estructura horaria gira al alza bajo la tendencia bajista de 4 h (igorek_ek10, TradingView)",
+      "fuente": "igorek_ek10, idea de TradingView '#BTC. ВОССТАНОВЛЕНИЕ НАБИРАЕТ СИЛУ! ОБЗОР ОТ 07.12.26' (https://ru.tradingview.com/chart/BTCUSD/ux7kecCE-btc-vosstanovlenie-nabiraet-silu-obzor-ot-07-12-26/), 07/12/2026: la estructura de 1 h giró al alza pero 4 h y diario siguen bajistas, así que la subida se trata como una recuperación local hacia la resistencia. Aproximado: precio bajo la media de 200, cruce al alza de las EMAs 9/21 sobre la EMA 50 y objetivo corto del 2,5 %.",
+      "idea": "Comprar BTC para un rebote corto cuando el gráfico horario gira al alza aunque la tendencia mayor siga bajista, tomando beneficios rápido.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            200
+          ],
+          [
+            "cruce_alcista",
+            9,
+            21
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            9,
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0.012,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 1 h, corto: trampa de ruptura por arriba del rango con divergencia del delta (Vailetta, TradingView)",
+      "fuente": "Vailetta, idea de TradingView '#BTC Вернули в боковик, под лоями строят ликвидность' (https://ru.tradingview.com/chart/BTCUSDT.P/9FdXBH7o-btc-vernuli-v-bokovik-pod-loyami-stroyat-likvidnostb/), diciembre de 2026: ruptura fallida por arriba (trampa en 50.837) y vuelta al rango por debajo de su mitad (47.182), con liquidez bajo los mínimos. Aproximado: mercado lateral de 48 velas en el que el precio marca un máximo sin que los compradores agresivos lo confirmen; cierre al llegar a la parte baja del rango.",
+      "idea": "Vender BTC en corto cuando, en un rango, el precio supera el techo pero los compradores agresivos no acompañan, esperando que vuelva al suelo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            48,
+            0.25
+          ],
+          [
+            "divergencia_delta",
+            48
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            48,
+            1.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.02,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Diario: impulso con cruce 9/21 sobre la media de 200, RSI sobre 50 y volumen por encima de la media (Cointester.io)",
+      "fuente": "Cointester.io, 'Crypto Backtesting in 2026: The Definitive Guide to Building Profitable Strategies' (https://medium.com/@cointesterio/crypto-backtesting-in-2026-the-definitive-guide-to-building-profitable-strategies-9be131b38c31), 07/02/2026, estrategia 'Momentum + Sentiment Confirmation': entrada con RSI(14) > 50, EMA 9 > EMA 21, cierre > SMA 200, Fear & Greed > 40 y volumen > su media de 20; salida con RSI > 80 o cruce bajista 9/21 (o Fear & Greed > 85). Sin el índice de miedo y codicia, que los agentes no tienen.",
+      "idea": "Comprar en velas diarias cuando la EMA 9 cruza sobre la 21 por encima de la media de 200 con impulso y volumen, y salir cuando se recalienta o se da la vuelta el cruce.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            9,
+            21
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            80
+          ],
+          [
+            "cruce_bajista",
+            9,
+            21
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Diario: canal de Donchian lento 100/50 para tendencias largas (Gate Learn)",
+      "fuente": "Jared, Gate Learn, 'How to Backtest Donchian Channel Periods for Crypto Breakouts' (https://www.gate.com/learn/articles/donchian-channel-backtest-crypto-breakouts), 26/11/2026: compara pares de entrada/salida 10/5, 20/10, 50/20, 55/20 y 100/50, con stops por ATR y riesgo del 1–3 %; recomienda buscar una meseta estable de periodos. Se toma el par más lento, 100/50, en velas diarias.",
+      "idea": "Comprar en velas diarias cuando el precio supera el máximo de 100 días y no salir hasta que pierda el mínimo de 50 días.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            50
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "1 h: RSI con zona neutra flexible a favor de la tendencia y stop por ATR (Quiévreux y Adam, UCLouvain)",
+      "fuente": "Nathan Quiévreux y Julien Adam (dir. Leonardo Iania), tesis de máster 'Building and backtesting a systematic trading strategy based on technical analysis', Louvain School of Management, 2024 (https://thesis.dial.uclouvain.be/bitstreams/f4ca3a0d-0584-4805-982c-05aa525ca120/download): RSI con zona neutra flexible, filtro de tendencia por price action y stop por ATR sobre datos de 1 h y 15 min de Binance (2020–2024) en diez criptos, incluidas BTC, XRP y SOL; la versión 2 batió a comprar y mantener con la mitad de volatilidad. Aproximado: tendencia eficiente sobre la media de 100 y RSI que cae bajo 45 (fuera de la zona neutra).",
+      "idea": "Comprar en 1 h cuando, dentro de una tendencia alcista clara, el RSI sale de su zona neutra por abajo, y vender cuando vuelve a pasarla por arriba.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            48,
+            0.2
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.015,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
     }
   ]
 }
