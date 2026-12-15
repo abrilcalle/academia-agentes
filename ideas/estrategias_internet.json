@@ -59692,6 +59692,1074 @@
         "pyr": 0,
         "shrink": false
       }
+    },
+    {
+      "nombre": "ETH en 4 h: ruptura del canal de Keltner 60/2 solo sobre la media de 100 días, salida al perder la EMA 60 (AlgoLab, aproximado)",
+      "fuente": "AlgoLab (algolab.co.kr), 'Strategy discovery: 1.887 backtests' (https://algolab.co.kr/disc), datos hasta el 31/08/2026: de 1.887 combinaciones de 13 estrategias populares de TradingView solo sobrevivió una, la ruptura del canal de Keltner en 4 h con filtro diario de la media de 100 días (600 velas de 4 h); para ETH, n = 60 y k = 2,0 ATR; salida al cerrar bajo la EMA(n), sin cortos. Aproximado: la banda de Keltner se aproxima con el z-score de 60 velas.",
+      "idea": "Comprar ETH en 4 h cuando cierra por encima de la banda alta de Keltner y está sobre la media de 100 días, y vender al perder la EMA de 60 velas.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            60,
+            0.7
+          ],
+          [
+            "sobre_media",
+            600
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            60
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en 4 h: ruptura del canal de Keltner 50/1,25 solo sobre la media de 100 días, salida al perder la EMA 50 (AlgoLab, aproximado)",
+      "fuente": "AlgoLab (algolab.co.kr), 'Strategy discovery: 1.887 backtests' (https://algolab.co.kr/disc), datos hasta el 31/08/2026: la única superviviente del barrido (CAGR 41,7 % en Binance con caída máxima del 29 %, 50 % BTC y 50 % ETH); para BTC, Keltner con n = 50 y k = 1,25 ATR en 4 h, entrada solo sobre la media diaria de 100 días y salida bajo la EMA(n). Aproximado con el z-score de 50 velas.",
+      "idea": "Comprar BTC en 4 h cuando cierra sobre la banda alta de un Keltner estrecho con el precio por encima de la media de 100 días, y salir al perder la EMA de 50 velas.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            50,
+            0.45
+          ],
+          [
+            "sobre_media",
+            600
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: ruptura del canal de Keltner sin stop fijo, fuera cuando gira la tendencia (AlgoLab, aproximado)",
+      "fuente": "AlgoLab (algolab.co.kr), backtest 'Solana futuros Keltner' (https://algolab.co.kr/backtest-solana-futures-keltner), 07/12/2026: SOLUSDT en 4 h, solo largos, compra al cerrar sobre el canal de Keltner y venta al girar la tendencia, sin stop ni objetivo y sin apalancamiento; filtro de tendencia de BTC que los agentes no tienen (se sustituye por la media de 50 días de SOL). 126 operaciones, 36 % de aciertos, factor de beneficio 1,68; avisa de rachas de 9 pérdidas y de que la mayor parte del beneficio sale de pocas operaciones. Parámetros no publicados: aproximado.",
+      "idea": "Comprar SOL en 4 h cuando cierra por encima del canal de Keltner con tendencia de fondo alcista, y aguantar hasta que pierda la media del canal.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            30,
+            0.6
+          ],
+          [
+            "sobre_media",
+            300
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            30
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 1 h, corto: ruptura bajista del canal de Keltner bajo la media de 100 días, fuera al recuperar la media del canal (AlgoLab, aproximado)",
+      "fuente": "AlgoLab (algolab.co.kr), backtest 'ETH futuros Keltner' (https://algolab.co.kr/backtest-eth-futures-keltner), 13/11/2026: ETHUSDT perpetuo en 1 h, largo al cerrar sobre el canal y corto al cerrar bajo él, cierre cuando se rompe la tendencia, sin stop ni apalancamiento; 415 operaciones (221 cortos), 26 % de aciertos. Aquí solo el lado corto y, para no vender en tendencia alcista, solo bajo la media de 100 días (2.400 velas de 1 h). Parámetros no publicados: aproximado.",
+      "idea": "Vender ETH en corto en 1 h cuando cierra por debajo del canal de Keltner estando bajo la media de 100 días, y recomprar al volver sobre la media del canal.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            48,
+            0.6
+          ],
+          [
+            "sobre_media",
+            2400
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            48
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH en 4 h: varias señales de tendencia que votan y la posición crece con los votos (AlgoLab, ensemble, aproximado)",
+      "fuente": "AlgoLab (algolab.co.kr), backtest 'BTC-ETH ensemble' (https://algolab.co.kr/backtest-btc-eth-ensemble), 16/11/2026: en 4 h, varias señales de tendencia de distinta longitud votan; cuantas más apuntan arriba, más posición (de 0 a 100 %), y menos si la volatilidad es alta; CAGR 44 % y caída máxima del 34 % (2018–2026) frente al 77 % de comprar y mantener. Longitudes no publicadas. Aproximado: entrada con la tendencia corta, ampliaciones cada 5 % a favor y tamaño por riesgo (menos posición cuanto más volátil).",
+      "idea": "Entrar en BTC o ETH en 4 h con parte de la posición cuando las tendencias corta y media apuntan arriba, ir ampliando si siguen confirmando y salir cuando giran.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            30
+          ],
+          [
+            "cruce_alcista",
+            30,
+            90
+          ],
+          [
+            "sobre_media",
+            180
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            30,
+            90
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.05,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Segunda entrada H2 de Al Brooks sobre la EMA 20 con vela de señal fuerte (PriceActionTrader1, aproximado)",
+      "fuente": "PriceActionTrader1, script 'Al Brooks Second Entry' en TradingView (https://www.tradingview.com/script/YUixSlPL-Al-Brooks-Second-Entry/), 2025: H2 = segundo intento de seguir la tendencia tras un retroceso, solo sobre la EMA; con 'Show Strong Signal Only' la vela de señal debe ser alcista, cerrar sobre el cierre anterior y en el 30 % alto de su rango. Aproximado: retroceso reciente dentro de una tendencia eficiente y vela actual con impulso.",
+      "idea": "Comprar cuando, en tendencia alcista sobre la EMA 20, el precio retrocede unas velas y aparece una vela alcista fuerte que reanuda la subida.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "impulso_baja",
+            4,
+            0.008
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.004
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.012,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Segunda entrada L2 de Al Brooks bajo la EMA 20 con vela de señal fuerte (PriceActionTrader1, corto, aproximado)",
+      "fuente": "PriceActionTrader1, script 'Al Brooks Second Entry' en TradingView (https://www.tradingview.com/script/YUixSlPL-Al-Brooks-Second-Entry/): L2 es el espejo de H2, solo bajo la EMA, con vela bajista que cierra bajo el cierre anterior y en el 30 % bajo de su rango. Aproximado.",
+      "idea": "Vender en corto cuando, en tendencia bajista bajo la EMA 20, el precio rebota unas velas y aparece una vela bajista fuerte que reanuda la caída.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            20,
+            0.3
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "impulso_baja",
+            4,
+            0.008
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.004
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.012,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Ruptura de Dan Zanger con volumen triple y venta en cuanto se estanca",
+      "fuente": "Kyna Kosling, 'The Nuances Behind Dan Zanger' (https://tradingresourcehub.substack.com/p/nuances-behind-dan-zanger), 16/05/2026: Zanger vigila sobre todo el volumen, vende 'en cuanto el valor se estanca', vende las rupturas que no despegan de la base el primer día y mantiene las rupturas de patrones de 3–5 días a 2 semanas; el volumen del 300 % en la ruptura viene de la lista de comprobación de la autora.",
+      "idea": "Comprar en diario la ruptura de una base de 50 días con el triple de volumen normal en tendencia alcista, y salir rápido si se estanca o pierde la EMA de 10.",
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            50,
+            3.0
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 14,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 3,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro diario: cruce 50/200 con MACD a favor y RSI entre 50 y 70, stop de 3 ATR y salida por stop móvil (Gold Pro Strategy, zackseal)",
+      "fuente": "zackseal, script 'Gold Pro Strategy' en TradingView (https://www.tradingview.com/script/qSLgEidC-Gold-Pro-Strategy), 30/01/2025: XAUUSD; largo con la EMA 50 sobre la 200 y cierre sobre la 200, cruce alcista del MACD (12, 26, 9) y RSI(14) entre 50 y 70; stop inicial de 3 ATR(14) y salida con stop móvil por ATR, sin objetivo fijo. Para PAXG (oro tokenizado) en velas diarias.",
+      "idea": "Comprar oro en diario cuando la tendencia 50/200 es alcista, el MACD empuja a favor y el RSI está entre 50 y 70, y dejar correr con un stop que sube.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "rsi_bajo",
+            14,
+            70
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.04,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro diario en corto: cruce 50/200 bajista con MACD en contra y RSI entre 30 y 50 (Gold Pro Strategy, zackseal, corto)",
+      "fuente": "zackseal, script 'Gold Pro Strategy' en TradingView (https://www.tradingview.com/script/qSLgEidC-Gold-Pro-Strategy), 30/01/2025: lado corto con la EMA 50 bajo la 200 y cierre bajo la 200, cruce bajista del MACD y RSI(14) entre 30 y 50; stop de 3 ATR y stop móvil por ATR. Para PAXG en velas diarias.",
+      "idea": "Vender oro en corto en diario cuando la tendencia 50/200 es bajista, el MACD empuja a la baja y el RSI está entre 30 y 50.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "rsi_bajo",
+            14,
+            70
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            200
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.04,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Oro en 1 h: giro de un stop por ATR solo con régimen eficiente, sobre la EMA 50, RSI no estirado y en horario de 7 a 21 h UTC (Gold Trail, blitz_algo, aproximado)",
+      "fuente": "blitz_algo, script 'Gold Trail [XAUUSD] | Regime-Gated Adaptive ATR Strategy' en TradingView (https://www.tradingview.com/script/be5yqBM1/): el régimen se mide con el ratio de eficiencia de Kaufman; solo se opera el giro del stop por ATR a favor de la EMA 50, sin largos con RSI sobre 72, en la sesión de 02:00 a 16:00 de Nueva York; medio cierre en 1,2R y el resto a 3R o por el stop móvil. Aproximado para PAXG.",
+      "idea": "Comprar oro en 1 h cuando la tendencia es limpia, el precio está sobre la EMA 50 y rompe al alza sin estar sobrecomprado, protegiendo pronto la operación.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            48,
+            0.3
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rompe_maximo",
+            12
+          ],
+          [
+            "rsi_bajo",
+            14,
+            72
+          ],
+          [
+            "franja_horaria",
+            7,
+            14
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0.01,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.006,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Oro en 1 h: sesgo de dos velas (diaria y de 4 h en la misma dirección) y ruptura tras un retroceso en la apertura de Londres (Harry Sharp, probado por Baraja)",
+      "fuente": "Richard Baraja, blog de MQL5 'A \"70% win rate\" day-trading strategy, coded and tested on gold: why the rules won 44%' (https://www.mql5.com/en/blogs/post/783576), 07/12/2026: método atribuido a Harry Sharp; la vela diaria de ayer y la última de 4 h deben apuntar igual; entrada tras un pequeño retroceso con una vela de ruptura, objetivo 1:1, solo en Londres (08:00–09:30) y Nueva York (13:30–15:00). En oro 2021–2026 ganó el 44 % y perdió dinero (factor 0,79): se incluye para que los agentes lo comprueben, no como ventaja demostrada.",
+      "idea": "Comprar oro en la apertura de Londres solo si el último día y las últimas 4 horas fueron alcistas, tras un pequeño retroceso que se rompe al alza, con objetivo igual al riesgo.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            24,
+            0.0
+          ],
+          [
+            "impulso_sube",
+            4,
+            0.0
+          ],
+          [
+            "rompe_maximo",
+            3
+          ],
+          [
+            "franja_horaria",
+            8,
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.006,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 4 h: movimiento fuerte de la última ventana medido en volatilidad, a favor de la tendencia diaria y con límite de tiempo (Bitcoin Interval, Aller Uja, aproximado)",
+      "fuente": "Aller Uja, blog de MQL5 'Bitcoin Interval: a trend robot in the 2022 bear year, measured on its own' (https://www.mql5.com/en/blogs/post/777818), 16/10/2026: al cerrar una ventana de calendario mira (1) cuánto se movió el precio frente a la volatilidad reciente, (2) si el movimiento se mantuvo y (3) si la tendencia diaria apunta igual; entra a mercado con stop y límite de tiempo; unas 60 operaciones al año, +14,7 % en 2022. Longitudes no publicadas: ventana aproximada de 1 día (6 velas de 4 h).",
+      "idea": "Comprar BTC cuando el último día subió con fuerza, cerró cerca de lo alto y la tendencia diaria es alcista, y salir como mucho en dos días.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            6,
+            0.03
+          ],
+          [
+            "sobre_media",
+            120
+          ],
+          [
+            "rompe_maximo",
+            6
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 4 h, corto: caída fuerte de la última ventana a favor de la tendencia diaria bajista y con límite de tiempo (Bitcoin Interval, Aller Uja, corto, aproximado)",
+      "fuente": "Aller Uja, blog de MQL5 'Bitcoin Interval' (https://www.mql5.com/en/blogs/post/777818), 16/10/2026: el robot opera en los dos sentidos (171 cortos con 43,9 % de aciertos en todo el test); mismas tres condiciones en espejo. Aproximado con una ventana de 1 día.",
+      "idea": "Vender BTC en corto cuando el último día cayó con fuerza, cerró cerca de lo bajo y la tendencia diaria es bajista, y cerrar como mucho en dos días.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_sube",
+            6,
+            0.03
+          ],
+          [
+            "sobre_media",
+            120
+          ],
+          [
+            "rompe_maximo",
+            6
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC en 1 h: vela de continuación con cuerpo grande y volumen 1,2x sobre la EMA 50 y la tendencia de 4 h, objetivo 1:1 (TrendCandleEA, Mehadji, aproximado)",
+      "fuente": "Zakaria-tarik Mehadji, blog de MQL5 'TrendCandleEA configuration for Bitcoin' (https://www.mql5.com/en/blogs/post/775657), 11/09/2026: BTCUSD en 30 min; precio y cuerpo de la vela sobre la EMA 50, sobre la EMA 200 de 4 h, vela con cuerpo de al menos medio rango que cierra en su tercio alto, compresión de volatilidad reciente, volumen de al menos 1,2 veces su media; stop bajo la vela y objetivo 1:1. Aproximado en 1 h (EMA 200 de 4 h ≈ EMA 800 de 1 h).",
+      "idea": "Comprar BTC en 1 h cuando aparece una vela alcista grande con volumen por encima de lo normal, sobre la EMA 50 y con la tendencia de 4 h a favor, buscando tanto como se arriesga.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            800
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.005
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "BTC en 1 h, corto: vela bajista grande con volumen 1,2x bajo la EMA 50 y la tendencia de 4 h, objetivo 1:1 (TrendCandleEA, Mehadji, corto, aproximado)",
+      "fuente": "Zakaria-tarik Mehadji, blog de MQL5 'TrendCandleEA configuration for Bitcoin' (https://www.mql5.com/en/blogs/post/775657): mismas condiciones en espejo para ventas (bajo la EMA 50 de 30 min y la EMA 200 de 4 h), stop sobre la vela y objetivo 1:1. Aproximado en 1 h.",
+      "idea": "Vender BTC en corto en 1 h cuando aparece una vela bajista grande con volumen alto bajo la EMA 50 y con la tendencia de 4 h a la baja.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            800
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.005
+          ],
+          [
+            "volumen_alto",
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Diario: giro de un stop por ATR corto (6 velas x 1,5) solo con el mercado sobre la media de 200 (Momentum, bobleeswagger76)",
+      "fuente": "bobleeswagger76 (con James Colestock), script 'Momentum' en TradingView (https://de.tradingview.com/script/xupAk6bH-Momentum/): en diario y semanal, largo cuando la línea de stop por ATR (periodo 6, multiplicador 1,5) gira por debajo del precio, solo si se cumple el filtro macro (SPY sobre su media de 200); salida al perder el stop; tamaño por riesgo del 1 %. Aquí el filtro macro es la media de 200 del propio mercado; el giro del stop se aproxima con el máximo de 6 velas.",
+      "idea": "Comprar en diario cuando el precio gira al alza superando sus máximos recientes con el mercado sobre la media de 200, y salir en cuanto pierde los mínimos recientes.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            6
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            4
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP en 4 h, corto: pérdida del soporte dinámico con presión vendedora y stop sobre la vela anterior (FireHoseReel)",
+      "fuente": "FireHoseReel, idea de TradingView 'XRP Breaks Key Support, Eyes $1.99 Next' (https://www.tradingview.com/chart/XRPUSDT/K0T4zZBI-FireHoseReel-XRP-Breaks-Key-Support-Eyes-1-99-Next/), 06/12/2025: XRPUSDT en 4 h; tras perder el soporte dinámico, el corto vale si el siguiente soporte se rompe con presión vendedora; stop sobre la vela anterior de 4 h.",
+      "idea": "Vender XRP en corto en 4 h cuando pierde un soporte probado con volumen alto en tendencia bajista, con stop corto.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            30
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: ruptura del máximo local con volumen comprador fuerte (FireHoseReel, escenario alcista)",
+      "fuente": "FireHoseReel, idea de TradingView 'XRP Breaks Key Support, Eyes $1.99 Next' (https://www.tradingview.com/chart/XRPUSDT/K0T4zZBI-FireHoseReel-XRP-Breaks-Key-Support-Eyes-1-99-Next/), 06/12/2025: escenario alternativo, largo solo si rompe el máximo local con fuerte volumen comprador; insiste en proteger el capital primero.",
+      "idea": "Comprar XRP en 4 h solo cuando supera el máximo local de la última semana con mucho volumen, y salir si vuelve bajo la EMA 20.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            42,
+            1.8
+          ],
+          [
+            "delta_compra",
+            6,
+            0.05
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.06,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH en 4 h, corto: vender el rebote fallido hacia la resistencia bajo las medias de 50 y 200 (Babypips, Chart Art)",
+      "fuente": "Pippo, Babypips, 'Chart Art: ETH Struggles Below Moving Averages' (https://www.babypips.com/trading/chart-art-eth-struggles-below-moving-averages-2025-12-25), 25/12/2025: ETH en 4 h bajo las medias simples de 50 y 200; el escenario más probable es vender el intento fallido de subir a la resistencia, con stop justo por encima de la media de 200 y objetivos en los soportes de diciembre.",
+      "idea": "Vender ETH en corto en 4 h cuando, por debajo de las medias de 50 y 200, rebota hacia la resistencia y se da la vuelta.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_baja",
+            3,
+            0.012
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.003
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.045,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: MACD lento 25/60/220 alineado con las EMAs 60/220 tras salir de una consolidación (Quant_Trading_Pro)",
+      "fuente": "Quant_Trading_Pro, idea de TradingView 'SOL 4H: +42 % From Trend-Filtered MACD Entry' (https://vn.tradingview.com/chart/SOLUSDT/FUegKCEW-SOL-4H-42-Win-From-Trend-Filtered-MACD-Entry-But-Is-Momentum), 01/08/2025: MACD Liquidity Tracker en modo normal (25/60/220) con filtro de EMAs 60 y 220 en SOLUSDT 4 h; entrada al alinearse el impulso con la tendencia tras salir de la consolidación, salida al aparecer impulso bajista. Aproximado con el MACD estándar.",
+      "idea": "Comprar SOL en 4 h cuando sale al alza de una consolidación con las EMAs 60 y 220 a favor y el MACD positivo, y vender cuando el impulso se gira.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            60
+          ],
+          [
+            "sobre_ema",
+            220
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "macd_neg"
+          ],
+          [
+            "bajo_ema",
+            60
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: cierre de vuelta sobre la banda inferior de volatilidad con objetivo en las EMAs 21/55 (brokerchampionofficial, aproximado)",
+      "fuente": "brokerchampionofficial, idea de TradingView 'SOL/USD Band-Extended Flush, Eyes Reclaim Back to EMA' (https://www.tradingview.com/chart/SOLUSD/LsyLCyKI-SOL-USD-Band-Extended-Flush-Below-77-72-Eyes-Reclaim-Back-to-EM/): SOL en 4 h; tras una caída que perfora la banda inferior, entrada con el cierre de 4 h de vuelta dentro de la banda; objetivos en la EMA 55, el mínimo previo y la EMA 21; invalidación con un cierre bajo el último nivel de ruptura. Aproximado.",
+      "idea": "Comprar SOL en 4 h cuando, tras estirarse por debajo de la banda inferior, cierra con fuerza de vuelta hacia dentro, y vender al llegar a la EMA 21.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            1.2
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.012
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_ema",
+            21
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.005
+      }
+    },
+    {
+      "nombre": "SOL en 2 h: rebote en una zona de demanda sobre la EMA 200 con estructura alcista y sobreventa, objetivos escalonados (Innotrade_AJ)",
+      "fuente": "Innotrade_AJ, idea de TradingView 'SOL Taps Major Demand: A High-Confluence Long Setup at EMA 200' (https://il.tradingview.com/chart/SOLUSDT.P/tIdbbMpX-SOL-Taps-Major-Demand-A-High-Confluence-Long-Setup-at-EMA-200), 29/07/2025: SOL en 2 h; estructura de máximos y mínimos crecientes, zona de demanda tras barrido de liquidez con la EMA 200 dentro, osciladores en sobreventa; stop bajo la zona y el último mínimo; tres objetivos escalonados.",
+      "idea": "Comprar SOL cuando, en estructura alcista, cae a una zona de soporte probada cerca de la EMA 200 con el RSI sobrevendido, subiendo el stop por escalones.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            60,
+            0.01
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "rsi_bajo",
+            14,
+            38
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            72
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.03
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: cruce de medias 10/200 de mayor rentabilidad bruta y caída enorme (AlgoLab, 888 combinaciones)",
+      "fuente": "AlgoLab (algolab.co.kr), 'Verification note: 888 combinations of popular TradingView indicators' (https://algolab.co.kr/tvind), 02/09/2026: barrido de 13 indicadores en BTC y ETH en 4 h (2017–2026); el cruce de medias 10/200 en ETH dio el mayor múltiplo bruto (490x) pero se descartó por una caída máxima del 55 %; los supervivientes llevaban todos un filtro de tendencia diario. Se añade con stop y tamaño por riesgo para que los agentes intenten domar la caída.",
+      "idea": "Comprar ETH en 4 h mientras la media de 10 velas está sobre la de 200 y salir en el cruce contrario, con stop amplio y tamaño moderado.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            10,
+            200
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            10,
+            200
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "4 h: teoría del rango de la vela (CRT): barrido por debajo y cierre de vuelta, a favor de la tendencia y resuelto en pocas velas (aproximado)",
+      "fuente": "El Trader Financiado, 'CRT Trading: Candle Range Theory and Turtle Soup, With Rules and Data' (https://www.eltraderfinanciado.com/en/blog/crt-trading), 07/10/2026: la vela 2 barre un extremo de la vela 1 y cierra dentro de su rango; objetivo primero en el 50 % y luego en el extremo opuesto; los datos recopilados dan un acierto del 43–49 % (casi una moneda), el mejor filtro fue la tendencia por EMA 9 y el 86–92 % de los casos se resuelve en tres velas. Aproximado: caída brusca bajo la media corta que se recupera en la vela actual.",
+      "idea": "Comprar en 4 h cuando el precio barre por debajo del rango reciente y la vela cierra de vuelta al alza dentro de una tendencia alcista, buscando el otro extremo en pocas velas.",
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            6,
+            1.0
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.006
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            6
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
     }
   ]
 }
