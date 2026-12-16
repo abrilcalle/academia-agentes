@@ -60760,6 +60760,1042 @@
         "pyr": 0,
         "shrink": false
       }
+    },
+    {
+      "nombre": "XRP en 4 h, corto: divergencia bajista del RSI en sobrecompra y cierre de vuelta bajo el nivel roto, salidas hacia la EMA 200 diaria (Popov)",
+      "fuente": "Deqn Popov (Smart Trading Software), 'XRP at $1.38: RSI Bot Setup for the Overbought Pullback' (https://smarttradingsoftware.com/en/analyses/crypto-analysis/article/xrp-138-rsi-bot-overbought-pullback-aug-2026/), 22/08/2026: corto en 4 h si el precio hace un máximo más alto con el RSI(14) haciendo uno más bajo tras estar por encima de 80; entrada al cerrar de vuelta bajo el nivel; stop 1,5 ATR sobre el máximo; tres salidas, la primera en la EMA 200 diaria. Aproximado: sobrecompra extrema y primera vela fuerte bajista.",
+      "idea": "Vender XRP en corto cuando, tras una sobrecompra extrema del RSI en 4 h, una vela cierra con fuerza a la baja, buscando la EMA 200 diaria.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            25
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.012
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0.03,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: divergencia alcista del RSI y compra al recuperar el nivel perdido, salidas escalonadas y stop por ATR (Popov)",
+      "fuente": "Deqn Popov (Smart Trading Software), 'XRP at $1.35: RSI Divergence Bot Setup for $1.45 EMA Reclaim' (https://smarttradingsoftware.com/en/analyses/crypto-analysis/article/xrp-135-rsi-divergence-bot-145-ema-reclaim-may-2026/), 27/05/2026: divergencia alcista del RSI(14) en 4 h; entrada al cierre de la primera vela que recupera el nivel; objetivos 25/50/25 % y el resto con stop por ATR. Aproximado: sobreventa más vela de recuperación.",
+      "idea": "Comprar XRP cuando, con el RSI de 4 h sobrevendido, una vela recupera con fuerza el nivel perdido, protegiendo pronto la entrada y siguiendo el resto.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            35
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.015
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.04,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0.03,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP diario: cierre sobre la EMA de 50 semanas con volumen por encima de la media (Popov, MA Breakout Bot)",
+      "fuente": "Deqn Popov (Smart Trading Software), 'XRP at $1.38: MA Breakout Bot Setup for the $1.54 EMA Test' (https://smarttradingsoftware.com/en/analyses/crypto-analysis/article/xrp-138-ma-breakout-bot-154-ema-test-sep-2026/), 06/09/2026: compra al cerrar (no con mecha) sobre la EMA de 50 semanas con volumen mayor que la media de 20 días; tres objetivos; riesgo 1 %. La EMA de 50 semanas se traduce a 350 velas diarias.",
+      "idea": "Comprar XRP cuando el cierre diario supera la EMA de 50 semanas con volumen alto y seguir la tendencia mientras se mantenga encima.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            350
+          ],
+          [
+            "ruptura_volumen",
+            20,
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            350
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y XRP diario: confluencia de EMAs 50/100 con RSI sobre 50 y salida al perder la EMA 50, con stop de tiempo (Marcus Vale)",
+      "fuente": "Marcus Vale, 'EMA Confluence for Altcoin Entries: A Practical ETH/XRP Strategy Backtested' (https://tradersview.net/ema-confluence-for-altcoin-entries-a-practical-eth-xrp-strat), 16/04/2026: régimen en diario con EMAs 50/100/200; entrada conservadora al cerrar sobre la EMA 50 con la 50 sobre o girando hacia la 100 y el RSI sobre 50; invalidación al cerrar bajo la EMA 50; si no avanza en 5–10 días, salir.",
+      "idea": "Comprar ETH o XRP cuando el precio diario está sobre las EMAs 50 y 100 con el RSI por encima de 50, salir al perder la 50 o si no avanza en diez días.",
+      "activos": [
+        "ETH-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            100
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 10,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y XRP diario: recuperar la EMA 50 por debajo de la 200 y salir al tocar la EMA 200 (Marcus Vale, entrada agresiva)",
+      "fuente": "Marcus Vale, 'EMA Confluence for Altcoin Entries: A Practical ETH/XRP Strategy Backtested' (https://tradersview.net/ema-confluence-for-altcoin-entries-a-practical-eth-xrp-strat), 16/04/2026: entrada agresiva en el primer cierre diario sobre la EMA 50 con el RSI cruzando 50; con el precio entre la 50 y la 200, stop bajo la EMA 100 y objetivo en la EMA 200.",
+      "idea": "Comprar ETH o XRP cuando recuperan la EMA 50 diaria con el RSI sobre 50 pero aún bajo la EMA 200, y vender al llegar a la 200.",
+      "activos": [
+        "ETH-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "bajo_ema",
+            200
+          ],
+          [
+            "rsi_alto",
+            14,
+            52
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_ema",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 8,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH en 4 h, corto: bajo la EMA 200, vender los rebotes hacia la media (Marcus Vale)",
+      "fuente": "Marcus Vale, 'EMA Confluence for Altcoin Entries: A Practical ETH/XRP Strategy Backtested' (https://tradersview.net/ema-confluence-for-altcoin-entries-a-practical-eth-xrp-strat), 16/04/2026: bajo la EMA 200 diaria solo se opera en corto vendiendo rebotes, o se espera a una recuperación completa.",
+      "idea": "Vender ETH en corto cuando, por debajo de la EMA 200, rebota con fuerza por encima de su media de 20 velas, y recomprar al volver abajo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "z_bajo",
+            20,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h, corto: cruce bajista de EMAs con stop y objetivo en porcentaje (Trend Flip, anny.trade, aproximado)",
+      "fuente": "anny.trade, 'Trend Flip — XRP EMA Cross Strategy (4h) · Backtested Daily' (https://anny.trade/strategies/trend-flip-xrp-4h), publicada el 04/07/2026 y re-probada el 16/12/2026: solo cortos en XRP 4 h al cruzar las EMAs, stop y objetivo en porcentaje; 36 operaciones, +34,5 %, caída máxima 17,5 %, acierto 44 %. Los periodos no se publican: se usan 12/26 como aproximación.",
+      "idea": "Vender XRP en corto en 4 h cuando la media rápida cruza a la baja la lenta, con stop y objetivo fijos.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            12,
+            26
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            12,
+            26
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH en 4 h: canal bajista, comprar en el carril inferior y vender en el superior (TheSignalyst, ping-pong)",
+      "fuente": "TheSignalyst (Richard Nasr), idea de TradingView 'ETH Ping Pong Between The Rails' (https://in.tradingview.com/chart/ETHUSDT/unWNq5KQ-ETH-Ping-Pong-Between-The-Rails), 31/10/2025: ETH en 4 h dentro de un canal; largos desde el carril inferior, parciales en el medio y objetivo en el superior; invalida un cierre de 4 h bajo el soporte.",
+      "idea": "Comprar ETH cuando rebota en el soporte inferior del canal de 4 h y venderlo al llegar al techo del canal.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            60,
+            0.015
+          ],
+          [
+            "z_bajo",
+            60,
+            1.2
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            60,
+            1.2
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.025,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Corto en bandera bajista: mástil de caída, consolidación y ruptura del lado inferior, objetivo por proyección (OKX Learn)",
+      "fuente": "OKX Learn, 'Bear flag patterns guide' (https://www.okx.com/learn/bear-flag-patterns-guide), actualizado el 22/08/2025: caída brusca (mástil), consolidación con volumen decreciente; corto al romper la línea inferior; stop sobre la bandera o el último máximo; objetivo por proyección del mástil o siguiente soporte.",
+      "idea": "Vender en corto cuando, tras una caída brusca y una consolidación, el precio rompe por debajo de la bandera en una tendencia bajista.",
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            20,
+            0.08
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            75
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC en 4 h, corto: doble cruce de la muerte (EMA 50 bajo la 100) y cierre bajo la 200 (Tradingstrategyguides)",
+      "fuente": "Tradingstrategyguides, idea de TradingView 'BTCUSDT 4H Double Death Cross Long Trade Strategy' (https://tradingview.com/chart/BTCUSDT/osrDfjCl-BTCUSDT-4H-DOUBLE-DEATH-CROSS-LONG-TRADE-STRATEGY/), 21/02/2020 (pese al título, el ejemplo es una venta): esperar el cruce de la 50 bajo la 100; vender la mitad al cerrar bajo ambas y el resto bajo la 200; stop sobre las medias 50 y 100.",
+      "idea": "Vender BTC en corto en 4 h cuando la media de 50 cruza bajo la de 100 y el precio cierra bajo la de 200, cerrando al recuperarla.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            100
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            50,
+            100
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL en 4 h, corto: cierre bajo la línea de tendencia de largo plazo y el soporte, dos objetivos (AllanJA)",
+      "fuente": "AllanJA, idea de TradingView 'SOLUSDT Short Opportunity with Caution' (https://cn.tradingview.com/chart/SOLUSDT/6784fj19-SOLUSDT-Short-Opportunity-with-Caution), 02/02/2024: corto en SOL 4 h cuando una vela cierra bajo la línea de tendencia de largo plazo y rompe el soporte; stop justo encima; dos objetivos (~-6 % y ~-13 %).",
+      "idea": "Vender SOL en corto cuando una vela de 4 h cierra por debajo del soporte y de su media larga, con dos objetivos escalonados.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            30
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            72
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h, corto: rechazo en el antiguo soporte convertido en resistencia y nuevo mínimo más bajo (idea de TradingView, autor no indicado)",
+      "fuente": "Idea de TradingView 'Solana Alert: Bearish Structure Forming, Targets Ahead' (https://tw.tradingview.com/chart/SOLUSDT/ZslW9NDn-Solana-Alert-Bearish-Structure-Forming-Targets-Ahead), sin autor visible: SOL 4 h tras perder una consolidación larga; esperar un máximo más bajo y rechazo en el antiguo soporte, luego confirmación con ruptura y reprueba; objetivos en los siguientes soportes.",
+      "idea": "Vender SOL en corto cuando rebota hasta el soporte perdido, es rechazado y sigue por debajo de la EMA 50 de 4 h.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            40,
+            0.02
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "impulso_sube",
+            2,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            40,
+            1.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 4 h: rango lateral, comprar en soporte con RSI bajo 30 y vender con RSI sobre 70 (guía Solana, rango)",
+      "fuente": "guía 'Best Solana Trading Strategies' (https://guide.dellaresorts.com/best-solana-trading-strategies.html): en rango (4 h), compras cerca del soporte con el RSI por debajo de 30 y ventas cerca de la resistencia con el RSI sobre 70; objetivo de 3–5 % por oscilación; si el rango se rompe, pasar a reglas de ruptura.",
+      "idea": "En SOL lateral, comprar en el soporte del rango de 4 h con el RSI bajo 30 y vender en sobrecompra o al ganar un 4 %.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            40,
+            0.25
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ],
+          [
+            "rebote_soporte",
+            50,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL en 4 h, corto: rango lateral, vender en la resistencia con RSI sobre 70 (guía Solana, rango)",
+      "fuente": "guía 'Best Solana Trading Strategies' (https://guide.dellaresorts.com/best-solana-trading-strategies.html): la misma regla de rango aplicada al lado vendedor: corto cerca de la resistencia con el RSI sobre 70 y objetivo de 3–5 %.",
+      "idea": "En SOL lateral, vender en corto en la resistencia del rango de 4 h con el RSI sobre 70 y recomprar en sobreventa o tras caer un 4 %.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            40,
+            0.25
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ],
+          [
+            "rebote_soporte",
+            50,
+            0.02
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL en 1–4 h: ruptura de nivel con volumen 2–3 veces la media, RSI sobre 50 y MACD positivo (guía Solana, rupturas)",
+      "fuente": "guía 'Best Solana Trading Strategies' (https://guide.dellaresorts.com/best-solana-trading-strategies.html): ruptura de soportes/resistencias en 1 h o 4 h confirmada con volumen 2–3 veces la media, cruce del MACD y RSI sobre 50; objetivo de al menos 10 % o 1:2, siguiendo el precio si hay impulso.",
+      "idea": "Comprar SOL cuando rompe un máximo con volumen más del doble de lo normal, RSI sobre 50 y MACD positivo, siguiendo la subida con un stop móvil.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            24,
+            2.0
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            80
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0.04,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "SOL en 1–4 h, corto: pérdida de soporte con volumen 2–3 veces la media, RSI bajo 50 y MACD negativo (guía Solana, rupturas)",
+      "fuente": "guía 'Best Solana Trading Strategies' (https://guide.dellaresorts.com/best-solana-trading-strategies.html): la regla de ruptura tiene su versión bajista: ruptura del soporte con volumen 2–3 veces la media, MACD bajista y RSI por debajo de 50.",
+      "idea": "Vender SOL en corto cuando pierde un mínimo con volumen más del doble de lo normal, RSI bajo 50 y MACD negativo.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            24,
+            2.0
+          ],
+          [
+            "rsi_alto",
+            14,
+            50
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            80
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0.04,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP en 4 h: RSI bajo 30 y salida en RSI 55 con objetivo del 8 % (Coinquant, la mejor de cuatro variantes)",
+      "fuente": "Coinquant, 'Stop Loss vs Take Profit on XRP: Which Exit Rule Backtests Better? (4H, 2026)' (https://www.coinquant.ai/blog/stop-loss-vs-take-profit-on-xrp-which-exit-rule-backtests-better-4h-2026), 07/09/2026: compra en 4 h al caer el RSI(14) bajo 30 y venta al superar 55; añadir objetivo del 8 % mejoró (-16 % frente a -26 %) y un stop del 5 % empeoró (-46 %); ninguna variante ganó en 08/2025–08/2026. Se añade para que los agentes la mejoren o la descarten.",
+      "idea": "Comprar XRP con el RSI de 4 h bajo 30 y vender cuando supera 55 o gana un 8 %, sin stop ajustado.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "stop": 4,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.0
+      }
+    },
+    {
+      "nombre": "Keltner: retroceso a la EMA central tras tocar la banda superior y objetivo 1:1 (JoeRodTrades)",
+      "fuente": "JoeRodTrades, idea de TradingView 'Keltner Bands Pullback Strategy' (https://ru.tradingview.com/chart/IYR/7aeIU6Dj-Keltner-Bands-Pullback-Strategy), 17/04/2024: el toque de la banda de Keltner marca la tendencia; se espera el retroceso a la EMA en la que se basa el canal y se entra al reanudar (segundo intento de superar el máximo anterior); objetivo 1:1.",
+      "idea": "En tendencia alcista, comprar cuando el precio retrocede hasta su media de 20 velas y vuelve a girar al alza, buscando una ganancia igual al riesgo.",
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "z_bajo",
+            20,
+            0.2
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.004
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            2.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Keltner diario: caminar por la banda superior y salir al cerrar bajo la EMA central (Capital.com)",
+      "fuente": "Capital.com, 'Keltner channel strategy' (https://capital.com/en-int/learn/trading-strategies/keltner-channel-strategy): Keltner por defecto EMA 20 y 2 ATR de 10; seguimiento de tendencia entrando tras un cierre fuera de la banda y usando la EMA central como referencia: un cierre de vuelta al otro lado indica que se agota el impulso.",
+      "idea": "Comprar en velas diarias cuando el precio cierra muy por encima de su media de 20 y mantener mientras no cierre por debajo de esa media.",
+      "regla": {
+        "entry": [
+          [
+            "z_alto",
+            20,
+            2.0
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.08,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Keltner en rango: comprar en la banda inferior y salir en la EMA central (Capital.com, reversión)",
+      "fuente": "Capital.com, 'Keltner channel strategy' (https://capital.com/en-int/learn/trading-strategies/keltner-channel-strategy): en mercados laterales, comprar cerca de la banda inferior (o vender cerca de la superior) con la EMA central como objetivo y stop a una distancia fija más allá de la banda.",
+      "idea": "En mercado lateral, comprar cuando el precio toca la banda inferior del canal y vender al volver a la media central.",
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            30,
+            0.2
+          ],
+          [
+            "z_bajo",
+            20,
+            2.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) en 1 h: ruptura del rango de Londres en el solape con Nueva York y cierre antes de las 17:00 UTC (Gold Algo Lab)",
+      "fuente": "Hoai Nam Trinh (Gold Algo Lab), blog de MQL5 (https://www.mql5.com/en/blogs/post/770488), 01/06/2026: en el solape Londres/Nueva York (12–17 UTC) operar el primer impulso fuera del rango de Londres con cierre de 15 min sin mecha larga; stop bajo el borde del rango; salir antes de las 17:00 UTC.",
+      "idea": "Comprar oro tokenizado cuando, entre las 12 y las 15 UTC, rompe el máximo de la sesión de Londres en tendencia alcista, y cerrar al final del solape.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            12,
+            3
+          ],
+          [
+            "rompe_maximo",
+            5
+          ],
+          [
+            "sobre_ema",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "franja_horaria",
+            16,
+            1
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) en 1 h: Londres barre el mínimo de Asia y se da la vuelta a favor de la tendencia diaria (Quantum Algo)",
+      "fuente": "Quantum Algo, 'Gold London Session Strategy' (https://www.quantum-algo.com/markets/gold/london-session-strategy/), 14/04/2026: marcar el rango asiático (23–07 UTC); esperar que Londres (07–08:30 UTC) barra un extremo y gire con desplazamiento; operar solo a favor de la estructura diaria; objetivo en la siguiente zona de liquidez (máximo del día anterior); stop 1–3 ATR más allá del barrido.",
+      "idea": "Comprar oro cuando, al abrir Londres, el precio barre por debajo del rango asiático y vuelve a subir en tendencia alcista, buscando el máximo del día anterior.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            2
+          ],
+          [
+            "z_bajo",
+            8,
+            1.5
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.002
+          ],
+          [
+            "sobre_media",
+            120
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            24
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) en 1 h, corto: Londres barre el máximo de Asia y se da la vuelta en tendencia diaria bajista (Quantum Algo)",
+      "fuente": "Quantum Algo, 'Gold London Session Strategy' (https://www.quantum-algo.com/markets/gold/london-session-strategy/), 14/04/2026: lado vendedor de la misma estrategia: si la estructura diaria es bajista y Londres barre el máximo asiático, corto tras el giro; objetivo en el mínimo del día anterior.",
+      "idea": "Vender oro en corto cuando, al abrir Londres, el precio barre por encima del rango asiático y vuelve a caer en tendencia bajista.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            2
+          ],
+          [
+            "z_bajo",
+            8,
+            1.5
+          ],
+          [
+            "impulso_sube",
+            1,
+            0.002
+          ],
+          [
+            "sobre_media",
+            120
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            24
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "1 h: tras el cruce dorado, medias 20/50/200 alineadas y ruptura del máximo de 3 velas, objetivo 2R (MM Wealth Strategy)",
+      "fuente": "MillennialMoneyWealth, script de TradingView 'MM Wealth Strategy' (https://www.tradingview.com/script/tpQ1hMW8-MM-Wealth-Strategy/), 2026: compra si la SMA 50 está sobre la 200 tras un cruce dorado reciente, el precio sobre las SMA 20 y 50, la 20 subiendo y el cierre supera el máximo de las 3 velas anteriores; stop en el mínimo de la vela de señal; objetivo 2:1.",
+      "idea": "Comprar cuando las medias de 20, 50 y 200 están alineadas al alza y el precio rompe el máximo de las últimas tres velas, buscando el doble del riesgo.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "impulso_sube",
+            5,
+            0.005
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "1 h, corto: tras el cruce de la muerte, medias 20/50/200 alineadas a la baja y pérdida del mínimo de 3 velas, objetivo 2R (MM Wealth Strategy)",
+      "fuente": "MillennialMoneyWealth, script de TradingView 'MM Wealth Strategy' (https://www.tradingview.com/script/tpQ1hMW8-MM-Wealth-Strategy/), 2026: la versión de venta es el espejo: SMA 50 bajo la 200 tras un cruce de la muerte reciente, precio bajo las SMA 20 y 50, la 20 bajando y cierre bajo el mínimo de las 3 velas anteriores; stop en el máximo de la vela de señal; objetivo 2:1.",
+      "idea": "Vender en corto cuando las medias de 20, 50 y 200 están alineadas a la baja y el precio pierde el mínimo de las últimas tres velas.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "impulso_sube",
+            5,
+            0.005
+          ],
+          [
+            "rompe_maximo",
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
     }
   ]
 }
