@@ -67,6 +67,10 @@ ASEGURAR_GANANCIA = 0.10            # cuando una operación ya gana un 10 % para
 ASEGURAR_QUEDA = 0.5                # parte que el equipo deja en la operación después de asegurar
 ASEGURAR_VIVO = ("2026-10-19", "2026-11-05")  # en el simulado en vivo ya hecho (hasta el 04/11) no se aplica, para no reescribir sus resultados
 ASEGURAR_USDC_VIVO = "2026-11-28"   # la mitad vendida al asegurar espera en USDC (sigue el cambio USDC/EUR, laboratorio 27/11/2026); en el simulado en vivo ya hecho (hasta el 27/11) no se aplica
+ENTRADA_SIGUIENTE = True            # (laboratorio 16/12/2026) si el agente da la orden en la última vela del día (los diarios, siempre), el equipo ya entra
+                                    # ese cierre, como el agente; antes esperaba al cierre siguiente y perdía el primer día. Banco a fecha 2019–23: cumplen 78 → 80 de 90,
+                                    # 2023 +26 → +54 %, 2022 meses en verde 8,6 → 9,7 y caída 16 → 13 % (rentabilidad +54 → +49 %), 2018 −0,3 → +3,4 %.
+ENTRADA_VIVO = ("2026-10-19", "2026-12-16")  # en el simulado en vivo ya hecho (hasta el 15/12) no se aplica, para no reescribir sus resultados
 DINERO_USDC = True                  # el dinero que el equipo no reparte espera en USDC (como en Bitvavo) y sigue el cambio USDC/EUR (laboratorio 07/11/2026)
 DINERO_USDC_VIVO = "2026-11-07"     # en el simulado en vivo ya hecho (hasta el 06/11) no se aplica, para no reescribir sus resultados
 REPARTO_MEDIO = True                # el equipo reparte cada día la MEDIA de las partes de las 18 formas de repartir (PARAMS), en vez de
@@ -94,6 +98,7 @@ _MV0, _MV1 = (dt.date.fromisoformat(x) for x in MAQUINA_VIVO)
 _AV0, _AV1 = (dt.date.fromisoformat(x) for x in ASEGURAR_VIVO)
 _AUV = dt.date.fromisoformat(ASEGURAR_USDC_VIVO)
 _CV = dt.date.fromisoformat(COSTE_USDC_VIVO)
+_EV0, _EV1 = (dt.date.fromisoformat(x) for x in ENTRADA_VIVO)
 
 
 def fx_returns(ac, days, desde=None):
@@ -241,6 +246,8 @@ def series(ac, ag, start, variante=None):
             continue
         cur = next((tr for tr in trades if tr[0] <= j < tr[1]), None)
         entry = cur[0] if cur else (still_open if still_open is not None and still_open <= j else None)
+        if entry is None and ENTRADA_SIGUIENTE and abs(float(w[j])) > 0.05 and not (_EV0 <= days[n_] < _EV1):
+            entry = j  # la orden se ha dado en la última vela del día y se ejecuta en la siguiente: el equipo entra ya, como el agente
         if entry is None:
             continue
         if ASEGURAR_GANANCIA and (entry in hit or r.eq[j - h] / r.eq[max(entry - h, 0)] - 1 >= ASEGURAR_GANANCIA):
@@ -701,6 +708,8 @@ def update(ac, log=print):
         cond += f"|{SELECCION_DESDE[:4]}+corto"  # al cambiar la ventana, los equipos se rehacen la próxima noche
     if BOLSA:
         cond += "|bolsa" + (f"{BOLSA_PLAZO}d" if BOLSA_PLAZO != 7 else "")
+    if ENTRADA_SIGUIENTE:
+        cond += "|ent1"  # (16/12/2026) el equipo entra el mismo cierre que el agente: los equipos se rehacen esa noche
     if any(a.get("estilo") == "ruptura" for a in st["agents"]):
         cond += "|rup" + ("2" if any(a.get("estilo") == "ruptura" and a.get("tf") == "1h" for a in st["agents"]) else "")  # (12/12/2026 21:05) llegan los de 1 h: se rehacen  # (12/12/2026) llegan los agentes de ruptura con volumen: los equipos se rehacen esa noche  # (10/12/2026) al cambiar el plazo se rehacen; bolsa común (05/12/2026): los equipos se rehacen la próxima noche  # nueva forma de elegir (04/12/2026): los equipos se rehacen la próxima noche sin esperar al lunes
     # se rehacen si no existen, el día 1 de cada mes, o si han cambiado las condiciones (por ejemplo, pasar a USDC)

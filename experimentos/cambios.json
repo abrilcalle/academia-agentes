@@ -146,5 +146,9 @@
  {
   "fecha": "2026-12-15",
   "texto": "Probado hoy sin éxito (no se cambia nada): señales de alerta temprana antes de las caídas, filtrar las rupturas falsas por su vela y quedarse solo con las rupturas que salen de un mercado estrecho y tranquilo. Ninguna mejora 2022 y 2023 a la vez; lo único prometedor (rupturas de alza que ya venían subiendo) hace ganar menos en total si se quitan las demás."
+ },
+ {
+  "fecha": "2026-12-16",
+  "texto": "Arreglado un fallo: cuando un agente daba la orden al final del día (los diarios, siempre), el equipo no entraba hasta el día siguiente y se perdía el primer día de la operación. Ahora entra a la vez que el agente. En 2019–23 cumplen más equipos (78 → 80 de 90; 2023 de 16 a 18, +26 → +54 %), 2022 tiene más meses en verde y menos caída, 2018 pasa de −0,3 a +3,4 %, y aguanta aunque se entre 8–12 h tarde. Los equipos se rehacen esta noche."
  }
 ]
