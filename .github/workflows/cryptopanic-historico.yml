@@ -1,0 +1,45 @@
+name: Historial de noticias CryptoPanic
+
+# Laboratorio 17/12/2026 (paso 2, noticias): descarga una vez el historial de noticias de CryptoPanic
+# (github.com/soheilrahsaz/cryptoNewsDataset, CC0, 09/2017–12/2025, con votos positivos/negativos de los usuarios),
+# lo abre (viene en .rar) y guarda el resumen por día y moneda en data/externo/cryptopanic_diario.csv.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cryptopanic-historico
+  cancel-in-progress: false
+
+jobs:
+  historial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Descargar y abrir
+        run: |
+          git clone --depth 1 https://github.com/soheilrahsaz/cryptoNewsDataset.git /tmp/cp
+          mkdir -p /tmp/cpx
+          cd /tmp/cpx
+          F=/tmp/cp/csvOutput/news_currencies_source_joinedResult.rar
+          (7z x -y "$F" || 7zz x -y "$F" || unrar x -o+ "$F" || (sudo apt-get update -qq && sudo apt-get install -y -qq unrar && unrar x -o+ "$F")) > /tmp/abrir.log 2>&1 || (cat /tmp/abrir.log; exit 1)
+          tail -5 /tmp/abrir.log
+          ls -la /tmp/cpx
+          find /tmp/cpx -type f -name "*.csv" -exec sh -c 'echo "== $1"; head -c 1500 "$1"; echo' _ {} \;
+      - name: Resumir por día
+        run: |
+          SRC=$(find /tmp/cpx -type f -name "*.csv" | head -1)
+          python3 scripts/cryptopanic_diario.py "$SRC" data/externo/cryptopanic_diario.csv
+          head -5 data/externo/cryptopanic_diario.csv
+      - name: Guardar
+        run: |
+          git config user.name "academia-bot"
+          git config user.email "academia-bot@users.noreply.github.com"
+          git add data/externo/cryptopanic_diario.csv
+          git diff --cached --quiet || git commit -m "Historial de noticias CryptoPanic"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 15; done
