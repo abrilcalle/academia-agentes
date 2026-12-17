@@ -29,7 +29,7 @@ def main(src, out):
     low = [h.lower() for h in head]
     i_date = next(i for i, h in enumerate(low) if "datetime" in h or h in ("date", "newsdate", "created_at", "published_at"))
     i_id = next((i for i, h in enumerate(low) if h in ("id", "newsid", "news_id")), None)
-    i_code = next((i for i, h in enumerate(low) if h in ("code", "currencycode", "currency_code", "symbol")), None)
+    i_code = next((i for i, h in enumerate(low) if h in ("code", "currencycode", "currency_code", "symbol", "currencies")), None)
     print("Fecha:", head[i_date], "| id:", head[i_id] if i_id is not None else None, "| moneda:", head[i_code] if i_code is not None else None)
     rows = []
     numeric = None
@@ -42,7 +42,7 @@ def main(src, out):
         if numeric is None and k >= 50:
             numeric = []
             for i, h in enumerate(low):
-                if i in (i_date, i_id, i_code) or "id" == h[-2:]:
+                if i in (i_date, i_id, i_code) or h.endswith("id"):
                     continue
                 vals = [x[i].strip() for x in rows[:50] if x[i].strip() not in ("", "NULL", "\\N")]
                 if vals and all(v.lstrip("-").isdigit() for v in vals):
@@ -60,9 +60,8 @@ def main(src, out):
             x = r[i].strip()
             v.append(int(x) if x.lstrip("-").isdigit() else 0)
         keys = []
-        code = r[i_code].strip().upper() if i_code is not None else ""
-        if code in MONEDAS:
-            keys.append((d, code))
+        codes = {c.strip().upper() for c in r[i_code].split(",")} if i_code is not None else set()  # "ETH,APE"
+        keys += [(d, c) for c in MONEDAS if c in codes]
         nid = r[i_id] if i_id is not None else None
         if nid is None or nid not in seen:
             if nid is not None:
