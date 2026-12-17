@@ -61796,6 +61796,999 @@
         "shrink": false,
         "lado": "corto"
       }
+    },
+    {
+      "nombre": "ETH en 1 h: rango lateral, compra en soporte con RSI bajo 30 y venta en resistencia con RSI sobre 70 (Kraken Learn)",
+      "fuente": "Kraken Learn, '10 crypto day trading strategies for the 24/7 crypto market' (https://www.kraken.com/learn/day-trading-strategies), 04/11/2025: estrategia 3 (range trading): en gráfico horario, comprar cerca del soporte con RSI < 30 y salir cerca de la resistencia con RSI > 70; stop justo bajo el soporte (ejemplo con ETH, rango 3.400–3.500 $).",
+      "idea": "En un ETH lateral, comprar cuando rebota en el soporte del rango con el RSI sobrevendido y vender al llegar arriba con el RSI sobrecomprado.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            48,
+            0.2
+          ],
+          [
+            "rebote_soporte",
+            48,
+            0.01
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "SOL: máximos y mínimos crecientes con stop arrastrado bajo el último mínimo (Kraken Learn, seguimiento de tendencia)",
+      "fuente": "Kraken Learn, '10 crypto day trading strategies for the 24/7 crypto market' (https://www.kraken.com/learn/day-trading-strategies), 04/11/2025: estrategia 1 (trend following): entrar en largo con máximos y mínimos crecientes (ejemplo SOL a ~145 $, stop bajo el mínimo de 142 $), subir el stop a medida que sigue la tendencia y salir al perder el soporte con un mínimo más bajo.",
+      "idea": "Comprar SOL cuando encadena máximos y mínimos crecientes y rompe el último máximo, subiendo el stop con cada nuevo mínimo y saliendo al marcar un mínimo más bajo.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.35
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.04,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP, corto: tras un pico por noticia, vender cuando el impulso se apaga, con stop sobre el máximo (Kraken Learn)",
+      "fuente": "Kraken Learn, '10 crypto day trading strategies for the 24/7 crypto market' (https://www.kraken.com/learn/day-trading-strategies), 04/11/2025: estrategia 4 (news-driven volatility): tras un salto de precio por noticia, esperar a que se asiente (2–4 h) y entrar en corto cuando se estabiliza y el impulso se debilita; stop sobre el máximo (ejemplo XRP: corto a 2,42 $, salida 2,30 $, stop sobre 2,50 $).",
+      "idea": "Vender XRP en corto unas horas después de una subida brusca, cuando el precio deja de subir y empieza a ceder, buscando que devuelva parte del pico.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            12,
+            0.06
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.005
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Ruptura de consolidación con volumen 3 veces la media, stop a coste y luego arrastrado (Kraken Learn)",
+      "fuente": "Kraken Learn, '10 crypto day trading strategies for the 24/7 crypto market' (https://www.kraken.com/learn/day-trading-strategies), 04/11/2025: estrategia 5 (breakout trading): consolidaciones en 15 min a 4 h; entrar al romper la resistencia confirmada con volumen alto (unas 3 veces el volumen horario medio); mover el stop a coste y después arrastrarlo.",
+      "idea": "Comprar cuando el precio sale de un rango con el triple de volumen de lo normal, pasar el stop a precio de entrada en cuanto gana un poco y luego seguirlo de cerca.",
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            24,
+            3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.04,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.015,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "1 h: retroceso al VWAP y al nodo de volumen como soporte, con la EMA sobre el VWAP (Kraken Learn)",
+      "fuente": "Kraken Learn, '10 crypto day trading strategies for the 24/7 crypto market' (https://www.kraken.com/learn/day-trading-strategies), 04/11/2025: estrategia 6 (VWAP and volume profile): comprar cuando el precio retrocede al VWAP y a un nodo de alto volumen que actúan de soporte (ejemplo AVAX: largo a 38,45 $ junto al VWAP de 38,50 $ y un nodo en 38,40 $; stop 38,10 $; salida ~39,50 $).",
+      "idea": "En un día alcista sobre el VWAP, comprar el retroceso que toca el punto de máximo volumen de la sesión anterior y buscar una subida corta.",
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            9
+          ],
+          [
+            "rebota_poc",
+            0.004
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_vah",
+            0.002
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "1 h: ruptura con volumen creciente y salida cuando el impulso se aplana (Kraken Learn, momentum)",
+      "fuente": "Kraken Learn, '10 crypto day trading strategies for the 24/7 crypto market' (https://www.kraken.com/learn/day-trading-strategies), 04/11/2025: estrategia 2 (momentum trading): en gráficos de 15 min a 1 h, entrar tras una ruptura con volumen creciente, subir el stop mientras sube y salir cuando el volumen se apaga y el impulso se aplana (ejemplo BTC sobre 96.500 $).",
+      "idea": "Subirse a una ruptura de 1 h acompañada de volumen y salir en cuanto el precio deja de avanzar.",
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            24
+          ],
+          [
+            "volumen_alto",
+            1.8
+          ],
+          [
+            "impulso_sube",
+            3,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "impulso_baja",
+            3,
+            0.004
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.02,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004
+      }
+    },
+    {
+      "nombre": "SOL: cierre muy por debajo de la banda de volatilidad con RSI extremo, objetivo la media (WoelfTrader)",
+      "fuente": "WoelfTrader, idea de TradingView 'SOLUSD Reversion Entry – Capturing the Recovery' (https://www.tradingview.com/chart/SOLUSD/KKtByWqO-Boom), 14/06/2025: señal 'UP' cuando el precio cierra muy por debajo de la banda inferior de volatilidad con RSI en sobreventa extrema; stop en el mínimo de la vela de señal; primer objetivo en la zona de reversión a la media.",
+      "idea": "Comprar SOL cuando cae de forma exagerada fuera de su banda de volatilidad con el RSI muy sobrevendido y venderlo al volver a la media.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            2.5
+          ],
+          [
+            "rsi_bajo",
+            14,
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "ETH diario: cierre sobre la SMA 20 que gira al alza y ruptura de resistencia, salida al perder la SMA 20 (Babypips)",
+      "fuente": "Pippo, Babypips, 'TA Alert: ETH/USD bullish SMA crossover' (https://www.babypips.com/trading/ta-alert-ethusd-bullish-sma-crossover-2026-03-02), 03/03/2026: en diario, la SMA 5 cruza sobre la 20; antes de actuar, cierres diarios sobre la SMA 20, que esta se aplane y gire al alza, y un cierre decisivo sobre la resistencia; stop con cierre diario bajo el soporte; objetivos 2.500 y 3.000 $.",
+      "idea": "Comprar ETH en diario cuando cierra sobre una media de 20 días que ya apunta arriba y rompe su resistencia, y mantener mientras siga sobre esa media.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.05
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "ETH diario: tras la ruptura, comprar el retroceso que aguanta sobre la antigua resistencia (Babypips, entrada en pullback)",
+      "fuente": "Pippo, Babypips, 'TA Alert: ETH/USD bullish SMA crossover' (https://www.babypips.com/trading/ta-alert-ethusd-bullish-sma-crossover-2026-03-02), 03/03/2026: escenario alcista alternativo: tras la ruptura, entrar en un retroceso que aguanta sobre el nivel roto (2.050 $), con stop por cierre diario bajo 1.900 $ y mínimos crecientes en los retrocesos.",
+      "idea": "Tras una ruptura de ETH en diario, esperar a que vuelva a tocar el nivel roto y comprar si aguanta, con la media de 20 días por debajo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.02
+          ],
+          [
+            "impulso_sube",
+            20,
+            0.08
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_soporte",
+            30,
+            0.03
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH diario, corto: cierre bajo el soporte del rango con la SMA 20 girando a la baja (Babypips, escenario bajista)",
+      "fuente": "Pippo, Babypips, 'TA Alert: ETH/USD bullish SMA crossover' (https://www.babypips.com/trading/ta-alert-ethusd-bullish-sma-crossover-2026-03-02), 03/03/2026: escenario bajista: corto con cierre diario bajo 1.900 $ tras romper a la baja el rango de 1.900–2.000 $; stop con cierre diario sobre 2.150 $; objetivos 1.700 y 1.400 $.",
+      "idea": "Vender ETH en corto cuando un cierre diario pierde el suelo del rango con la media de 20 días apuntando abajo.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.05
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP: comprar el barrido del suelo del rango con absorción y vender en la parte alta (CryptoDaily, fade de bordes)",
+      "fuente": "Darnell Whitaker, CryptoDaily, 'XRP Range Trap: Why the $1.10–$1.30 Box Still Blocks a Directional Altcoin Trade' (https://cryptodaily.co.uk/2026/06/xrp-range-trap-1-10-1-30), 23/06/2026: operar los bordes del rango solo con mercado entrecortado, buscando absorción y fallo de continuación tras un barrido de stops; tamaño pequeño; stop justo más allá de la mecha del barrido.",
+      "idea": "En un XRP encajonado, comprar cuando barre el soporte del rango y aparece volumen absorbido, y vender cerca del techo.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            120,
+            0.15
+          ],
+          [
+            "rebote_soporte",
+            120,
+            0.01
+          ],
+          [
+            "absorcion",
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            60,
+            1.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "XRP 4 h: cierre fuera del rango con volumen real y RSI confirmando, salida si vuelve dentro (CryptoDaily)",
+      "fuente": "Darnell Whitaker, CryptoDaily, 'XRP Range Trap: Why the $1.10–$1.30 Box Still Blocks a Directional Altcoin Trade' (https://cryptodaily.co.uk/2026/06/xrp-range-trap-1-10-1-30), 23/06/2026: confirmación de ruptura: cierre diario o de 4 h fuera de la caja con volumen real (no mechas), retest que aguanta y RSI/OBV confirmando; salir del largo si cierra de nuevo dentro de la caja.",
+      "idea": "Comprar XRP cuando una vela de 4 h cierra por encima de su rango con mucho volumen y el RSI acompaña, y salir si el precio vuelve a meterse en el rango.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            60,
+            2
+          ],
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP 4 h, corto: cierre bajo el suelo del rango con volumen, stop sobre el máximo del retest (CryptoDaily)",
+      "fuente": "Darnell Whitaker, CryptoDaily, 'XRP Range Trap: Why the $1.10–$1.30 Box Still Blocks a Directional Altcoin Trade' (https://cryptodaily.co.uk/2026/06/xrp-range-trap-1-10-1-30), 23/06/2026: versión bajista: cierre de 4 h o diario bajo la caja con volumen real; en cortos de ruptura, stop sobre el máximo del retest; salir si el volumen al contado recupera el nivel.",
+      "idea": "Vender XRP en corto cuando una vela de 4 h cierra por debajo del rango con mucho volumen, y cerrar si recupera la zona.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            60,
+            2
+          ],
+          [
+            "rsi_alto",
+            14,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP 2 h: retest de la línea de tendencia rota con el oscilador enfriado, objetivo los máximos locales (Quant_Trading_Pro)",
+      "fuente": "Quant_Trading_Pro (QTPPro), idea de TradingView 'XRP 2H Breakout Retest in Play' (https://www.tradingview.com/chart/XRPUSDT/2SFIcJV5-XRP-2H-Breakout-Retest-in-Play-Can-3-20-Hold-Next), 24/08/2025: tras romper la resistencia, el antiguo techo pasa a soporte (zona 2,82–2,90 $) con el Stoch RSI enfriado; objetivo 3,20–3,30 $; perder 2,82 $ invalida.",
+      "idea": "Comprar XRP cuando vuelve a apoyarse en la resistencia que acaba de romper y el oscilador ya se ha enfriado, buscando los máximos recientes.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rebote_soporte",
+            40,
+            0.015
+          ],
+          [
+            "rsi_bajo",
+            14,
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_soporte",
+            40,
+            0.02
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Patrón de fallo de swing alcista: mecha bajo los mínimos iguales con volumen y cierre de vuelta (CoinMarketCap Academy)",
+      "fuente": "CoinMarketCap Academy, 'What Is the Swing Failure Pattern and How to Use It in Trading?' (https://coinmarketcap.com/academy/article/what-is-the-swing-failure-pattern-and-how-to-use-it-in-trading), 2022 (act. 2023): SFP alcista: varios mínimos alineados, una mecha grande se los lleva y el precio se recupera antes del cierre; la entrada va tras el cierre de la vela SFP.",
+      "idea": "Comprar cuando el precio barre por debajo de mínimos anteriores y vuelve a cerrar dentro con mucho volumen, señal de que alguien ha recogido los stops.",
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            20,
+            0.005
+          ],
+          [
+            "volumen_alto",
+            2
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "Corto en fallo de swing bajista: mecha sobre el máximo anterior que cierra por debajo (CoinMarketCap Academy)",
+      "fuente": "CoinMarketCap Academy, 'What Is the Swing Failure Pattern and How to Use It in Trading?' (https://coinmarketcap.com/academy/article/what-is-the-swing-failure-pattern-and-how-to-use-it-in-trading), 2022 (act. 2023): SFP bajista: el precio supera brevemente el máximo anterior con una mecha y cierra por debajo; entrar tras el cierre de la vela SFP, mejor si el precio está empujando contra una resistencia; un máximo más bajo posterior confirma.",
+      "idea": "Vender en corto cuando el precio rompe un máximo anterior solo con la mecha y cierra por debajo con volumen fuerte, una trampa para compradores.",
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            20,
+            0.005
+          ],
+          [
+            "volumen_alto",
+            2
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Corto en el retest desde abajo del nivel perdido, con estructura bajista (CoinMarketCap Academy)",
+      "fuente": "CoinMarketCap Academy, 'How to Safely Short the Crypto Market' (https://coinmarketcap.com/academy/article/how-to-safely-short-the-crypto-market): vender en estructura bajista; cuando el precio pierde un nivel clave y lo vuelve a testear desde abajo, cortos en ese retest; stop si la estructura gira alcista; objetivo el siguiente soporte evidente.",
+      "idea": "Con el mercado bajista, vender en corto cuando el precio vuelve a subir al soporte que perdió y este ahora actúa de techo.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.015
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC, corto: esperar el rebote a la resistencia en tendencia bajista en vez de vender ya (Babypips, Niko)",
+      "fuente": "Niko, Babypips, 'Trade case study: Bitcoin, sell now vs wait for bounce' (https://www.babypips.com/analysis/trade-case-study-bitcoin-sell-now-vs-wait-for-bounce-2026-11-24), 24/11/2026: compara vender ya con esperar un rebote a zonas de interés (61.630 y 63.940 $) con el mismo stop y objetivo; esperar el rebote baja la tasa de acierto necesaria de ~59 % a ~35 %, aunque la orden solo se llena ~42 % de las veces antes del viernes.",
+      "idea": "En un BTC bajista, no vender en el mínimo: esperar a que rebote con fuerza hacia la resistencia y vender en corto ahí, con mejor relación riesgo-beneficio.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "z_bajo",
+            20,
+            1.5
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            48
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "min_net": 0
+      }
+    },
+    {
+      "nombre": "BTC, corto: vender ya al perder el mínimo de 24 h en tendencia bajista, objetivo el mínimo semanal (Babypips, Niko)",
+      "fuente": "Niko, Babypips, 'Trade case study: Bitcoin, sell now vs wait for bounce' (https://www.babypips.com/analysis/trade-case-study-bitcoin-sell-now-vs-wait-for-bounce-2026-11-24), 24/11/2026: la alternativa de 'vender ya' en tendencia bajista, con el mínimo de la semana anterior (57.655 $) como referencia de objetivo; acierta más a menudo pero necesita más tasa de acierto para compensar.",
+      "idea": "En un BTC bajista, vender en corto en cuanto pierde el mínimo del último día, buscando el mínimo de la semana anterior.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rompe_maximo",
+            24
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            24
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 4,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Diario: ruptura del máximo de 20 días con volumen 2,3 veces la media y salida por el mínimo de 10 días (Bitsgap)",
+      "fuente": "Bitsgap Academy, 'Breakout trading' (https://bitsgap.com/academy/strategies/breakout-trading), 09/12/2026: nuevos máximos de 20 o 55 días; vela de cierre (no mecha) con volumen muy por encima de la media (ejemplo 2,3 veces la de 20 días); operar a favor de la tendencia mayor; ejemplo Donchian de máximo de 20 días para entrar y mínimo de 10 días para salir.",
+      "idea": "En diario, comprar cuando el precio cierra en máximo de 20 días con más del doble de volumen y a favor de la media de 200, y salir al perder el mínimo de 10 días.",
+      "regla": {
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            2.3
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "4 h: ruptura de rango estrechado con volumen y objetivo igual a la altura del rango (Bitsgap)",
+      "fuente": "Bitsgap Academy, 'Breakout trading' (https://bitsgap.com/academy/strategies/breakout-trading), 09/12/2026: dibujar el rango en 4 h o diario con 2–3 toques; preferir rangos que se estrechan antes de romper; cierre fuera con volumen; stop dentro del rango; objetivo = altura del rango sumada al nivel roto; después, stop arrastrado bajo los mínimos crecientes.",
+      "idea": "Comprar cuando un rango de 4 h que se ha ido estrechando se rompe con volumen, buscando un recorrido igual a la altura del rango.",
+      "regla": {
+        "entry": [
+          [
+            "triangulo",
+            40,
+            0.03
+          ],
+          [
+            "volumen_alto",
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0.03,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Ruptura y retest: comprar cuando el nivel roto aguanta como soporte en tendencia (Bitrue)",
+      "fuente": "Bitrue, 'Break and Retest Trading Strategy for Crypto: How to Spot Entries' (https://www.bitrue.com/blog/break-and-retest-crypto-strategy), 29/11/2025: tras un cierre firme más allá de una zona, esperar a que el precio vuelva a ella y entrar si reacciona con fuerza (frenazo, rechazo o consolidación estable); volumen creciente en la ruptura.",
+      "idea": "Tras romper una resistencia, esperar a que el precio vuelva a ella y comprar solo si aguanta y rebota.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rebote_soporte",
+            40,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_soporte",
+            40,
+            0.01
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y SOL diario: ruptura con volumen en tendencia, salida por tiempo a los 7 días sin avance (The Kingfisher)",
+      "fuente": "The Kingfisher, 'Altcoin Trading Strategies 2026: Beyond Bitcoin' (https://thekingfisher.io/blogs/altcoin-trading-strategies), 03/02/2026: en Layer 1 (ETH, SOL…), precio subiendo con participación creciente confirma tendencia; tendencia de BTC alineada; reevaluar si no hay movimiento tras 7 días; stop bajo soporte clave.",
+      "idea": "Comprar ETH o SOL en diario cuando rompen con volumen en tendencia alcista y cerrar la posición si en una semana no ha avanzado.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 7,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: ruptura de 30 días sobre la media de 100 con pérdida máxima amplia y salida por tiempo (The Kingfisher)",
+      "fuente": "The Kingfisher, 'Altcoin Trading Strategies 2026: Beyond Bitcoin' (https://thekingfisher.io/blogs/altcoin-trading-strategies), 03/02/2026: reglas de salida para altcoins: stop bajo soporte clave con pérdida máxima dura por posición, reevaluar si no hay movimiento en 7 días y dejar correr la parte final con stop arrastrado.",
+      "idea": "Comprar XRP en diario cuando rompe el máximo de 30 días en tendencia, con stop amplio, salida si se queda parado una semana y stop arrastrado para dejar correr.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rompe_maximo",
+            30
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0.25,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 7,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "1 h: ruptura con volumen durante el horario de la bolsa de EE. UU., cuando más se negocia BTC (Baur et al., vía Quantpedia)",
+      "fuente": "Baur, Cahill, Godfrey y Liu, 'Bitcoin Time-of-Day, Day-of-Week and Month-of-Year Effects in Returns and Trading Volume' (2018), resumido en Quantpedia (https://quantpedia.com/are-there-any-simple-calendar-effects-in-bitcoin-market/?a=6080): más actividad cuando abren las bolsas de EE. UU. y menos de madrugada; los autores no ven un patrón explotable estable.",
+      "idea": "Operar solo las rupturas con volumen que ocurren en las horas de bolsa de EE. UU., cuando hay más liquidez, y cerrar en el día.",
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            14,
+            4
+          ],
+          [
+            "ruptura_volumen",
+            24,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0
+      }
     }
   ]
 }
