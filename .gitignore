@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 experimentos/banco/lab/
 experimentos/banco/loc/
+experimentos/banco/*.pkl
+experimentos/banco/*.log
