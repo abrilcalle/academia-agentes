@@ -63814,6 +63814,1108 @@
         "min_net": 0,
         "lado": "corto"
       }
+    },
+    {
+      "nombre": "SOL y XRP: caída del 4 % en el día dentro de una tendencia fuerte con RSI(3) bajo 50, objetivo corto y 6 días (Bensdorp, Long Mean Reversion High ADX)",
+      "fuente": "Laurens Bensdorp, 'Automated Stock Trading Systems', en la versión publicada por DrKoch en WealthLab (https://www.wealth-lab.com/Strategy/DesignPublished?strategyID=43): cierre sobre la media de 100 más un ATR, ADX(7) sobre 20, RSI(3) bajo 50, compra un 3-4 % bajo el cierre, stop de 3 ATR, objetivo de 1-1,2 ATR y salida a los 6 días; el ADX se aproxima con la eficiencia de Kaufman.",
+      "idea": "Comprar una caída fuerte de un día en una altcoin que está en tendencia alcista clara y vender en cuanto rebote un poco, como mucho en 6 días.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "en_tendencia",
+            20,
+            0.25
+          ],
+          [
+            "rsi_bajo",
+            3,
+            50
+          ],
+          [
+            "impulso_baja",
+            1,
+            0.04
+          ],
+          [
+            "vol_alta",
+            20,
+            0.6
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            70
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 6,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP en corto: subida del 19 % en 6 días con dos cierres al alza, objetivo corto y 3 días (Bensdorp, Short Mean Reversion Six-Day Surge)",
+      "fuente": "Laurens Bensdorp, 'Automated Stock Trading Systems', en la versión publicada por DrKoch en WealthLab (https://www.wealth-lab.com/Strategy/DesignPublished?strategyID=47): subida de 6 días de al menos un 19-20 % y dos cierres alcistas seguidos, corto un 1,7 % sobre el cierre, stop de 3 ATR, objetivo del 1,7 % y salida a los 3 días.",
+      "idea": "Vender en corto una altcoin que ha subido demasiado deprisa en una semana y recoger un retroceso pequeño en pocos días.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "impulso_baja",
+            6,
+            0.16
+          ],
+          [
+            "impulso_baja",
+            2,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            60
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario: media de 25 sobre la de 50 con stop de 4 ATR y stop móvil del 25 % (Bensdorp, Long Trend High Momentum)",
+      "fuente": "Laurens Bensdorp, 'Automated Stock Trading Systems', en la versión publicada por DrKoch en WealthLab (https://www.wealth-lab.com/Strategy/DesignPublished?strategyID=45): compra cuando la media de 25 cruza sobre la de 50 con el mercado sobre su media de 100, stop de 5 ATR(20) y stop móvil del 25 %; el filtro del índice se cambia por la media de 100 del propio activo y el stop a 4 ATR (el máximo permitido).",
+      "idea": "Seguir la tendencia en velas diarias de las altcoins con un cruce lento de medias y un stop muy holgado para aguantar los tirones.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            25,
+            50
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            25,
+            50
+          ]
+        ],
+        "stop": 4,
+        "tp": 0,
+        "trail": 0.25,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y oro diario: sobre la media de 200 con volatilidad moderada y RSI(4) bajo, stop móvil del 20 % (Bensdorp, Long Trend Low Volatility)",
+      "fuente": "Laurens Bensdorp, 'Automated Stock Trading Systems', en la versión publicada por DrKoch en WealthLab (https://www.wealth-lab.com/Strategy/DesignPublished?strategyID=46): cierre sobre la media de 200, volatilidad histórica de 120 días entre 10 y 40, se eligen los de RSI(4) más bajo, stop inicial de 1,5 ATR(40) y stop móvil del 20 %; el umbral de volatilidad se adapta a BTC y PAXG.",
+      "idea": "Comprar los activos más tranquilos cuando están en tendencia alcista y han retrocedido un poco, y dejarlos correr con un stop móvil amplio.",
+      "activos": [
+        "BTC-EUR",
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "vol_baja",
+            120,
+            0.55
+          ],
+          [
+            "rsi_bajo",
+            4,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH en corto: RSI(3) sobre 77 tras dos cierres al alza, objetivo del 3 % y 2 días (Bensdorp, Short RSI Thrust)",
+      "fuente": "Laurens Bensdorp, 'Automated Stock Trading Systems', en la versión publicada por DrKoch en WealthLab (https://www.wealth-lab.com/Strategy/DesignPublished?strategyID=48): RSI(3) sobre 77 (90 en el libro), dos cierres alcistas seguidos, corto un 4-4,8 % sobre el cierre, stop fijo de 3 ATR, objetivo del 3 % y salida a los 2 días.",
+      "idea": "Vender en corto tras un empujón alcista de dos días con el RSI muy estirado, para cubrir la cartera cuando el mercado se gira.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            3,
+            23
+          ],
+          [
+            "impulso_baja",
+            2,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            3,
+            60
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 2,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Rango lateral: precio a 2 desviaciones bajo la media con RSI bajo 30 y salida en el centro del rango, media posición (BloFin, modelo B)",
+      "fuente": "BloFin Academy, 'Mean Reversion in Crypto: How Range Traders Find High-Probability Entries' (https://blofin.com/academy/education/trading/mean-reversion-in-crypto), modelo B: en un rango confirmado (ATR plano), comprar cuando el precio toca la banda de Bollinger inferior con RSI bajo 30, con la mitad del tamaño normal, primer objetivo en el centro del rango y stop de al menos 1 ATR fuera del borde.",
+      "idea": "En un mercado lateral, comprar el borde inferior del rango cuando está muy sobrevendido y vender al volver al centro.",
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            30,
+            0.2
+          ],
+          [
+            "z_bajo",
+            20,
+            2.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.005
+      }
+    },
+    {
+      "nombre": "Rango lateral en corto: precio a 2 desviaciones sobre la media con RSI sobre 70 y salida en el centro del rango (BloFin, modelo B, corto)",
+      "fuente": "BloFin Academy, 'Mean Reversion in Crypto: How Range Traders Find High-Probability Entries' (https://blofin.com/academy/education/trading/mean-reversion-in-crypto), modelo B, lado corto: banda de Bollinger superior con RSI sobre 70, media posición, objetivo en el centro del rango y stop fuera del borde.",
+      "idea": "En un mercado lateral, vender en corto el borde superior del rango cuando está sobrecomprado y recomprar en el centro.",
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            30,
+            0.2
+          ],
+          [
+            "z_bajo",
+            20,
+            2.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.005,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario: tendencia sin perseguir velas de más del 7 % y stop móvil tipo Parabolic SAR (Sawcruhteez)",
+      "fuente": "Sawcruhteez, 'Comprehensive Trading Process' en TradingView (02/01/2019, https://www.tradingview.com/chart/BTCUSD/S39SLa3z-Comprehensive-Trading-Process/): opera con el cierre diario, no persigue si BTC sube un 7 % o más en 24 h (espera el retroceso), usa el Parabolic SAR para mover el stop y nunca ignora una señal de salida; el SAR se aproxima con un stop móvil.",
+      "idea": "Comprar BTC en tendencia alcista diaria solo si la última vela no es un estirón de más del 7 %, y salir con un stop que va subiendo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ],
+          [
+            "impulso_sube",
+            10,
+            0.03
+          ],
+          [
+            "impulso_baja",
+            1,
+            -0.07
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.1,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) 1 h: ruptura de la caja asiática de 4 h a favor de la EMA 100, objetivo 1,5 veces el stop y cierre en el día (Joon Hyung Lee)",
+      "fuente": "Joon Hyung Lee, 'Why Most Gold (XAUUSD) Asian Range Breakout Setups Fail — And How an H1 EMA100 Filter & ATR Box Sizing Fix It' (blog de MQL5, 11/12/2026, https://www.mql5.com/en/blogs/post/784155): caja de 4 h en la mañana asiática, ruptura hasta el mediodía GMT solo a favor de la EMA 100 de 1 h, stop de 2 ATR y objetivo de 3 ATR.",
+      "idea": "Comprar oro tokenizado cuando rompe por arriba el rango de la mañana asiática, solo si está sobre la EMA 100 de 1 h, y cerrar en el mismo día.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            4,
+            8
+          ],
+          [
+            "rompe_maximo",
+            4
+          ],
+          [
+            "sobre_ema",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            100
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.005,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) 1 h en corto: pierde la caja asiática de 4 h bajo la EMA 100, cierre en el día (Joon Hyung Lee, corto)",
+      "fuente": "Joon Hyung Lee, 'Why Most Gold (XAUUSD) Asian Range Breakout Setups Fail — And How an H1 EMA100 Filter & ATR Box Sizing Fix It' (blog de MQL5, 11/12/2026, https://www.mql5.com/en/blogs/post/784155): caja de 4 h en la mañana asiática, ruptura hasta el mediodía GMT solo a favor de la EMA 100 de 1 h, stop de 2 ATR y objetivo de 3 ATR; lado corto: solo si el cierre de 1 h está bajo la EMA 100.",
+      "idea": "Vender en corto oro tokenizado cuando pierde el mínimo del rango asiático estando bajo la EMA 100 de 1 h, y cerrar en el día.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            4,
+            8
+          ],
+          [
+            "rompe_maximo",
+            4
+          ],
+          [
+            "sobre_ema",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            100
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.012,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.005,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH y SOL 1 h: rompe el VWAP, vuelve a probarlo y sigue (DerAndi72, VWAP Reversal Strategy, aproximado)",
+      "fuente": "DerAndi72, 'VWAP Reversal Strategy V1' en TradingView (https://de.tradingview.com/script/EA1AXZui-VWAP-Reversal-Strategy-V1/): el precio rompe el VWAP, lo vuelve a probar en pocas velas y entra con una vela de confirmación, stop y objetivo por ATR, en 15-30 min; aquí en 1 h, con el retroceso medido por RSI corto.",
+      "idea": "Comprar cuando la EMA corta está sobre el VWAP del día y el precio retrocede un poco hacia él antes de seguir subiendo.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            9
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rsi_bajo",
+            5,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            9
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.008,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004
+      }
+    },
+    {
+      "nombre": "SOL y XRP 1 h en corto: pierde el VWAP, rebota hacia él y vuelve a caer (DerAndi72, VWAP Reversal Strategy, corto, aproximado)",
+      "fuente": "DerAndi72, 'VWAP Reversal Strategy V1' en TradingView (https://de.tradingview.com/script/EA1AXZui-VWAP-Reversal-Strategy-V1/), lado corto espejo bajo el VWAP con stop y objetivo por ATR.",
+      "idea": "Vender en corto cuando la EMA corta está bajo el VWAP del día y el precio rebota hacia él antes de seguir cayendo.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_sobre_vwap",
+            9
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "rsi_bajo",
+            5,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            9
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.008,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH 1 h: retroceso a la zona VWAP-EMA con medias alcistas, ADX sobre 20 y horario de 7 a 20 h (anna797979, AVS VWAP EMA Pullback Pro, aproximado)",
+      "fuente": "anna797979, 'AVS VWAP EMA Pullback Pro' en TradingView (https://in.tradingview.com/script/8iyycJbD-AVS-VWAP-EMA-Pullback-Pro/): largos solo con el precio sobre el VWAP y la EMA rápida sobre la lenta, retroceso a la zona VWAP/EMA con confirmación de RSI, ADX mínimo de 18-22, sesión 07:00-20:00, stop por ATR y dos objetivos; el ADX se aproxima con la eficiencia de Kaufman.",
+      "idea": "En horario europeo y americano, comprar los retrocesos hacia el VWAP cuando las medias marcan tendencia alcista.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            7,
+            13
+          ],
+          [
+            "ema_sobre_vwap",
+            20
+          ],
+          [
+            "cruce_alcista",
+            20,
+            50
+          ],
+          [
+            "en_tendencia",
+            24,
+            0.2
+          ],
+          [
+            "rsi_bajo",
+            7,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.025,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0.01,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004
+      }
+    },
+    {
+      "nombre": "1 h: recupera el VWAP en la apertura de EE. UU. con volumen y cierre sobre las medias de 9 y 20 (Brendon, Bear Bull Traders, VWAP Bounce and Break)",
+      "fuente": "Brendon (Bear Bull Traders), plantilla 'VWAP Bounce and Break' 2025 (https://members.bearbulltraders.com/wp-content/uploads/2025/02/TT-Strategy-Template-2025-Brendon-VWAP-Bounce-Break.pdf): tras caer bajo el VWAP en la apertura, entra cuando recupera el VWAP con vela envolvente y cierre sobre las medias de 9 y 20, objetivo de 1,5-3 veces el riesgo; pensado para acciones en 1-5 min, aquí en 1 h a la apertura de Nueva York (14:30 UTC en invierno).",
+      "idea": "Comprar cuando la EMA corta vuelve a cruzar sobre el VWAP al abrir Wall Street con más volumen de lo normal.",
+      "regla": {
+        "entry": [
+          [
+            "franja_horaria",
+            14,
+            3
+          ],
+          [
+            "ema_cruza_vwap",
+            5
+          ],
+          [
+            "sobre_ema",
+            9
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.02,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0.008,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.004
+      }
+    },
+    {
+      "nombre": "SOL y XRP 4 h: nuevo mínimo con el RSI menos sobrevendido que antes (divergencia de Procinctu, aproximado)",
+      "fuente": "Procinctu (Travis), 'RSI and crypto trading – DASH example' en TradingView (https://my.tradingview.com/chart/DASHUSD/twgFzxtk-RSI-and-crypto-trading-DASH-example-100-success-rate): no comprar el primer sobreventa del RSI sino el segundo, igual o más alto, mientras el precio hace un mínimo más bajo; salir cuando el RSI pasa de 60 o en la media de 100. La divergencia se aproxima con un mínimo nuevo y el RSI entre 28 y 40.",
+      "idea": "Comprar cuando el precio marca un mínimo nuevo pero el RSI ya no está tan hundido como en la caída anterior, y vender al pasar el RSI de 60.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "pierde_minimo",
+            30
+          ],
+          [
+            "rsi_alto",
+            14,
+            28
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Diario: ruptura de 55 días sobre la media de 100, salida en el mínimo de 20 y límite de 120 días (Bensdorp, Long Trend)",
+      "fuente": "Laurens Bensdorp, sistemas de ejemplo resumidos en Forex.in.rs (https://www.forex.in.rs/systematic-multiple-strategies): sin entrar si el ATR(20) pasa del 12 % del precio, compra con el precio sobre la media de 100 y ruptura de 55 días, salida en el mínimo de 20 días o al cerrar bajo la media de 100, y salida por tiempo a los 120 días.",
+      "idea": "Comprar las rupturas de casi tres meses en tendencia alcista, sin entrar cuando la volatilidad está desbocada, y no quedarse más de 120 días.",
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rompe_maximo",
+            55
+          ],
+          [
+            "vol_baja",
+            20,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ],
+          [
+            "bajo_media",
+            100
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 120,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario en corto: pierde el mínimo de 55 días bajo la media de 100 y cierra al recuperar el máximo de 20 (Bensdorp, Short Trend)",
+      "fuente": "Laurens Bensdorp, sistemas de ejemplo resumidos en Forex.in.rs (https://www.forex.in.rs/systematic-multiple-strategies): corto cuando el precio pierde la media de 100 y el mínimo de 55 días; se cierra al recuperar el máximo de 20 días.",
+      "idea": "Vender en corto las altcoins cuando rompen a la baja un mínimo de casi tres meses en tendencia bajista y aguantar hasta que recuperen el máximo de 20 días.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rompe_maximo",
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC y ETH diario en corto: RSI(2) sobre 95 tras tres cierres al alza bajo la media de 200 (Bensdorp, Short Mean Reversion)",
+      "fuente": "Laurens Bensdorp, sistemas de ejemplo resumidos en Forex.in.rs (https://www.forex.in.rs/systematic-multiple-strategies): con el precio bajo la media de 200, corto cuando el RSI(2) pasa de 95 tras tres cierres alcistas seguidos; salida en el cierre más bajo de 5 días o con RSI(2) bajo 20.",
+      "idea": "En mercado bajista, vender en corto los rebotes de tres días con el RSI corto disparado y recomprar en cuanto se enfríe.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rsi_bajo",
+            2,
+            5
+          ],
+          [
+            "impulso_baja",
+            3,
+            0.0
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            2,
+            80
+          ],
+          [
+            "rompe_maximo",
+            5
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC diario en corto: vender el rebote hasta la media de 50 con las medias de 50 y 200 hacia abajo (Tone Vays)",
+      "fuente": "Tone Vays en Bitcoin South, resumido por Brave New Coin ('Bitcoin Trading – Profiting in Turbulent Times', https://bravenewcoin.com/insights/tone-vays-at-bitcoin-south-bitcoin-trading-profiting-in-turbulent-times): con las medias de 50 y 200 días apuntando abajo, aprovechar el rebote hasta la media de 50 para vender y recomprar más abajo.",
+      "idea": "En mercado bajista, vender en corto BTC cuando rebota hasta la media de 50 días y recomprar cuando marca un mínimo nuevo de 20 días.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            200
+          ],
+          [
+            "bajo_media",
+            50
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Oro (PAXG): rebote en soporte con RSI sobrevendido en rango y objetivo del doble del stop (Pepperstone, range trading)",
+      "fuente": "Pepperstone, 'Gold trading strategies' (https://pepperstone.com/en/insights/guides/commodities/gold-trading-strategies): en rango, operar los bordes y no el centro, RSI sobrevendido cerca del soporte, stop justo fuera del rango y objetivo de unas dos veces el riesgo en el lado opuesto.",
+      "idea": "Comprar oro tokenizado cuando rebota en un soporte del rango con el RSI sobrevendido, con un objetivo del doble de lo que se arriesga.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            30,
+            0.3
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.015
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "escalera": 0.015
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) 4 h: ruptura con cierre fuera del nivel y tamaño reducido para noticias macro (Pepperstone, breakout)",
+      "fuente": "Pepperstone, 'Gold trading strategies' (https://pepperstone.com/en/insights/guides/commodities/gold-trading-strategies): entrar tras un movimiento decidido más allá de un nivel reciente, esperando el cierre de la vela para evitar rupturas falsas; en publicaciones macro, stop más ancho y tamaño menor para mantener el riesgo cerca del 1 %.",
+      "idea": "Comprar oro tokenizado cuando una vela de 4 h cierra por encima del máximo reciente con volumen, con stop ancho y poca posición.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            30
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0.015,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) diario: máximos y mínimos crecientes con stop móvil que sigue al precio (Pepperstone, trend following)",
+      "fuente": "Pepperstone, 'Gold trading strategies' (https://pepperstone.com/en/insights/guides/commodities/gold-trading-strategies): en tendencia alcista (máximos y mínimos crecientes, confirmada con medias), stop inicial que arriesga cerca del 1 % y luego se arrastra con el precio para salir en el giro.",
+      "idea": "Comprar oro tokenizado cuando marca un máximo de 20 días sobre una media de 100 ascendente y seguirlo con un stop móvil.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "cruce_alcista",
+            50,
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.05,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL 4 h: rango entre soporte y resistencia, compra en soporte con stop bajo él (Ben Beddow, Cryptonews)",
+      "fuente": "Ben Beddow, 'Crypto trading strategies' en Cryptonews (https://cryptonews.com/cryptocurrency/crypto-trading-strategies/): ejemplo de range trading en SOL/USDT de 4 h, comprar en el soporte y vender en la resistencia con el stop bajo el soporte.",
+      "idea": "Comprar SOL en velas de 4 h cuando rebota en el soporte de un rango lateral y vender al acercarse a la parte alta.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "mercado_lateral",
+            40,
+            0.2
+          ],
+          [
+            "rebote_soporte",
+            40,
+            0.015
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            40,
+            1.5
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 7,
+        "sizing": "riesgo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP diario: media de 50 sobre la de 100 con ruptura de resistencia, salida al cruzar a la baja (NickTheGreatStockTrader, aproximado)",
+      "fuente": "NickTheGreatStockTrader, 'Trend capturing trading strategy 1:1' en TradingView (https://tw.tradingview.com/chart/BTCUSD/Ulih1rUG-Trend-capturing-trading-strategy-1-1): entrar cuando la media de 50 cruza la de 100 y el precio rompe una resistencia, vender la mitad en la siguiente resistencia y el resto cuando la 50 cruza bajo la 100, stop bajo la resistencia rota; probado en BTC, aquí en XRP.",
+      "idea": "Seguir la tendencia diaria de XRP cuando la media de 50 está sobre la de 100 y rompe un máximo de un mes, y salir cuando se cruzan a la baja.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            50,
+            100
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            50,
+            100
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.6,
+        "be": 0.1,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC en corto: toca la banda de Bollinger superior con RSI sobre 70 y volumen sobre su media (BTC Bollinger Band Reversion Bot)",
+      "fuente": "Script 'BTC Bollinger Band Reversion Bot' en TradingView (https://in.tradingview.com/script/kt9k5OCJ-BTC-Bollinger-Band-Reversion-Bot): señal de venta cuando el precio toca o supera la banda superior, el RSI(14) pasa de 70 y el volumen supera su media de 20; la salida en la media es propia.",
+      "idea": "Vender en corto BTC cuando se estira por encima de la banda de Bollinger con el RSI sobrecomprado y volumen alto, y recomprar al volver a la media.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            20,
+            2.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            30
+          ],
+          [
+            "volumen_alto",
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            0.0
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "min_net": 0.005,
+        "lado": "corto"
+      }
     }
   ]
 }
