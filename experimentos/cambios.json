@@ -170,5 +170,13 @@
  {
   "fecha": "2026-12-19",
   "texto": "Probado hoy sin éxito (no se cambia nada): cortos con financiación negativa a medio tamaño, el oro dentro de los equipos y comprar cuando la financiación media de 30 días de los futuros es negativa (la señal que publicó K33). Ninguna mejora 2022 y 2023 a la vez: la financiación avisa de cosas de meses, no de días, y el oro quita sitio a agentes de cripto que ganan más."
+ },
+ {
+  "fecha": "2026-12-20",
+  "texto": "Arreglada la descarga de noticias GDELT: perdía toda su media hora reintentando el tono (ya completo) y el número de artículos llevaba parado desde el 18/12; ahora va primero el número de artículos."
+ },
+ {
+  "fecha": "2026-12-20",
+  "texto": "Comprobado desde GitHub: Coin Metrics no da gratis las liquidaciones ni el interés abierto de futuros (403 en BTC, ETH, SOL y XRP); no hay fuente gratuita con historial para ese dato, así que no se añade."
  }
 ]
