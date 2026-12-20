@@ -524,6 +524,7 @@ GDELT_TEMAS = {"bitcoin": "bitcoin", "cripto": "(cryptocurrency OR crypto)", "et
                "xrp": "(xrp OR ripple)", "solana": "solana"}
 GDELT_DIAS = 366  # trozos de un año (si GDELT devolviera menos resolución que diaria, se parte en trozos de 6 meses)
 GDELT_MODOS = {"tono": "timelinetone", "vol": "timelinevolraw"}
+GDELT_TONO_MARGEN = 7  # días de retraso que se toleran en el tono antes de volver a pedirlo
 
 
 def parse_gdelt(text, modo):
@@ -561,6 +562,8 @@ def update_gdelt(folder, tema, modo, deadline, today, log=print):
         raise RuntimeError("GDELT 429: se deja para la próxima ejecución")
     path = os.path.join(folder, f"gdelt_{modo}_{tema}.csv")
     rows = _load(path)
+    if modo == "tono" and rows and dt.date.fromisoformat(max(rows)) >= today - dt.timedelta(days=GDELT_TONO_MARGEN):
+        return rows  # 20/12/2026: el tono ya está completo (y sin uso); no gastar los reintentos del 429 en él
     ini = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=3)) if rows else dt.date(2017, 1, 1)
     q = urllib.parse.quote(GDELT_TEMAS[tema])
     n0 = len(rows)
@@ -606,6 +609,11 @@ CM = ("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets={
 _CM_BASE = ("AdrActCnt", "TxCnt", "CapMVRVCur", "CapMrktCurUSD")
 _CM_EXCH = ("FlowInExNtv", "FlowOutExNtv", "SplyExNtv")
 CM_METRICAS = {"btc": _CM_BASE + _CM_EXCH + ("HashRate",), "eth": _CM_BASE + _CM_EXCH, "xrp": _CM_BASE}
+# 20/12/2026: derivados (liquidaciones de futuros y su interés abierto) por si la versión gratuita los da con historial;
+# si dan 403 solo se apunta en el registro de fallos.
+CM_DERIV = ("liquidations_reported_future_buy_usd_1d", "liquidations_reported_future_sell_usd_1d",
+            "open_interest_reported_future_usd")
+CM_DERIV_ACTIVOS = ("btc", "eth", "sol", "xrp")
 LLAMA_STABLES = "https://stablecoins.llama.fi/stablecoincharts/all"
 
 
@@ -738,13 +746,16 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
     for a, metricas in CM_METRICAS.items():
         for m in metricas:
             tareas.append((f"cadena_cm_{a}_{m}", lambda a=a, m=m: update_cm(folder, a, m, today, log)))
+    for a in CM_DERIV_ACTIVOS:
+        for m in CM_DERIV:
+            tareas.append((f"cadena_deriv_{a}_{m}", lambda a=a, m=m: update_cm(folder, a, m, today, log)))
     for tema in WIKI_ARTS:
         tareas.append((f"wiki_{tema}", lambda t=tema: update_wiki(folder, t, today, log)))
     for name in STOOQ_SYMS:
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
         tareas.append((f"yahoo_{name}", lambda name=name: update_yahoo(folder, name, today, log)))
-    for modo in GDELT_MODOS:  # 11/12/2026: primero el tono de todos los temas (bitcoin y cripto antes), luego el volumen
+    for modo in ("vol", "tono"):  # 20/12/2026: primero el número de artículos (historial a medias), luego el tono
         for tema in GDELT_TEMAS:
             tareas.append((f"gdelt_{modo}_{tema}",
                            lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
