@@ -67108,6 +67108,998 @@
         "shrink": false,
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "ETH diario: seguir la tendencia cuando cierra sobre la EMA de 20 y rompe el máximo de 40 días, al estilo del giro del Supertrend (Coin Edition)",
+      "fuente": "Coin Edition, 'Ethereum Price Prediction December 2026: Can ETH Reach $2,003 in December or Will It Retest $1,540?' (https://coinedition.com/ethereum-price-prediction-december-2026-can-eth-reach-2003-in-december-or-will-it-retest-1540/): el Supertrend diario de ETH es bajista desde octubre; un cierre sobre la EMA de 20 y después sobre la línea del Supertrend (+13 %) giraría la tendencia hacia la EMA de 50.",
+      "idea": "Comprar ETH en diario cuando cierra sobre la EMA de 20 y rompe el máximo de 40 días, dejando correr con stop dinámico del 15 % y salida al perder el mínimo de 20 días.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "rompe_maximo",
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Cruce de EMAs 12/50 en diario sin stop ni objetivo (altFINS, 10 criptos 2021-2026)",
+      "fuente": "altFINS, 'Which Trading Strategy Works for Crypto, Stocks and Forex? 5-Year Backtest' (https://altfins.com/knowledge-base/which-trading-strategy-works-crypto-stocks-forex-backtest): cruce de la EMA 12 sobre la EMA 50 en velas diarias, salida en el cruce contrario; en 5 años factor de beneficio 1,77 con 28 % de aciertos y +5,4 % de media por operación.",
+      "idea": "Comprar cuando la EMA de 12 días cruza sobre la de 50 y vender en el cruce contrario, dejando correr las ganancias.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            12,
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            12,
+            50
+          ]
+        ],
+        "stop": 0,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "completo",
+        "frac": 0.5,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Corto con el cruce bajista de EMAs 12/50 en diario (altFINS, últimos 12 meses)",
+      "fuente": "altFINS, 'Which Trading Strategy Works for Crypto, Stocks and Forex? 5-Year Backtest' (https://altfins.com/knowledge-base/which-trading-strategy-works-crypto-stocks-forex-backtest): las mismas reglas del cruce 12/50 en corto dieron factor de beneficio 7,46 con 70 % de aciertos en los últimos 12 meses (mercado bajista).",
+      "idea": "Vender en corto cuando la EMA de 12 días cruza bajo la de 50 y recomprar en el cruce alcista contrario.",
+      "regla": {
+        "entry": [
+          [
+            "cruce_alcista",
+            12,
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            12,
+            50
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH diario: corto al perder el soporte probado dos veces en una semana, objetivo el precio realizado (Cointelegraph, bandas MVRV)",
+      "fuente": "Cointelegraph, Yashu Gola, 'Ether price analysis: Will ETH continue to decline in December?' (https://cointelegraph.com/markets/ehtereum-price-analysis-will-eth-continue-decline-december): ETH retesta dos veces en una semana la banda MVRV de -0,5σ; un cierre sostenido por debajo apunta al precio realizado (~-11 %) y la ruptura del banderín bajista a ~-22 %.",
+      "idea": "Vender en corto ETH en diario cuando, bajo la media de 50, pierde el mínimo de 7 días, con objetivo del 11 % y recompra al recuperar la media de 10.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rompe_maximo",
+            7
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.11,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Corto con RSI(14) por encima de 70 y salida al bajar de 50 (altFINS, sobrecompra en mercado bajista)",
+      "fuente": "altFINS, 'Which Trading Strategy Works for Crypto, Stocks and Forex? 5-Year Backtest' (https://altfins.com/knowledge-base/which-trading-strategy-works-crypto-stocks-forex-backtest): la versión corta del rebote por RSI (vender con RSI 14 sobre 70, salir con RSI bajo 50 o a los 20 días) dio factor de beneficio 1,43 con 63 % de aciertos en los últimos 12 meses.",
+      "idea": "Vender en corto cuando el RSI de 14 días supera 70 y recomprar cuando baja de 50 o a los 20 días.",
+      "regla": {
+        "entry": [
+          [
+            "rsi_bajo",
+            14,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            50
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Altcoins: corto en el rebote bajo la media de 200 cuando el RSI sube de 60 (altFINS, retroceso en tendencia invertido)",
+      "fuente": "altFINS, 'Which Trading Strategy Works for Crypto, Stocks and Forex? 5-Year Backtest' (https://altfins.com/knowledge-base/which-trading-strategy-works-crypto-stocks-forex-backtest): el 'pullback en tendencia' al revés (precio bajo la media de 200, RSI 14 sobre 60, salida con RSI bajo 40 o a los 20 días) dio factor de beneficio 1,59 con 73 % de aciertos en los últimos 12 meses, mientras la versión larga no ganó ninguna de 13.",
+      "idea": "Vender en corto ETH, SOL o XRP cuando, bajo la media de 200 días, el RSI rebota por encima de 60, y recomprar cuando baja de 40.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Corto de régimen bajista: rebote con RSI(3) sobre 70 bajo la media de 250 (thetrading, TradingView)",
+      "fuente": "thetrading, 'SPY Bear Regime Short System' en TradingView (https://de.tradingview.com/script/bA9UFcgj-SPY-Bear-Regime-Short-System/): con el cierre bajo la media de 250 y sobre la de 5, vender cuando el RSI de 3 cruza sobre 70; salir al perder la media de 5 o recuperar la de 250 (SPY 1994-2025: 70 % de aciertos).",
+      "idea": "Vender en corto cuando, bajo la media de 250 días, un rebote lleva el precio sobre la media de 5 y el RSI de 3 sobre 70, recomprando al volver bajo la media de 5.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            250
+          ],
+          [
+            "bajo_media",
+            5
+          ],
+          [
+            "rsi_bajo",
+            3,
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_media",
+            5
+          ],
+          [
+            "bajo_media",
+            250
+          ]
+        ],
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "min_net": 0.0
+      }
+    },
+    {
+      "nombre": "BTC diario: corto en la continuación bajista con medias 50 y 200 encima y MACD negativo (CryptoDaily, diciembre de 2026)",
+      "fuente": "CryptoDaily, 'Bitcoin Price Pullback Likely to Trigger Bearish Breakdown After 34% Monthly Drop' (https://cryptodaily.co.uk/2026/12/bitcoin-price-pullback-likely-to-trigger-bearish-breakdown-after-34-monthly-drop): BTC bajo las medias de 50 y 200, MACD bajo su señal; si se atasca bajo la primera resistencia (+11 %) los vendedores buscan el soporte un 22 % más abajo.",
+      "idea": "Vender en corto BTC en diario cuando está bajo las medias de 50 y 200, el MACD es negativo y pierde el mínimo de 5 días, con objetivo del 20 %.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "rompe_maximo",
+            5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.2,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Bandera bajista: vender los rebotes y la ruptura de la bandera, objetivo por la altura del mástil (Cointelegraph, CryptoBirb)",
+      "fuente": "Cointelegraph, Yashu Gola, 'Bitcoin rallies are for selling: Top arguments from BTC market bears' (https://cointelegraph.com/news/bitcoin-rallies-are-for-selling-top-arguments-btc-market-bears): bandera bajista que se resuelve con otra pierna a la baja; objetivo = altura de la caída previa restada al punto de ruptura (~-16 %).",
+      "idea": "Vender en corto BTC o ETH cuando, bajo la media de 200, rompe a la baja una bandera tras una caída fuerte, con objetivo del 16 %.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bandera",
+            20,
+            0.15
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.16,
+        "trail": 0,
+        "hold": 25,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH diario: secuencia de giro tras capitulación con divergencia alcista y rechazo en la línea rápida (Aaron Dishner, Kitco)",
+      "fuente": "Aaron Dishner (The Better Traders, canal de YouTube Moonin Papa), 'Bitcoin stays bearish as traders watch for a reversal sequence' en Kitco (https://www.kitco.com/opinion/2026-12-15/bitcoin-stays-bearish-traders-watch-reversal-sequence): esperar suelo del oscilador, divergencia alcista y señal de cierre de cortos; ETH lo completaría antes que BTC; en el rebote de sobreventa espera rechazo en la línea rápida.",
+      "idea": "Comprar ETH en diario cuando, bajo la media de 100, aparece una divergencia alcista del flujo y el precio recupera la media de 10, vendiendo al volver a perderla.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            100
+          ],
+          [
+            "divergencia_delta",
+            14
+          ],
+          [
+            "sobre_media",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "ETH 1 h: ruptura del canal bajista sobre la media de 100 con ADX flojo, objetivo +7,8 % (Coin Gabbar vía CoinStats)",
+      "fuente": "Coin Gabbar vía CoinStats, 'ETH Price Prediction: Can ETH Repeat Its 8.77% Channel Breakout?' (https://coinstats.app/news/6aa6a09b26472c4d1640a4ee16aedbf962cef2dfa64acfd80629ee6e5344eaa0_ETH-Price-Prediction-Can-ETH-Repeat-Its-877-Channel-Breakout/): cierre horario sobre el disparador (+1,3 %) con el precio sobre la media de 100 y ADX ~21; objetivo +7,8 %, invalidación -2,1 %, horizonte de 8 a 12 horas.",
+      "idea": "Comprar ETH en 1 h cuando, sobre la media de 100 velas y en mercado aún lateral, rompe el máximo de 24 velas, con objetivo del 7,8 % y salida en un día.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "mercado_lateral",
+            48,
+            0.3
+          ],
+          [
+            "rompe_maximo",
+            24
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            12
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.078,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL 1 h: corto en la continuación bajista con EMAs en orden bajista y cierre bajo el S1 (Cryptonomist, 14/12/2026)",
+      "fuente": "The Cryptonomist, 'Solana price's daily MACD histogram turns' (https://en.cryptonomist.ch/2026/12/14/solana-price-s-daily-macd-histogram-turns-december-14-2026/): EMAs 20/50/200 horarias en orden bajista; un cierre horario bajo el S1 activa la continuación hacia la banda de Bollinger inferior diaria; un cierre sobre el pivote la invalida.",
+      "idea": "Vender en corto SOL en 1 h cuando está bajo las EMAs de 20, 50 y 200 y pierde el mínimo de 12 velas, recomprando al recuperar la EMA de 20.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "rompe_maximo",
+            12
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL: rebote en el suelo del canal bajista semanal con RSI cerca de 30 (CoinCentral, @DonWedge)",
+      "fuente": "CoinCentral, 'Solana (SOL) price: falling channel signals potential drop towards $40' (https://coincentral.com/solana-sol-price-falling-channel-signals-potential-drop-towards-40/), 13/12/2026: SOL junto al borde inferior de un canal bajista semanal con RSI ~32; si aguanta la zona de soporte, objetivos +12 % y +38 %.",
+      "idea": "Comprar SOL en diario cuando, bajo la media de 200, rebota en un soporte de 60 días con RSI bajo 35, con objetivo del 12 %.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            200
+          ],
+          [
+            "rsi_bajo",
+            14,
+            35
+          ],
+          [
+            "rebote_soporte",
+            60,
+            0.04
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP: rebote en la base del triángulo simétrico de 13 años con RSI bajo (ChartNerd vía edgeX)",
+      "fuente": "edgeX News, 'XRP Analysis Flags $0.87 Risk as December Weakness Adds to 2026 Decline' (https://pro.edgex.exchange/en-US/news/article/xrp-triangle-support-december), análisis de ChartNerd: XRP prueba la base ascendente de un triángulo de 13 años; aguantarla y recuperar el nivel redondo (+10 %) abre la primera resistencia.",
+      "idea": "Comprar XRP en diario cuando rebota en un soporte de 120 días con RSI bajo 40, vendiendo cuando el RSI supera 60 o con un 10 % de ganancia.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "rebote_soporte",
+            120,
+            0.03
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            60
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false
+      }
+    },
+    {
+      "nombre": "XRP: corto si pierde la base del triángulo de largo plazo, objetivo el siguiente soporte (edgeX, ChartNerd)",
+      "fuente": "edgeX News, 'XRP Analysis Flags $0.87 Risk as December Weakness Adds to 2026 Decline' (https://pro.edgex.exchange/en-US/news/article/xrp-triangle-support-december): perder la base del triángulo y el soporte cercano (-3 %) apunta al siguiente soporte marcado, un 30 % más abajo; los diciembres tras noviembres bajistas cayeron de media un 13,5 %.",
+      "idea": "Vender en corto XRP en diario cuando, bajo la media de 200, pierde el mínimo de 60 días, recomprando al recuperar la media de 20.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rompe_maximo",
+            60
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.25,
+        "trail": 0,
+        "hold": 40,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "XRP: compra en la banda de Bollinger inferior de 20 semanas con objetivo +14 % (CoinCentral y 36Crypto)",
+      "fuente": "CoinCentral, 'XRP price recovers from recent lows: is a Santa rally coming?' (https://coincentral.com/xrp-price-recovers-from-recent-lows-is-a-santa-rally-coming/) y 36Crypto vía CoinStats (https://coinstats.app/news/e6dce9c0f36a9a714ecb89f744790340100ea8651c6f708aeed4f3d24eb09376_XRP-Holds-Above-Key-Bollinger-Band-Support-Despite-21-December-Price-Decline/): XRP en la banda inferior semanal con RSI semanal ~32; aguantarla abre +14 %; perderla en cierre semanal abre -18 %. Avisan de que en tendencia bajista el precio puede caminar por la banda.",
+      "idea": "Comprar XRP en diario cuando está 2 desviaciones por debajo de su media de 140 días (banda inferior semanal) con RSI bajo 35, con objetivo del 14 % y salida al perder el mínimo de 20 días.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "z_bajo",
+            140,
+            2.0
+          ],
+          [
+            "rsi_bajo",
+            14,
+            35
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.14,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP diario: recupera la EMA de 20 y cierra sobre el techo del rango con objetivo en la EMA de 50 (Coin Edition, diciembre de 2026)",
+      "fuente": "Coin Edition, 'XRP Price Prediction December 2026: Can XRP Ledger Lending Lift XRP Above $1.04?' (https://coinedition.com/xrp-price-prediction-december-2026-can-xrp-ledger-lending-lift-xrp-above-1-04/): con XRP bajo todas las EMAs y RSI recuperándose desde 17 con divergencia alcista, un cierre sobre el techo del rango (~+10 %) pone en juego la EMA de 50; un cierre bajo el suelo del rango (-9 %) lo rompe.",
+      "idea": "Comprar XRP en diario cuando, bajo la EMA de 50, cierra sobre la EMA de 20 y rompe el máximo de 30 días, vendiendo al perder el mínimo de 30 días.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            30
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.07,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: mínimos crecientes en la base del canal bajista y recuperación del máximo de 10 días (Itai Levitan, investingLive)",
+      "fuente": "Itai Levitan, 'Bitcoin's bear market is brutal but one major technical pattern is still intact' en investingLive (https://investinglive.com/cryptocurrency/bitcoin-s-bear-market-is-brutal-but-one-major-technical-pattern-is-still-intact), 11/12/2026: la base del canal bajista desde el máximo de octubre de 2025 aguanta; disparador alcista con mínimos diarios crecientes y recuperación del nivel ~10 % arriba; resistencia un 24-29 % por encima.",
+      "idea": "Comprar BTC en diario cuando, bajo la media de 200, rebota en un soporte de 60 días y rompe el máximo de 10 días, con objetivo del 15 %.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            200
+          ],
+          [
+            "rebote_soporte",
+            60,
+            0.12
+          ],
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG): cierre sobre la zona de resistencia que confirma un suelo más importante (Michael Boutros, FOREX.com)",
+      "fuente": "Michael Boutros (FOREX.com), 'Gold Price Forecast: XAU/USD Two-Week Selloff Puts Recovery at Risk' (https://www.forex.com/en/news-and-analysis/gold-price-forecast-xau-usd-two-week-selloff-puts-recovery-at-risk-12-19-2026/), 19/12/2026: un cierre semanal sobre la resistencia clave sugeriría un suelo más importante y otra pierna al alza hacia el máximo de noviembre (~+6 %); perder el soporte del 61,8 % reabre los mínimos del año.",
+      "idea": "Comprar PAXG en diario cuando, aún bajo la media de 150, rompe el máximo de 35 días, con objetivo del 7 % y salida al perder el mínimo de 15 días.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_media",
+            150
+          ],
+          [
+            "rompe_maximo",
+            35
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            15
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.07,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG): corto al perder la media de 15 bajo las de 50 y 200, objetivo el mínimo de 90 días (Diario Bitcoin)",
+      "fuente": "Diario Bitcoin, 'PAXG pierde impulso y prueba soportes el 4 de diciembre de 2026' (https://www.diariobitcoin.com/analisis/paxg-pierde-impulso-y-prueba-soportes-el-4-de-diciembre-de-2026/): escenario bajista si pierde la SMA-15 y el soporte de 90 días con el precio bajo las medias de 30, 50 y 200; se invalida al recuperar el VWAP; distancia al mínimo de 90 días ~-5 %.",
+      "idea": "Vender en corto PAXG en diario cuando está bajo las medias de 15, 50 y 200 y pierde el mínimo de 10 días, con objetivo del 6 % y recompra al recuperar la EMA de 20.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            15
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "Oro (PAXG): defensa del pivote bajo las EMAs con RSI neutro-débil, objetivo la zona de oferta (Coin Edition)",
+      "fuente": "Coin Edition, 'PAX Gold (PAXG) Price Prediction: Can Bulls Defend $4,400 Amid Rising Selling Pressure?' (https://coinedition.com/pax-gold-paxg-price-prediction-can-bulls-defend-4400-amid-rising-selling-pressure/): PAXG bajo las EMAs de 20 a 200 con RSI ~42; si los compradores defienden el pivote y recuperan la resistencia, camino hacia la oferta un 5-6 % arriba; perder el pivote lleva un 2,5 % abajo.",
+      "idea": "Comprar PAXG en diario cuando, bajo la EMA de 50, rebota en un soporte de 20 días con RSI bajo 45, con objetivo del 5 % y salida si pierde ese soporte.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "bajo_ema",
+            50
+          ],
+          [
+            "rebote_soporte",
+            20,
+            0.01
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_soporte",
+            20,
+            0.01
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 15,
+        "sizing": "riesgo",
+        "frac": 0.35,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) 1 h: la EMA cruza sobre el VWAP del día con volumen alto (Diario Bitcoin, VWAP intradía)",
+      "fuente": "Diario Bitcoin, 'PAXG pierde impulso y prueba soportes el 4 de diciembre de 2026' (https://www.diariobitcoin.com/analisis/paxg-pierde-impulso-y-prueba-soportes-el-4-de-diciembre-de-2026/): el escenario alcista exige sostenerse sobre el VWAP intradía, con el volumen un 81 % sobre la media de 30 días.",
+      "idea": "Comprar PAXG en 1 h cuando la EMA de 8 cruza sobre el VWAP del día con volumen 1,5 veces la media, vendiendo cuando la EMA vuelve bajo el VWAP.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "ema_cruza_vwap",
+            8
+          ],
+          [
+            "volumen_alto",
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            8
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.015,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC diario: corto en el rechazo del rebote de sobreventa en la línea rápida (Aaron Dishner, Kitco)",
+      "fuente": "Aaron Dishner (The Better Traders, canal de YouTube Moonin Papa), 'Bitcoin stays bearish as traders watch for a reversal sequence' en Kitco (https://www.kitco.com/opinion/2026-12-15/bitcoin-stays-bearish-traders-watch-reversal-sequence): con los indicadores diarios muy bajistas, el rebote de sobreventa se vigila en la línea rápida, donde espera rechazo; volver a una directriz no es un giro sostenido.",
+      "idea": "Vender en corto BTC en diario cuando, bajo la media de 50, un rebote de más del 8 % en 5 días vuelve a cerrar bajo la EMA de 10, recomprando si supera el máximo de 10 días.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.08
+          ],
+          [
+            "sobre_ema",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH: corto al cerrar bajo el mínimo de un año, ventas forzadas hacia el soporte de Peter Brandt (24/7 Wall St vía Webull)",
+      "fuente": "24/7 Wall St vía Webull, 'Ethereum Price Prediction for December 2026' (https://www.webull.com/news/16013484485125120): ETH bajo las medias de 20, 50 y 200; un cierre bajo el mínimo de un año puede provocar ventas forzadas, con el soporte clave de Peter Brandt un 15 % más abajo; recuperar la media de 20 es el primer paso alcista.",
+      "idea": "Vender en corto ETH en diario cuando, bajo la media de 200, cierra en mínimo de 365 días, con objetivo del 15 % y recompra al recuperar la EMA de 20.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rompe_maximo",
+            365
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ],
+        "stop": 3,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 30,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "SOL y XRP 4 h: ruptura de 20 velas solo con el mercado en tendencia eficiente (altFINS con filtro de régimen)",
+      "fuente": "altFINS, 'Which Trading Strategy Works for Crypto, Stocks and Forex? 5-Year Backtest' (https://altfins.com/knowledge-base/which-trading-strategy-works-crypto-stocks-forex-backtest): la ruptura de 20 periodos con salida en el mínimo de 10 fue la segunda mejor en 5 años (factor 1,44) pero perdió en el último año lateral-bajista; aquí se filtra con una eficiencia de tendencia mínima para evitar las roturas falsas.",
+      "idea": "Comprar SOL o XRP en 4 h cuando rompe el máximo de 20 velas con el mercado en tendencia (eficiencia de 30 velas sobre 0,3), vendiendo al perder el mínimo de 10 velas.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "entry": [
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ],
+          [
+            "rompe_maximo",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.08,
+        "hold": 10,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true
+      }
     }
   ]
 }
