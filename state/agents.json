@@ -427,11 +427,11 @@
    "motivo": "Aprobó el examen de 2024–25 con +12,2 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +8,4 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 100.14,
-    "ret": 0.0014,
+    "days": 66,
+    "final": 98.06,
+    "ret": -0.0194,
     "fees": 0.17,
-    "maxdd": 0.0299,
+    "maxdd": 0.0472,
     "dead": false,
     "trades": 2,
     "closed": 1,
@@ -503,7 +503,8 @@
      102.15,
      102.16,
      101.71,
-     100.14
+     98.42,
+     98.06
     ],
     "last_trades": [
      {
@@ -680,9 +681,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +45,7 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -5,5 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 99.27,
-    "ret": -0.0073,
+    "days": 68,
+    "final": 99.03,
+    "ret": -0.0097,
     "fees": 0.11,
     "maxdd": 0.0742,
     "dead": false,
@@ -758,7 +759,8 @@
      98.78,
      99.37,
      99.38,
-     99.27
+     99.27,
+     99.03
     ],
     "last_trades": [
      {
@@ -925,9 +927,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +39,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -1,7 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -1000,7 +1002,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -1286,9 +1289,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +14,7 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +18,8 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 97.71,
-    "ret": -0.0229,
+    "days": 66,
+    "final": 97.47,
+    "ret": -0.0253,
     "fees": 0.14,
     "maxdd": 0.1048,
     "dead": false,
@@ -1362,7 +1365,8 @@
      97.81,
      97.82,
      97.71,
-     97.71
+     97.47,
+     97.47
     ],
     "last_trades": [
      {
@@ -1526,9 +1530,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +50,9 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +26,9 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 68,
-    "final": 105.1,
-    "ret": 0.051,
+    "days": 69,
+    "final": 104.84,
+    "ret": 0.0484,
     "fees": 0.11,
     "maxdd": 0.0093,
     "dead": false,
@@ -1605,7 +1609,8 @@
      105.2,
      105.21,
      105.1,
-     105.1
+     104.84,
+     104.84
     ],
     "last_trades": [
      {
@@ -2337,9 +2342,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +68,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +4,9 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 102.07,
-    "ret": 0.0207,
+    "days": 68,
+    "final": 101.81,
+    "ret": 0.0181,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -2415,7 +2420,8 @@
      101.56,
      102.16,
      102.17,
-     102.07
+     102.07,
+     101.81
     ],
     "last_trades": [
      {
@@ -3203,9 +3209,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +23,5 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +6,0 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 65,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -3278,7 +3284,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [
      {
@@ -3446,7 +3453,7 @@
    "motivo": "Aprobó el examen de 2024–25 con +18,0 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +5,7 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
+    "days": 66,
     "final": 102.49,
     "ret": 0.0249,
     "fees": 0.23,
@@ -3454,8 +3461,8 @@
     "dead": false,
     "trades": 7,
     "closed": 2,
-    "wins": 0,
-    "avg_trade": -0.012,
+    "wins": 1,
+    "avg_trade": -0.0107,
     "cortos": 0,
     "eq": [
      99.9,
@@ -3522,6 +3529,7 @@
      103.79,
      105.93,
      104.34,
+     102.49,
      102.49
     ],
     "last_trades": [
@@ -3607,7 +3615,7 @@
       "tipo": "venta",
       "precio": 42649.0,
       "importe": 89.86,
-      "resultado": -0.06
+      "resultado": 0.19
      }
     ],
     "posicion": 0.0
@@ -3761,9 +3769,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +36,5 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -4,9 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 65,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -3836,7 +3844,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [
      {
@@ -4006,9 +4015,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +45,8 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +3,6 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 98.82,
-    "ret": -0.0118,
+    "days": 68,
+    "final": 98.58,
+    "ret": -0.0142,
     "fees": 0.11,
     "maxdd": 0.0784,
     "dead": false,
@@ -4084,7 +4093,8 @@
      98.33,
      98.91,
      98.92,
-     98.82
+     98.82,
+     98.58
     ],
     "last_trades": [
      {
@@ -4674,9 +4684,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +34,1 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -13,3 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -4749,7 +4759,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -4901,9 +4912,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +35,9 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +4,8 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -4976,7 +4987,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -5895,16 +5907,16 @@
    "motivo": "Aprobó el examen de 2024–25 con +22,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +15,1 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 100.37,
-    "ret": 0.0037,
-    "fees": 0.16,
-    "maxdd": 0.0299,
+    "days": 66,
+    "final": 98.36,
+    "ret": -0.0164,
+    "fees": 0.21,
+    "maxdd": 0.0421,
     "dead": false,
-    "trades": 4,
-    "closed": 1,
+    "trades": 5,
+    "closed": 2,
     "wins": 0,
-    "avg_trade": -0.0281,
+    "avg_trade": -0.031,
     "cortos": 0,
     "eq": [
      99.9,
@@ -5971,7 +5983,8 @@
      102.15,
      102.16,
      101.76,
-     100.37
+     98.36,
+     98.36
     ],
     "last_trades": [
      {
@@ -6005,12 +6018,33 @@
      {
       "fecha": "2026-12-21T00:00",
       "tipo": "compra",
-      "precio": 43446.0,
-      "importe": 5.24,
+      "precio": 43339.29,
+      "importe": 5.23,
       "resultado": null
+     },
+     {
+      "fecha": "2026-12-21T12:00",
+      "tipo": "venta",
+      "precio": 42146.0,
+      "importe": 5.57,
+      "resultado": null
+     },
+     {
+      "fecha": "2026-12-21T16:00",
+      "tipo": "compra",
+      "precio": 42146.0,
+      "importe": 5.77,
+      "resultado": null
+     },
+     {
+      "fecha": "2026-12-21T20:00",
+      "tipo": "venta",
+      "precio": 41845.0,
+      "importe": 86.97,
+      "resultado": -3.45
      }
     ],
-    "posicion": 0.86
+    "posicion": 0.0
    },
    "exam2": {
     "final": 115.08,
@@ -6806,9 +6840,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +22,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -7,6 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -6881,7 +6915,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -7032,9 +7067,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +46,0 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -6,2 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 102.07,
-    "ret": 0.0207,
+    "days": 68,
+    "final": 101.81,
+    "ret": 0.0181,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -7110,7 +7145,8 @@
      101.56,
      102.16,
      102.17,
-     102.07
+     102.07,
+     101.81
     ],
     "last_trades": [
      {
@@ -8284,9 +8320,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +12,2 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +18,1 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 100.13,
-    "ret": 0.0013,
+    "days": 66,
+    "final": 99.88,
+    "ret": -0.0012,
     "fees": 0.14,
     "maxdd": 0.0827,
     "dead": false,
@@ -8360,7 +8396,8 @@
      100.22,
      100.23,
      100.13,
-     100.13
+     99.88,
+     99.88
     ],
     "last_trades": [
      {
@@ -8654,9 +8691,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +49,9 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +8,1 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 98.82,
-    "ret": -0.0118,
+    "days": 68,
+    "final": 98.58,
+    "ret": -0.0142,
     "fees": 0.11,
     "maxdd": 0.0784,
     "dead": false,
@@ -8732,7 +8769,8 @@
      98.33,
      98.91,
      98.92,
-     98.82
+     98.82,
+     98.58
     ],
     "last_trades": [
      {
@@ -9570,9 +9608,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +33,8 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +19,6 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 66,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -9646,7 +9684,8 @@
      105.1,
      105.11,
      105.0,
-     105.0
+     104.74,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -9795,9 +9834,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +73,4 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +22,2 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 102.07,
-    "ret": 0.0207,
+    "days": 68,
+    "final": 101.82,
+    "ret": 0.0182,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -9873,7 +9912,8 @@
      101.57,
      102.17,
      102.18,
-     102.07
+     102.07,
+     101.82
     ],
     "last_trades": [
      {
@@ -10516,9 +10556,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +27,2 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +16,0 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 101.74,
-    "ret": 0.0174,
+    "days": 66,
+    "final": 101.49,
+    "ret": 0.0149,
     "fees": 0.11,
     "maxdd": 0.0329,
     "dead": false,
@@ -10592,7 +10632,8 @@
      101.84,
      101.85,
      101.74,
-     101.74
+     101.49,
+     101.49
     ],
     "last_trades": [
      {
@@ -11500,9 +11541,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +51,2 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -21,3 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 102.07,
-    "ret": 0.0207,
+    "days": 68,
+    "final": 101.81,
+    "ret": 0.0181,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -11578,7 +11619,8 @@
      101.56,
      102.16,
      102.17,
-     102.07
+     102.07,
+     101.81
     ],
     "last_trades": [
      {
@@ -11915,9 +11957,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +45,1 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -3,5 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 104.92,
-    "ret": 0.0492,
+    "days": 68,
+    "final": 104.66,
+    "ret": 0.0466,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -11993,7 +12035,8 @@
      104.4,
      105.02,
      105.03,
-     104.92
+     104.92,
+     104.66
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -12803,9 +12846,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +92,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +4,7 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 102.07,
-    "ret": 0.0207,
+    "days": 68,
+    "final": 101.81,
+    "ret": 0.0181,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -12881,7 +12924,8 @@
      101.56,
      102.16,
      102.17,
-     102.07
+     102.07,
+     101.81
     ],
     "last_trades": [
      {
@@ -13299,9 +13343,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +28,1 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +1,2 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 81.65,
-    "ret": -0.1835,
+    "days": 66,
+    "final": 81.45,
+    "ret": -0.1855,
     "fees": 0.13,
     "maxdd": 0.246,
     "dead": false,
@@ -13375,7 +13419,8 @@
      81.73,
      81.74,
      81.65,
-     81.65
+     81.45,
+     81.45
     ],
     "last_trades": [
      {
@@ -13843,9 +13888,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +13,6 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +9,4 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 97.71,
-    "ret": -0.0229,
+    "days": 66,
+    "final": 97.47,
+    "ret": -0.0253,
     "fees": 0.14,
     "maxdd": 0.1048,
     "dead": false,
@@ -13919,7 +13964,8 @@
      97.81,
      97.82,
      97.71,
-     97.71
+     97.47,
+     97.47
     ],
     "last_trades": [
      {
@@ -14222,9 +14268,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +83,1 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +0,4 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 102.07,
-    "ret": 0.0207,
+    "days": 68,
+    "final": 101.81,
+    "ret": 0.0181,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -14300,7 +14346,8 @@
      101.56,
      102.16,
      102.17,
-     102.07
+     102.07,
+     101.81
     ],
     "last_trades": [
      {
@@ -14619,9 +14666,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +39,4 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +17,1 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 97.71,
-    "ret": -0.0229,
+    "days": 66,
+    "final": 97.47,
+    "ret": -0.0253,
     "fees": 0.14,
     "maxdd": 0.1048,
     "dead": false,
@@ -14695,7 +14742,8 @@
      97.81,
      97.82,
      97.71,
-     97.71
+     97.47,
+     97.47
     ],
     "last_trades": [
      {
@@ -14994,9 +15042,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +45,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -14,6 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 104.92,
-    "ret": 0.0492,
+    "days": 68,
+    "final": 104.66,
+    "ret": 0.0466,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -15072,7 +15120,8 @@
      104.4,
      105.02,
      105.03,
-     104.92
+     104.92,
+     104.66
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -15478,9 +15527,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +46,0 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +10,4 %).",
    "paper_start": "2026-10-15",
    "paper": {
-    "days": 67,
-    "final": 97.95,
-    "ret": -0.0205,
+    "days": 68,
+    "final": 97.71,
+    "ret": -0.0229,
     "fees": 0.11,
     "maxdd": 0.0865,
     "dead": false,
@@ -15556,7 +15605,8 @@
      97.47,
      98.04,
      98.05,
-     97.95
+     97.95,
+     97.71
     ],
     "last_trades": [
      {
@@ -16154,9 +16204,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +21,4 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -4,4 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -16229,7 +16279,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -16379,9 +16430,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +40,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -2,6 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -16454,7 +16505,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -17031,9 +17083,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +10,0 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +3,1 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 97.71,
-    "ret": -0.0229,
+    "days": 66,
+    "final": 97.47,
+    "ret": -0.0253,
     "fees": 0.14,
     "maxdd": 0.1048,
     "dead": false,
@@ -17107,7 +17159,8 @@
      97.81,
      97.82,
      97.71,
-     97.71
+     97.47,
+     97.47
     ],
     "last_trades": [
      {
@@ -17969,9 +18022,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +50,4 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -10,9 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -18044,7 +18097,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -18195,9 +18249,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +45,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -8,0 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -18270,7 +18324,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -19527,9 +19582,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +41,0 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -0,7 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 65,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -19602,7 +19657,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [
      {
@@ -19773,9 +19829,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +57,9 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +1,0 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 65,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -19848,7 +19904,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [
      {
@@ -21010,9 +21067,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +80,1 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +8,6 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 65,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -21085,7 +21142,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [
      {
@@ -21403,9 +21461,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +10,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +0,8 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 81.36,
-    "ret": -0.1864,
+    "days": 66,
+    "final": 80.62,
+    "ret": -0.1938,
     "fees": 0.05,
     "maxdd": 0.2367,
     "dead": false,
@@ -21479,7 +21537,8 @@
      81.46,
      82.34,
      81.82,
-     81.36
+     80.73,
+     80.62
     ],
     "last_trades": [
      {
@@ -21511,7 +21570,7 @@
       "resultado": null
      }
     ],
-    "posicion": 0.31
+    "posicion": 0.32
    },
    "exam2": {
     "final": 100.77,
@@ -21671,9 +21730,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +80,0 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -24,6 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -21746,7 +21805,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -21907,9 +21967,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +49,2 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -9,0 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -21982,7 +22042,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -22145,9 +22206,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +17,1 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +0,8 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 66,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -22221,7 +22282,8 @@
      105.1,
      105.11,
      105.0,
-     105.0
+     104.74,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -22385,9 +22447,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +31,3 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo -0,8 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 65,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -22460,7 +22522,8 @@
      104.49,
      105.1,
      105.11,
-     105.0
+     105.0,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -22611,9 +22674,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +94,2 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +8,6 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 64,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 65,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.11,
     "maxdd": 0.0481,
     "dead": false,
@@ -22686,7 +22749,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [
      {
@@ -22866,9 +22930,9 @@
    "motivo": "Aprobó el examen de 2024–25 con +23,6 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +8,7 %).",
    "paper_start": "2026-10-18",
    "paper": {
-    "days": 65,
-    "final": 105.0,
-    "ret": 0.05,
+    "days": 66,
+    "final": 104.74,
+    "ret": 0.0474,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -22942,7 +23006,8 @@
      105.1,
      105.11,
      105.0,
-     105.0
+     104.74,
+     104.74
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -24714,9 +24779,9 @@
    "exam2_nota": "",
    "paper_start": "2026-10-19",
    "paper": {
-    "days": 63,
-    "final": 97.95,
-    "ret": -0.0205,
+    "days": 64,
+    "final": 95.45,
+    "ret": -0.0455,
     "fees": 0.05,
     "maxdd": 0.1027,
     "dead": false,
@@ -24788,7 +24853,8 @@
      95.93,
      97.3,
      99.5,
-     97.95
+     97.95,
+     95.45
     ],
     "last_trades": [
      {
@@ -26397,9 +26463,9 @@
    "exam2_nota": "",
    "paper_start": "2026-10-20",
    "paper": {
-    "days": 62,
-    "final": 89.15,
-    "ret": -0.1085,
+    "days": 63,
+    "final": 88.93,
+    "ret": -0.1107,
     "fees": 0.11,
     "maxdd": 0.1539,
     "dead": false,
@@ -26470,7 +26536,8 @@
      88.71,
      89.24,
      89.25,
-     89.15
+     89.15,
+     88.93
     ],
     "last_trades": [
      {
@@ -28623,9 +28690,9 @@
    "exam2_nota": "",
    "paper_start": "2026-10-21",
    "paper": {
-    "days": 61,
-    "final": 99.57,
-    "ret": -0.0043,
+    "days": 62,
+    "final": 99.33,
+    "ret": -0.0067,
     "fees": 0.09,
     "maxdd": 0.1027,
     "dead": false,
@@ -28695,7 +28762,8 @@
      96.13,
      97.5,
      99.7,
-     99.57
+     99.57,
+     99.33
     ],
     "last_trades": [
      {
@@ -30491,9 +30559,9 @@
    "exam2_nota": "en 2026 ganó de media un -5,8 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-10-22",
    "paper": {
-    "days": 60,
-    "final": 90.67,
-    "ret": -0.0933,
+    "days": 61,
+    "final": 90.44,
+    "ret": -0.0956,
     "fees": 0.24,
     "maxdd": 0.1372,
     "dead": false,
@@ -30562,7 +30630,8 @@
      90.22,
      90.75,
      90.76,
-     90.67
+     90.67,
+     90.44
     ],
     "last_trades": [
      {
@@ -31821,9 +31890,9 @@
    "exam2_nota": "",
    "paper_start": "2026-10-22",
    "paper": {
-    "days": 60,
-    "final": 98.0,
-    "ret": -0.02,
+    "days": 61,
+    "final": 95.51,
+    "ret": -0.0449,
     "fees": 0.05,
     "maxdd": 0.1027,
     "dead": false,
@@ -31892,7 +31961,8 @@
      95.99,
      97.35,
      99.56,
-     98.0
+     98.0,
+     95.51
     ],
     "last_trades": [
      {
@@ -36712,9 +36782,9 @@
    "exam2_nota": "en 2026 ganó de media un -2,7 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-10-25",
    "paper": {
-    "days": 58,
-    "final": 104.91,
-    "ret": 0.0491,
+    "days": 59,
+    "final": 104.65,
+    "ret": 0.0465,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -36781,7 +36851,8 @@
      105.01,
      105.02,
      104.91,
-     104.91
+     104.65,
+     104.65
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -41977,9 +42048,9 @@
    "exam2_nota": "en 2026 ganó de media un 0,3 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-10-26",
    "paper": {
-    "days": 57,
-    "final": 110.81,
-    "ret": 0.1081,
+    "days": 58,
+    "final": 110.54,
+    "ret": 0.1054,
     "fees": 0.11,
     "maxdd": 0.0403,
     "dead": false,
@@ -42045,7 +42116,8 @@
      110.92,
      110.93,
      110.81,
-     110.81
+     110.54,
+     110.54
     ],
     "last_trades": [
      {
@@ -44030,10 +44102,10 @@
    "exam2_nota": "",
    "paper_start": "2026-10-26",
    "paper": {
-    "days": 57,
-    "final": 131.33,
-    "ret": 0.3133,
-    "fees": 2.08,
+    "days": 58,
+    "final": 133.21,
+    "ret": 0.3321,
+    "fees": 2.15,
     "maxdd": 0.0882,
     "dead": false,
     "trades": 2,
@@ -44098,7 +44170,8 @@
      131.54,
      127.82,
      129.4,
-     131.33
+     132.78,
+     133.21
     ],
     "last_trades": [
      {
@@ -45755,9 +45828,9 @@
    "exam2_nota": "",
    "paper_start": "2026-10-26",
    "paper": {
-    "days": 56,
-    "final": 129.64,
-    "ret": 0.2964,
+    "days": 57,
+    "final": 129.32,
+    "ret": 0.2932,
     "fees": 1.07,
     "maxdd": 0.0636,
     "dead": false,
@@ -45822,7 +45895,8 @@
      129.0,
      129.76,
      129.78,
-     129.64
+     129.64,
+     129.32
     ],
     "last_trades": [
      {
@@ -46615,10 +46689,10 @@
    "exam2_nota": "",
    "paper_start": "2026-10-26",
    "paper": {
-    "days": 56,
-    "final": 136.28,
-    "ret": 0.3628,
-    "fees": 1.86,
+    "days": 57,
+    "final": 138.03,
+    "ret": 0.3803,
+    "fees": 1.91,
     "maxdd": 0.0895,
     "dead": false,
     "trades": 1,
@@ -46682,7 +46756,8 @@
      138.17,
      137.54,
      135.46,
-     136.28
+     136.28,
+     138.03
     ],
     "last_trades": [
      {
@@ -46862,10 +46937,10 @@
    "exam2_nota": "",
    "paper_start": "2026-10-26",
    "paper": {
-    "days": 56,
-    "final": 136.28,
-    "ret": 0.3628,
-    "fees": 1.86,
+    "days": 57,
+    "final": 138.03,
+    "ret": 0.3803,
+    "fees": 1.91,
     "maxdd": 0.0895,
     "dead": false,
     "trades": 1,
@@ -46929,7 +47004,8 @@
      138.17,
      137.54,
      135.46,
-     136.28
+     136.28,
+     138.03
     ],
     "last_trades": [
      {
@@ -53766,9 +53842,9 @@
    "exam2_nota": "en 2026 solo hizo 1 operaciones (mínimo 2); en 2026 ganó de media un -1,3 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-10-29",
    "paper": {
-    "days": 53,
-    "final": 104.63,
-    "ret": 0.0463,
+    "days": 54,
+    "final": 104.37,
+    "ret": 0.0437,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -53830,7 +53906,8 @@
      104.11,
      104.73,
      104.74,
-     104.63
+     104.63,
+     104.37
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -56096,9 +56173,9 @@
    "exam2_nota": "en 2026 solo hizo 1 operaciones (mínimo 2)",
    "paper_start": "2026-10-30",
    "paper": {
-    "days": 52,
-    "final": 94.82,
-    "ret": -0.0518,
+    "days": 53,
+    "final": 94.59,
+    "ret": -0.0541,
     "fees": 0.11,
     "maxdd": 0.0976,
     "dead": false,
@@ -56159,7 +56236,8 @@
      94.36,
      94.91,
      94.92,
-     94.82
+     94.82,
+     94.59
     ],
     "last_trades": [
      {
@@ -58570,9 +58648,9 @@
    "exam2_nota": "en 2026 perdió un 13,0 % (mínimo +0 %); en 2026 llegó a caer un 29 % (máximo 25 %)",
    "paper_start": "2026-10-31",
    "paper": {
-    "days": 51,
-    "final": 84.12,
-    "ret": -0.1588,
+    "days": 52,
+    "final": 83.03,
+    "ret": -0.1697,
     "fees": 0.03,
     "maxdd": 0.1942,
     "dead": false,
@@ -58632,7 +58710,8 @@
      83.11,
      83.91,
      84.77,
-     84.12
+     84.12,
+     83.03
     ],
     "last_trades": [
      {
@@ -59640,9 +59719,9 @@
    "exam2_nota": "",
    "paper_start": "2026-10-31",
    "paper": {
-    "days": 51,
-    "final": 95.2,
-    "ret": -0.048,
+    "days": 52,
+    "final": 94.96,
+    "ret": -0.0504,
     "fees": 0.11,
     "maxdd": 0.0941,
     "dead": false,
@@ -59702,7 +59781,8 @@
      94.73,
      95.29,
      95.3,
-     95.2
+     95.2,
+     94.96
     ],
     "last_trades": [
      {
@@ -62749,10 +62829,10 @@
    "exam2_nota": "en 2026 perdió un 2,2 % (mínimo +0 %); en 2026 ganó de media un -5,7 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-01",
    "paper": {
-    "days": 50,
-    "final": 123.24,
-    "ret": 0.2324,
-    "fees": 1.29,
+    "days": 51,
+    "final": 124.26,
+    "ret": 0.2426,
+    "fees": 1.32,
     "maxdd": 0.0445,
     "dead": false,
     "trades": 2,
@@ -62810,7 +62890,8 @@
      123.62,
      123.85,
      122.53,
-     123.24
+     123.24,
+     124.26
     ],
     "last_trades": [
      {
@@ -65956,9 +66037,9 @@
    "exam2_nota": "en 2026 perdió un 10,0 % (mínimo +0 %); en 2026 ganó de media un -1,4 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-03",
    "paper": {
-    "days": 48,
-    "final": 104.81,
-    "ret": 0.0481,
+    "days": 49,
+    "final": 104.56,
+    "ret": 0.0456,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -66015,7 +66096,8 @@
      104.3,
      104.91,
      104.93,
-     104.81
+     104.81,
+     104.56
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -68374,9 +68456,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-04",
    "paper": {
-    "days": 47,
-    "final": 92.83,
-    "ret": -0.0717,
+    "days": 48,
+    "final": 92.6,
+    "ret": -0.074,
     "fees": 0.11,
     "maxdd": 0.1166,
     "dead": false,
@@ -68432,7 +68514,8 @@
      92.37,
      92.92,
      92.93,
-     92.83
+     92.83,
+     92.6
     ],
     "last_trades": [
      {
@@ -75545,9 +75628,9 @@
    "exam2_nota": "en 2026 perdió un 1,7 % (mínimo +0 %)",
    "paper_start": "2026-11-07",
    "paper": {
-    "days": 44,
-    "final": 86.63,
-    "ret": -0.1337,
+    "days": 45,
+    "final": 85.51,
+    "ret": -0.1449,
     "fees": 0.03,
     "maxdd": 0.159,
     "dead": false,
@@ -75600,7 +75683,8 @@
      85.59,
      86.41,
      87.3,
-     86.63
+     86.63,
+     85.51
     ],
     "last_trades": [
      {
@@ -82775,9 +82859,9 @@
    "exam2_nota": "en 2026 solo hizo 1 operaciones (mínimo 2)",
    "paper_start": "2026-11-11",
    "paper": {
-    "days": 40,
-    "final": 103.78,
-    "ret": 0.0378,
+    "days": 41,
+    "final": 103.52,
+    "ret": 0.0352,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -82826,7 +82910,8 @@
      103.27,
      103.88,
      103.89,
-     103.78
+     103.78,
+     103.52
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -83476,9 +83561,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-11",
    "paper": {
-    "days": 41,
-    "final": 95.53,
-    "ret": -0.0447,
+    "days": 42,
+    "final": 94.63,
+    "ret": -0.0537,
     "fees": 0.02,
     "maxdd": 0.0789,
     "dead": false,
@@ -83528,7 +83613,8 @@
      95.68,
      96.31,
      95.8,
-     95.53
+     94.93,
+     94.63
     ],
     "last_trades": [
      {
@@ -83553,7 +83639,7 @@
       "resultado": null
      }
     ],
-    "posicion": 0.23
+    "posicion": 0.24
    }
   },
   {
@@ -83731,9 +83817,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-11",
    "paper": {
-    "days": 40,
-    "final": 103.78,
-    "ret": 0.0378,
+    "days": 41,
+    "final": 103.52,
+    "ret": 0.0352,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -83782,7 +83868,8 @@
      103.27,
      103.88,
      103.89,
-     103.78
+     103.78,
+     103.52
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -85030,9 +85117,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-12",
    "paper": {
-    "days": 39,
-    "final": 90.74,
-    "ret": -0.0926,
+    "days": 40,
+    "final": 89.83,
+    "ret": -0.1017,
     "fees": 0.02,
     "maxdd": 0.1183,
     "dead": false,
@@ -85080,7 +85167,8 @@
      89.5,
      90.49,
      91.17,
-     90.74
+     90.74,
+     89.83
     ],
     "last_trades": [
      {
@@ -87592,9 +87680,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-13",
    "paper": {
-    "days": 38,
-    "final": 103.05,
-    "ret": 0.0305,
+    "days": 39,
+    "final": 102.79,
+    "ret": 0.0279,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -87641,7 +87729,8 @@
      102.54,
      103.15,
      103.16,
-     103.05
+     103.05,
+     102.79
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -87816,9 +87905,9 @@
    "exam2_nota": "en 2026 ganó de media un -0,3 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-13",
    "paper": {
-    "days": 38,
-    "final": 103.05,
-    "ret": 0.0305,
+    "days": 39,
+    "final": 102.79,
+    "ret": 0.0279,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -87865,7 +87954,8 @@
      102.54,
      103.15,
      103.16,
-     103.05
+     103.05,
+     102.79
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -89168,9 +89258,9 @@
    "exam2_nota": "en 2026 perdió un 9,2 % (mínimo +0 %); en 2026 llegó a caer un 26 % (máximo 25 %); en 2026 ganó de media un -2,6 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-13",
    "paper": {
-    "days": 38,
-    "final": 91.52,
-    "ret": -0.0848,
+    "days": 39,
+    "final": 89.65,
+    "ret": -0.1035,
     "fees": 0.06,
     "maxdd": 0.1566,
     "dead": false,
@@ -89217,7 +89307,8 @@
      89.18,
      90.79,
      92.4,
-     91.52
+     91.52,
+     89.65
     ],
     "last_trades": [
      {
@@ -94154,9 +94245,9 @@
    "exam2_nota": "en 2026 llegó a caer un 31 % (máximo 25 %); en 2026 ganó de media un 0,1 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-15",
    "paper": {
-    "days": 37,
-    "final": 103.12,
-    "ret": 0.0312,
+    "days": 38,
+    "final": 102.86,
+    "ret": 0.0286,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -94202,7 +94293,8 @@
      103.21,
      103.23,
      103.12,
-     103.12
+     102.86,
+     102.86
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -99397,9 +99489,9 @@
    "exam2_nota": "en 2026 perdió un 8,8 % (mínimo +0 %); en 2026 llegó a caer un 54 % (máximo 25 %)",
    "paper_start": "2026-11-18",
    "paper": {
-    "days": 34,
-    "final": 86.2,
-    "ret": -0.138,
+    "days": 35,
+    "final": 84.13,
+    "ret": -0.1587,
     "fees": 0.06,
     "maxdd": 0.211,
     "dead": false,
@@ -99442,7 +99534,8 @@
      86.52,
      88.14,
      86.97,
-     86.2
+     84.96,
+     84.13
     ],
     "last_trades": [
      {
@@ -99488,7 +99581,7 @@
       "resultado": null
      }
     ],
-    "posicion": 0.67
+    "posicion": 0.69
    }
   },
   {
@@ -100578,9 +100671,9 @@
    "exam2_nota": "en 2026 ganó de media un -0,2 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-18",
    "paper": {
-    "days": 33,
-    "final": 102.63,
-    "ret": 0.0263,
+    "days": 34,
+    "final": 102.38,
+    "ret": 0.0238,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -100622,7 +100715,8 @@
      102.12,
      102.73,
      102.74,
-     102.63
+     102.63,
+     102.38
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -105010,9 +105104,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-20",
    "paper": {
-    "days": 31,
-    "final": 102.45,
-    "ret": 0.0245,
+    "days": 32,
+    "final": 102.2,
+    "ret": 0.022,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -105052,7 +105146,8 @@
      101.95,
      102.55,
      102.56,
-     102.45
+     102.45,
+     102.2
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -118133,9 +118228,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-27",
    "paper": {
-    "days": 25,
-    "final": 102.31,
-    "ret": 0.0231,
+    "days": 26,
+    "final": 102.06,
+    "ret": 0.0206,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -118169,7 +118264,8 @@
      102.41,
      102.42,
      102.31,
-     102.31
+     102.06,
+     102.06
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -118568,9 +118664,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-27",
    "paper": {
-    "days": 25,
-    "final": 100.26,
-    "ret": 0.0026,
+    "days": 26,
+    "final": 99.5,
+    "ret": -0.005,
     "fees": 0.01,
     "maxdd": 0.0393,
     "dead": false,
@@ -118604,7 +118700,8 @@
      100.43,
      100.97,
      100.61,
-     100.26
+     99.77,
+     99.5
     ],
     "last_trades": [
      {
@@ -121713,9 +121810,9 @@
    "exam2_nota": "en 2026 perdió un 2,6 % (mínimo +0 %); en 2026 llegó a caer un 27 % (máximo 25 %); en 2026 ganó de media un -0,2 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-11-28",
    "paper": {
-    "days": 24,
-    "final": 102.27,
-    "ret": 0.0227,
+    "days": 25,
+    "final": 102.02,
+    "ret": 0.0202,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -121748,7 +121845,8 @@
      102.37,
      102.38,
      102.27,
-     102.27
+     102.02,
+     102.02
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -126108,9 +126206,9 @@
    "exam2_nota": "",
    "paper_start": "2026-11-30",
    "paper": {
-    "days": 21,
-    "final": 101.82,
-    "ret": 0.0182,
+    "days": 22,
+    "final": 101.57,
+    "ret": 0.0157,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -126140,7 +126238,8 @@
      101.32,
      101.92,
      101.93,
-     101.82
+     101.82,
+     101.57
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -128167,9 +128266,9 @@
    "exam2_nota": "en 2026 ganó de media un -2,5 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-12-01",
    "paper": {
-    "days": 21,
-    "final": 101.59,
-    "ret": 0.0159,
+    "days": 22,
+    "final": 101.34,
+    "ret": 0.0134,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -128199,7 +128298,8 @@
      101.69,
      101.7,
      101.59,
-     101.59
+     101.34,
+     101.34
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -131881,9 +131981,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-03",
    "paper": {
-    "days": 18,
-    "final": 101.19,
-    "ret": 0.0119,
+    "days": 19,
+    "final": 100.94,
+    "ret": 0.0094,
     "fees": 0.0,
     "maxdd": 0.0093,
     "dead": false,
@@ -131910,7 +132010,8 @@
      100.69,
      101.28,
      101.29,
-     101.19
+     101.19,
+     100.94
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -135335,9 +135436,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-04",
    "paper": {
-    "days": 17,
-    "final": 94.57,
-    "ret": -0.0543,
+    "days": 18,
+    "final": 94.34,
+    "ret": -0.0566,
     "fees": 0.23,
     "maxdd": 0.0876,
     "dead": false,
@@ -135363,7 +135464,8 @@
      94.11,
      94.67,
      94.68,
-     94.57
+     94.57,
+     94.34
     ],
     "last_trades": [
      {
@@ -135560,9 +135662,9 @@
    "exam2_nota": "en 2026 llegó a caer un 29 % (máximo 25 %)",
    "paper_start": "2026-12-05",
    "paper": {
-    "days": 17,
-    "final": 100.92,
-    "ret": 0.0092,
+    "days": 18,
+    "final": 100.68,
+    "ret": 0.0068,
     "fees": 0.0,
     "maxdd": 0.0103,
     "dead": false,
@@ -135588,7 +135690,8 @@
      101.02,
      101.03,
      100.92,
-     100.92
+     100.68,
+     100.68
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -136955,9 +137058,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-05",
    "paper": {
-    "days": 16,
-    "final": 106.46,
-    "ret": 0.0646,
+    "days": 17,
+    "final": 102.9,
+    "ret": 0.029,
     "fees": 0.05,
     "maxdd": 0.0831,
     "dead": false,
@@ -136982,7 +137085,8 @@
      103.69,
      105.47,
      108.69,
-     106.46
+     106.46,
+     102.9
     ],
     "last_trades": [
      {
@@ -137315,9 +137419,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-06",
    "paper": {
-    "days": 16,
-    "final": 101.17,
-    "ret": 0.0117,
+    "days": 17,
+    "final": 100.93,
+    "ret": 0.0093,
     "fees": 0.0,
     "maxdd": 0.0078,
     "dead": false,
@@ -137342,7 +137446,8 @@
      101.27,
      101.28,
      101.17,
-     101.17
+     100.93,
+     100.93
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -139359,9 +139464,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-07",
    "paper": {
-    "days": 15,
-    "final": 101.63,
-    "ret": 0.0163,
+    "days": 16,
+    "final": 101.38,
+    "ret": 0.0138,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -139385,7 +139490,8 @@
      101.72,
      101.73,
      101.63,
-     101.63
+     101.38,
+     101.38
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -141001,9 +141107,9 @@
    "exam2_nota": "en 2026 solo hizo 1 operaciones (mínimo 2)",
    "paper_start": "2026-12-07",
    "paper": {
-    "days": 14,
-    "final": 101.63,
-    "ret": 0.0163,
+    "days": 15,
+    "final": 101.38,
+    "ret": 0.0138,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -141026,7 +141132,8 @@
      101.13,
      101.72,
      101.73,
-     101.63
+     101.63,
+     101.38
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -145076,9 +145183,9 @@
    "exam2_nota": "en 2026 perdió un 6,0 % (mínimo +0 %); en 2026 llegó a caer un 32 % (máximo 25 %); en 2026 ganó de media un -0,6 % por operación (mínimo 0,5 %)",
    "paper_start": "2026-12-09",
    "paper": {
-    "days": 13,
-    "final": 101.87,
-    "ret": 0.0187,
+    "days": 14,
+    "final": 101.62,
+    "ret": 0.0162,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -145100,7 +145207,8 @@
      101.97,
      101.98,
      101.87,
-     101.87
+     101.62,
+     101.62
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -145275,9 +145383,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-09",
    "paper": {
-    "days": 13,
-    "final": 101.87,
-    "ret": 0.0187,
+    "days": 14,
+    "final": 101.62,
+    "ret": 0.0162,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -145299,7 +145407,8 @@
      101.97,
      101.98,
      101.87,
-     101.87
+     101.62,
+     101.62
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -146010,9 +146119,9 @@
    "exam2_nota": "en 2026 perdió un 7,3 % (mínimo +0 %); en 2026 llegó a caer un 39 % (máximo 25 %)",
    "paper_start": "2026-12-10",
    "paper": {
-    "days": 12,
-    "final": 93.47,
-    "ret": -0.0653,
+    "days": 13,
+    "final": 91.53,
+    "ret": -0.0847,
     "fees": 0.05,
     "maxdd": 0.1259,
     "dead": false,
@@ -146033,7 +146142,8 @@
      93.62,
      96.38,
      94.93,
-     93.47
+     91.87,
+     91.53
     ],
     "last_trades": [
      {
@@ -148157,9 +148267,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-11",
    "paper": {
-    "days": 11,
-    "final": 100.27,
-    "ret": 0.0027,
+    "days": 12,
+    "final": 99.75,
+    "ret": -0.0025,
     "fees": 0.01,
     "maxdd": 0.014,
     "dead": false,
@@ -148179,7 +148289,8 @@
      100.37,
      100.83,
      100.5,
-     100.27
+     99.8,
+     99.75
     ],
     "last_trades": [
      {
@@ -148377,9 +148488,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-11",
    "paper": {
-    "days": 10,
-    "final": 100.83,
-    "ret": 0.0083,
+    "days": 11,
+    "final": 100.58,
+    "ret": 0.0058,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -148398,7 +148509,8 @@
      100.33,
      100.92,
      100.93,
-     100.83
+     100.83,
+     100.58
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -149598,9 +149710,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-12",
    "paper": {
-    "days": 9,
-    "final": 99.21,
-    "ret": -0.0079,
+    "days": 10,
+    "final": 97.2,
+    "ret": -0.028,
     "fees": 0.03,
     "maxdd": 0.0425,
     "dead": false,
@@ -149618,7 +149730,8 @@
      96.69,
      98.43,
      100.16,
-     99.21
+     99.21,
+     97.2
     ],
     "last_trades": [
      {
@@ -150339,9 +150452,9 @@
    "exam2_nota": "",
    "paper_start": "2026-12-12",
    "paper": {
-    "days": 9,
-    "final": 100.79,
-    "ret": 0.0079,
+    "days": 10,
+    "final": 100.55,
+    "ret": 0.0055,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -150359,7 +150472,8 @@
      100.3,
      100.89,
      100.9,
-     100.79
+     100.79,
+     100.55
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -153819,9 +153933,9 @@
    "firma2026": "aa4a418ffe49",
    "exam2_nota": "en 2026 perdió un 6,1 % (mínimo +0 %); en 2026 ganó de media un -0,3 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 100.88,
-    "ret": 0.0088,
+    "days": 10,
+    "final": 100.63,
+    "ret": 0.0063,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -153839,7 +153953,8 @@
      100.98,
      100.99,
      100.88,
-     100.88
+     100.63,
+     100.63
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -153925,9 +154040,9 @@
    "firma2026": "2df8e62c1c5e",
    "exam2_nota": "en 2026 perdió un 4,4 % (mínimo +0 %); en 2026 ganó de media un -0,4 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 99.86,
-    "ret": -0.0014,
+    "days": 10,
+    "final": 99.62,
+    "ret": -0.0038,
     "fees": 0.29,
     "maxdd": 0.0742,
     "dead": false,
@@ -153945,7 +154060,8 @@
      99.96,
      99.97,
      99.86,
-     99.86
+     99.62,
+     99.62
     ],
     "last_trades": [
      {
@@ -154035,9 +154151,9 @@
    "firma2026": "a256537f59eb",
    "exam2_nota": "en 2026 ganó de media un 0,5 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 100.88,
-    "ret": 0.0088,
+    "days": 10,
+    "final": 100.63,
+    "ret": 0.0063,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -154055,7 +154171,8 @@
      100.98,
      100.99,
      100.88,
-     100.88
+     100.63,
+     100.63
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -154129,9 +154246,9 @@
    "firma2026": "d339f105ae16",
    "exam2_nota": "en 2026 perdió un 15,9 % (mínimo +0 %); en 2026 llegó a caer un 34 % (máximo 25 %); en 2026 ganó de media un -0,5 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 100.88,
-    "ret": 0.0088,
+    "days": 10,
+    "final": 100.63,
+    "ret": 0.0063,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -154149,7 +154266,8 @@
      100.98,
      100.99,
      100.88,
-     100.88
+     100.63,
+     100.63
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -154235,9 +154353,9 @@
    "firma2026": "e5bcc49db7d2",
    "exam2_nota": "",
    "paper": {
-    "days": 9,
-    "final": 94.48,
-    "ret": -0.0552,
+    "days": 10,
+    "final": 94.24,
+    "ret": -0.0576,
     "fees": 0.27,
     "maxdd": 0.1143,
     "dead": false,
@@ -154255,7 +154373,8 @@
      94.57,
      94.58,
      94.48,
-     94.48
+     94.24,
+     94.24
     ],
     "last_trades": [
      {
@@ -154345,16 +154464,16 @@
    "firma2026": "3548d4e9dfc6",
    "exam2_nota": "en 2026 perdió un 9,5 % (mínimo +0 %); en 2026 llegó a caer un 27 % (máximo 25 %); en 2026 ganó de media un -0,6 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 99.61,
-    "ret": -0.0039,
-    "fees": 0.05,
-    "maxdd": 0.0501,
+    "days": 10,
+    "final": 97.25,
+    "ret": -0.0275,
+    "fees": 0.11,
+    "maxdd": 0.0694,
     "dead": false,
     "trades": 1,
-    "closed": 0,
+    "closed": 1,
     "wins": 0,
-    "avg_trade": 0.0,
+    "avg_trade": -0.0336,
     "cortos": 0,
     "eq": [
      99.9,
@@ -154365,7 +154484,8 @@
      100.12,
      103.36,
      101.73,
-     99.61
+     97.25,
+     97.25
     ],
     "last_trades": [
      {
@@ -154374,6 +154494,13 @@
       "precio": 1431.26,
       "importe": 100.98,
       "resultado": null
+     },
+     {
+      "fecha": "2026-12-21T22:00",
+      "tipo": "venta",
+      "precio": 1379.8,
+      "importe": 97.35,
+      "resultado": -3.38
      }
     ],
     "posicion": 0.0
@@ -154447,9 +154574,9 @@
    "firma2026": "2f71235e66a2",
    "exam2_nota": "en 2026 perdió un 4,3 % (mínimo +0 %); en 2026 llegó a caer un 35 % (máximo 25 %); en 2026 ganó de media un -0,0 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 100.88,
-    "ret": 0.0088,
+    "days": 10,
+    "final": 100.63,
+    "ret": 0.0063,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -154467,7 +154594,8 @@
      100.98,
      100.99,
      100.88,
-     100.88
+     100.63,
+     100.63
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -154553,9 +154681,9 @@
    "firma2026": "57b3d358adbd",
    "exam2_nota": "en 2026 perdió un 6,8 % (mínimo +0 %); en 2026 ganó de media un -0,7 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 99.17,
-    "ret": -0.0083,
+    "days": 10,
+    "final": 98.93,
+    "ret": -0.0107,
     "fees": 0.29,
     "maxdd": 0.0849,
     "dead": false,
@@ -154573,7 +154701,8 @@
      99.27,
      99.28,
      99.17,
-     99.17
+     98.93,
+     98.93
     ],
     "last_trades": [
      {
@@ -154663,16 +154792,16 @@
    "firma2026": "83eb96f31bfe",
    "exam2_nota": "en 2026 perdió un 0,8 % (mínimo +0 %); en 2026 llegó a caer un 35 % (máximo 25 %); en 2026 ganó de media un 0,3 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 98.01,
-    "ret": -0.0199,
-    "fees": 0.05,
-    "maxdd": 0.0439,
+    "days": 10,
+    "final": 95.75,
+    "ret": -0.0425,
+    "fees": 0.11,
+    "maxdd": 0.0677,
     "dead": false,
     "trades": 1,
-    "closed": 0,
+    "closed": 1,
     "wins": 0,
-    "avg_trade": 0.0,
+    "avg_trade": -0.0486,
     "cortos": 0,
     "eq": [
      99.9,
@@ -154683,7 +154812,8 @@
      100.98,
      101.41,
      99.33,
-     98.01
+     96.01,
+     95.75
     ],
     "last_trades": [
      {
@@ -154692,6 +154822,13 @@
       "precio": 0.74,
       "importe": 100.99,
       "resultado": null
+     },
+     {
+      "fecha": "2026-12-22T02:00",
+      "tipo": "venta",
+      "precio": 0.7,
+      "importe": 95.84,
+      "resultado": -4.89
      }
     ],
     "posicion": 0.0
@@ -154765,9 +154902,9 @@
    "firma2026": "f623bf5cf6aa",
    "exam2_nota": "en 2026 llegó a caer un 29 % (máximo 25 %); en 2026 ganó de media un 0,3 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 100.88,
-    "ret": 0.0088,
+    "days": 10,
+    "final": 100.63,
+    "ret": 0.0063,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -154785,7 +154922,8 @@
      100.98,
      100.99,
      100.88,
-     100.88
+     100.63,
+     100.63
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -154871,9 +155009,9 @@
    "firma2026": "27b11e44d585",
    "exam2_nota": "en 2026 perdió un 6,5 % (mínimo +0 %); en 2026 ganó de media un -0,5 % por operación (mínimo 0,5 %)",
    "paper": {
-    "days": 9,
-    "final": 100.88,
-    "ret": 0.0088,
+    "days": 10,
+    "final": 100.63,
+    "ret": 0.0063,
     "fees": 0.0,
     "maxdd": 0.0057,
     "dead": false,
@@ -154891,7 +155029,8 @@
      100.98,
      100.99,
      100.88,
-     100.88
+     100.63,
+     100.63
     ],
     "last_trades": [],
     "posicion": 0.0
@@ -154966,16 +155105,16 @@
    "firma2026": "5b9e9102607f",
    "exam2_nota": "",
    "paper": {
-    "days": 9,
-    "final": 101.12,
-    "ret": 0.0112,
-    "fees": 0.05,
-    "maxdd": 0.0437,
+    "days": 10,
+    "final": 98.11,
+    "ret": -0.0189,
+    "fees": 0.14,
+    "maxdd": 0.0739,
     "dead": false,
     "trades": 1,
-    "closed": 0,
+    "closed": 1,
     "wins": 0,
-    "avg_trade": 0.0,
+    "avg_trade": -0.025,
     "cortos": 0,
     "eq": [
      99.9,
@@ -154986,7 +155125,8 @@
      100.98,
      103.0,
      101.51,
-     101.12
+     98.77,
+     98.11
     ],
     "last_trades": [
      {
@@ -154995,6 +155135,13 @@
       "precio": 55.36,
       "importe": 100.99,
       "resultado": null
+     },
+     {
+      "fecha": "2026-12-22T02:00",
+      "tipo": "venta",
+      "precio": 53.85,
+      "importe": 98.24,
+      "resultado": -2.52
      }
     ],
     "posicion": 0.0
@@ -169724,6 +169871,1850 @@
     "examen": 0.0
    },
    "motivo": "No aprobó: ganó -0,4 % (mínimo +10 %); solo 3 operaciones (mínimo 8)."
+  },
+  {
+   "id": "71fbeaf439",
+   "name": "Enzo 13",
+   "born": "2026-12-22",
+   "tf": "1d",
+   "tf_label": "velas diarias",
+   "activo": "ETH-EUR",
+   "personalidad": "atrevido",
+   "status": "suspendido",
+   "ideas_internet": [
+    "ETH 4 h en corto: cada rebote se frena bajo la resistencia en tendencia bajista (idea de TradingView, corto, aproximado)",
+    "ETH 1 h en corto: barrido del rango asiático y pérdida del mínimo en la apertura de Londres (idea de TradingView, corto, aproximado)",
+    "ETH diario en corto: tendencia bajista eficiente bajo la media de 200 con RSI entre 30 y 45, sin vender en sobreventa (Jose Antonio Lanz, Decrypt, corto)",
+    "ETH 4 h en corto: medias de 50 y 200 cruzadas a la baja y rotura de triángulo descendente con volumen (RajaSaien, corto, aproximado)",
+    "ETH y SOL 1 h: ruptura del máximo de 20 velas con volumen por encima de la media y salida en el mínimo de 10 (Aurora, marchantdev)"
+   ],
+   "padres": [],
+   "estudio": {
+    "probadas": 111,
+    "familia": "voltgt",
+    "label": "Tendencia con control de riesgo",
+    "desc": "volatilidad objetivo 60 % anual; solo opera si la volatilidad reciente está por debajo del 80 % anual",
+    "entreno": {
+     "final": 835.25,
+     "ret": 7.3525,
+     "fees": 9.31,
+     "maxdd": 0.238,
+     "dead": false,
+     "trades": 37,
+     "closed": 19,
+     "wins": 12,
+     "avg_trade": 0.1402,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 102.15,
+     "ret": 0.0215,
+     "fees": 0.67,
+     "maxdd": 0.3183,
+     "dead": false,
+     "trades": 9,
+     "closed": 7,
+     "wins": 1,
+     "avg_trade": -0.0351,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si el precio está sobre su media de 200 días y la media de 5 días está por encima de la de 100 días. Sale si la media de 5 días está por debajo de la de 100 días o cae más de un 10 % en 60 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Ajusta la posición a la volatilidad.",
+    "entreno": {
+     "final": 1279.16,
+     "ret": 11.7916,
+     "fees": 4.31,
+     "maxdd": 0.3757,
+     "dead": false,
+     "trades": 40,
+     "closed": 10,
+     "wins": 10,
+     "avg_trade": 0.3951,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 79.52,
+     "ret": -0.2048,
+     "fees": 0.21,
+     "maxdd": 0.584,
+     "dead": false,
+     "trades": 29,
+     "closed": 0,
+     "wins": 0,
+     "avg_trade": 0.0,
+     "cortos": 0
+    },
+    "generaciones": [
+     10.2222,
+     10.9522,
+     11.1501,
+     11.1501,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373,
+     11.2373
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": false,
+   "usa_cortos": false,
+   "genome": {
+    "family": "voltgt",
+    "filter": "calma",
+    "stop": 0,
+    "sizing": "completo"
+   },
+   "params": {
+    "target": 0.6
+   },
+   "regla": {
+    "entry": [
+     [
+      "sobre_media",
+      200
+     ],
+     [
+      "cruce_alcista",
+      5,
+      100
+     ]
+    ],
+    "exit": [
+     [
+      "cruce_bajista",
+      5,
+      100
+     ],
+     [
+      "impulso_baja",
+      60,
+      0.1
+     ]
+    ],
+    "stop": 0,
+    "tp": 0,
+    "hold": 0,
+    "sizing": "riesgo",
+    "trail": 0,
+    "frac": 1.0,
+    "be": 0,
+    "stall": 0,
+    "pyr": 0,
+    "shrink": false,
+    "min_net": 0.01,
+    "escalera": 0
+   },
+   "firma": "68d7530b2711",
+   "label": "Estrategia propia",
+   "desc": "Entra si el precio está sobre su media de 200 días y la media de 5 días está por encima de la de 100 días. Sale si la media de 5 días está por debajo de la de 100 días o cae más de un 10 % en 60 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Ajusta la posición a la volatilidad.",
+   "exam": {
+    "final": 122.97,
+    "ret": 0.2297,
+    "fees": 0.87,
+    "maxdd": 0.5196,
+    "dead": false,
+    "trades": 45,
+    "closed": 2,
+    "wins": 2,
+    "avg_trade": 0.3426,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 0.45,
+    "examen": 0.19
+   },
+   "motivo": "No aprobó: llegó a caer un 52 % (máximo 40 %)."
+  },
+  {
+   "id": "6f10baa465",
+   "name": "Flor 13",
+   "born": "2026-12-22",
+   "tf": "1d",
+   "tf_label": "velas diarias",
+   "activo": "BTC-EUR",
+   "personalidad": "prudente",
+   "status": "suspendido",
+   "ideas_internet": [
+    "BTC 1 h: ruptura del cierre de ayer más 0,8 ATR de 2 días, cierre en el día (The Cryptonomist, ATR en Bitcoin)",
+    "BTC diario: cruza la media de 200 y se mantiene unas 13 semanas, sin vender en el primer retroceso (Coinpaprika, backtest de la media de 200)",
+    "BTC diario: comprar bajo la media de 200 tras caer un 10 % y mantener un mes (Coinpaprika, división encima/debajo desde 2019)",
+    "BTC 4 h: comprar el viernes y mantener hasta el inicio de semana (NYDIG, The Temporalities of Bitcoin Returns)",
+    "BTC diario: corto cuando la euforia se gira muy por encima de la media de 2 años (Bitcoin Investor Tool, LookIntoBitcoin, corto, aproximado)"
+   ],
+   "padres": [],
+   "estudio": {
+    "probadas": 117,
+    "familia": "macd",
+    "label": "MACD",
+    "desc": "MACD 8/21/5 con filtro de media 200; ajusta la posición a la volatilidad (objetivo 50 % anual)",
+    "entreno": {
+     "final": 275.01,
+     "ret": 1.7501,
+     "fees": 8.93,
+     "maxdd": 0.3095,
+     "dead": false,
+     "trades": 69,
+     "closed": 52,
+     "wins": 17,
+     "avg_trade": 0.0245,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 164.32,
+     "ret": 0.6432,
+     "fees": 2.33,
+     "maxdd": 0.1245,
+     "dead": false,
+     "trades": 19,
+     "closed": 17,
+     "wins": 6,
+     "avg_trade": 0.0301,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si el MACD gira al alza y rompe el máximo de 5 días con 1,5 veces el volumen normal. Sale si el precio sube 1,5 desviaciones sobre su media de 10 días o la media de 50 días está por debajo de la de 100 días o salta un stop dinámico a 4 ATR o el precio cae un 3 % desde el máximo alcanzado (stop que sube con el precio) o llega al precio que preveía Kronos. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada. Escalera: empieza con stop a −2 % y objetivo a +4 %; cada vez que el precio sube un 2 %, stop y objetivo suben otro 2 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado), Ajusta la posición a la volatilidad.",
+    "entreno": {
+     "final": 178.77,
+     "ret": 0.7877,
+     "fees": 5.18,
+     "maxdd": 0.1452,
+     "dead": false,
+     "trades": 41,
+     "closed": 38,
+     "wins": 22,
+     "avg_trade": 0.0152,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 119.85,
+     "ret": 0.1985,
+     "fees": 2.23,
+     "maxdd": 0.1772,
+     "dead": false,
+     "trades": 21,
+     "closed": 19,
+     "wins": 10,
+     "avg_trade": 0.0086,
+     "cortos": 0
+    },
+    "generaciones": [
+     0.361,
+     0.3447,
+     0.3447,
+     0.516,
+     0.516,
+     0.516,
+     0.6205,
+     0.6205,
+     0.6205,
+     0.6841,
+     0.6841,
+     0.6841,
+     0.7587,
+     0.7587,
+     0.921
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": false,
+   "usa_cortos": false,
+   "genome": {
+    "family": "macd",
+    "filter": "ninguno",
+    "stop": 0,
+    "sizing": "riesgo"
+   },
+   "params": {
+    "f": 8,
+    "s": 21,
+    "sig": 5,
+    "filtro": true
+   },
+   "regla": {
+    "entry": [
+     [
+      "macd_pos"
+     ],
+     [
+      "ruptura_volumen",
+      5,
+      1.5
+     ]
+    ],
+    "exit": [
+     [
+      "z_alto",
+      10,
+      1.5
+     ],
+     [
+      "cruce_bajista",
+      50,
+      100
+     ]
+    ],
+    "stop": 4,
+    "tp": "kronos",
+    "hold": 0,
+    "sizing": "riesgo",
+    "trail": 0.03,
+    "frac": 1.0,
+    "be": 0.02,
+    "stall": 0,
+    "pyr": 0,
+    "shrink": false,
+    "min_net": 0.015,
+    "escalera": 0.02
+   },
+   "firma": "d86cff0ff866",
+   "label": "Estrategia propia",
+   "desc": "Entra si el MACD gira al alza y rompe el máximo de 5 días con 1,5 veces el volumen normal. Sale si el precio sube 1,5 desviaciones sobre su media de 10 días o la media de 50 días está por debajo de la de 100 días o salta un stop dinámico a 4 ATR o el precio cae un 3 % desde el máximo alcanzado (stop que sube con el precio) o llega al precio que preveía Kronos. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada. Escalera: empieza con stop a −2 % y objetivo a +4 %; cada vez que el precio sube un 2 %, stop y objetivo suben otro 2 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado), Ajusta la posición a la volatilidad.",
+   "exam": {
+    "final": 94.53,
+    "ret": -0.0547,
+    "fees": 2.28,
+    "maxdd": 0.1988,
+    "dead": false,
+    "trades": 22,
+    "closed": 21,
+    "wins": 12,
+    "avg_trade": 0.0012,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 1.29,
+    "examen": 0.08
+   },
+   "motivo": "No aprobó: ganó -5,5 % (mínimo +10 %); de media gana un 0,1 % por operación tras comisiones (mínimo 1 %)."
+  },
+  {
+   "id": "da39f147ea",
+   "name": "Gonzalo 13",
+   "born": "2026-12-22",
+   "tf": "4h",
+   "tf_label": "velas de 4 horas",
+   "activo": "SOL-EUR",
+   "personalidad": "prudente",
+   "status": "suspendido",
+   "entreno_con": "ETH-EUR",
+   "ideas_internet": [
+    "SOL en 4 h: ruptura del canal de Keltner sin stop fijo, fuera cuando gira la tendencia (AlgoLab, aproximado)",
+    "SOL 1 h: rebote de contratendencia tras caer un 15 % en 10 días cuando el MACD horario gira al alza y cierra sobre el pivote (Cryptonomist, 16/12/2026)",
+    "SOL diario: compra en la zona de liquidez tras caer un 20 % bajo las EMAs de 50 y 100, cuando rebota en el soporte (Quant_Trading_Pro)",
+    "SOL diario: rompe un rango de meses y vuelve a probar el antiguo techo como soporte (Brave New Coin: Ella, CryptoJack y Mayne)",
+    "SOL 4 h en corto: rechazo en la zona de EMAs bajo la de 100 con objetivo amplio (SwallowAcademy, corto, aproximado)"
+   ],
+   "padres": [
+    "Diego",
+    "Marcos 3"
+   ],
+   "estudio": {
+    "probadas": 111,
+    "familia": "sma",
+    "label": "Cruce de medias móviles",
+    "desc": "media 10 / 50 velas; solo opera por encima de la media de 200 velas",
+    "entreno": {
+     "final": 3665.86,
+     "ret": 35.6586,
+     "fees": 127.44,
+     "maxdd": 0.3103,
+     "dead": false,
+     "trades": 94,
+     "closed": 94,
+     "wins": 39,
+     "avg_trade": 0.0483,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 202.71,
+     "ret": 1.0271,
+     "fees": 5.5,
+     "maxdd": 0.6483,
+     "dead": false,
+     "trades": 60,
+     "closed": 60,
+     "wins": 12,
+     "avg_trade": 0.0262,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si el MACD gira al alza y la EMA de 5 velas está por encima del VWAP del día. Sale si la media de 50 velas está por debajo de la de 100 velas o completa un doble techo (M) en las últimas 10 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Ajusta la posición a la volatilidad.",
+    "entreno": {
+     "final": 147.43,
+     "ret": 0.4743,
+     "fees": 0.96,
+     "maxdd": 0.1147,
+     "dead": false,
+     "trades": 17,
+     "closed": 15,
+     "wins": 15,
+     "avg_trade": 0.0269,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 102.6,
+     "ret": 0.026,
+     "fees": 0.19,
+     "maxdd": 0.7405,
+     "dead": false,
+     "trades": 48,
+     "closed": 0,
+     "wins": 0,
+     "avg_trade": 0.0,
+     "cortos": 0
+    },
+    "generaciones": [
+     0.1648,
+     0.1648,
+     0.1887,
+     0.2313,
+     0.3202,
+     0.3289,
+     0.3796,
+     0.3796,
+     0.3796,
+     0.3934,
+     0.3934,
+     0.3934,
+     0.3934,
+     0.423,
+     0.4743
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": true,
+   "usa_cortos": false,
+   "genome": {
+    "family": "sma",
+    "filter": "tendencia",
+    "stop": 0,
+    "sizing": "completo"
+   },
+   "params": {
+    "fast": 10,
+    "slow": 50
+   },
+   "regla": {
+    "entry": [
+     [
+      "macd_pos"
+     ],
+     [
+      "ema_sobre_vwap",
+      5
+     ]
+    ],
+    "exit": [
+     [
+      "cruce_bajista",
+      50,
+      100
+     ],
+     [
+      "doble_techo",
+      60,
+      0.05
+     ]
+    ],
+    "stop": 0,
+    "tp": 0,
+    "hold": 0,
+    "sizing": "riesgo",
+    "trail": 0,
+    "frac": 1.0,
+    "be": 0,
+    "stall": 0,
+    "pyr": 0,
+    "shrink": false,
+    "min_net": 0.015,
+    "escalera": 0
+   },
+   "firma": "967436f6941f",
+   "label": "Estrategia propia",
+   "desc": "Entra si el MACD gira al alza y la EMA de 5 velas está por encima del VWAP del día. Sale si la media de 50 velas está por debajo de la de 100 velas o completa un doble techo (M) en las últimas 10 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Ajusta la posición a la volatilidad.",
+   "exam": {
+    "final": 133.9,
+    "ret": 0.339,
+    "fees": 1.13,
+    "maxdd": 0.3925,
+    "dead": false,
+    "trades": 46,
+    "closed": 6,
+    "wins": 5,
+    "avg_trade": 0.1214,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 0.17,
+    "examen": 0.18
+   },
+   "motivo": "Es hijo de Diego pero no lo mejora: en las pruebas ganó +33,9 % y su padre +50,9 %. Solo se quedan los hijos que superan a sus padres.",
+   "exam2": {
+    "final": 97.65,
+    "ret": -0.0235,
+    "fees": 0.13,
+    "maxdd": 0.5371,
+    "dead": false,
+    "trades": 18,
+    "closed": 0,
+    "wins": 0,
+    "avg_trade": 0.0,
+    "cortos": 0
+   },
+   "firma2026": "10696dd6ded7",
+   "exam2_nota": "en 2026 perdió un 2,3 % (mínimo +0 %); en 2026 llegó a caer un 54 % (máximo 25 %)"
+  },
+  {
+   "id": "f4a8af5e5e",
+   "name": "Iris 13",
+   "born": "2026-12-22",
+   "tf": "1h",
+   "tf_label": "velas de 1 hora",
+   "activo": "BTC-EUR",
+   "personalidad": "atrevido",
+   "status": "cola",
+   "ideas_internet": [
+    "BTC diario: comprar bajo la media de 200 tras caer un 10 % y mantener un mes (Coinpaprika, división encima/debajo desde 2019)",
+    "BTC 1 h: ruptura del cierre de ayer más 0,8 ATR de 2 días, cierre en el día (The Cryptonomist, ATR en Bitcoin)",
+    "BTC 4 h: comprar el viernes y mantener hasta el inicio de semana (NYDIG, The Temporalities of Bitcoin Returns)",
+    "BTC diario: cruza la media de 200 y se mantiene unas 13 semanas, sin vender en el primer retroceso (Coinpaprika, backtest de la media de 200)",
+    "Cambio de carácter bajista (CHoCH, Smart Money Concepts, corto)"
+   ],
+   "padres": [],
+   "estudio": {
+    "probadas": 111,
+    "familia": "sma",
+    "label": "Cruce de medias móviles",
+    "desc": "media 10 / 200 velas",
+    "entreno": {
+     "final": 1041.83,
+     "ret": 9.4183,
+     "fees": 99.36,
+     "maxdd": 0.4163,
+     "dead": false,
+     "trades": 184,
+     "closed": 184,
+     "wins": 50,
+     "avg_trade": 0.0174,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 78.76,
+     "ret": -0.2124,
+     "fees": 8.91,
+     "maxdd": 0.5541,
+     "dead": false,
+     "trades": 113,
+     "closed": 113,
+     "wins": 25,
+     "avg_trade": -0.0009,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si completa un hombro-cabeza-hombro invertido en las últimas 30 velas. Sale si completa un hombro-cabeza-hombro en las últimas 30 velas. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: empieza con media posición y la completa si gana un 2 %. Usa el 40 % del fondo en cada operación. Ajusta la posición a la volatilidad.",
+    "entreno": {
+     "final": 210.13,
+     "ret": 1.1013,
+     "fees": 0.23,
+     "maxdd": 0.1683,
+     "dead": false,
+     "trades": 19,
+     "closed": 2,
+     "wins": 2,
+     "avg_trade": 0.4559,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 106.78,
+     "ret": 0.0678,
+     "fees": 0.04,
+     "maxdd": 0.2558,
+     "dead": false,
+     "trades": 8,
+     "closed": 0,
+     "wins": 0,
+     "avg_trade": 0.0,
+     "cortos": 0
+    },
+    "generaciones": [
+     2.1224,
+     0.6261,
+     0.6261,
+     0.9176,
+     0.9176,
+     0.9485,
+     0.6806,
+     0.6806,
+     0.7364,
+     1.1013,
+     1.1013,
+     1.1013,
+     1.1013,
+     1.1013,
+     1.1013
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": false,
+   "usa_cortos": false,
+   "genome": {
+    "family": "sma",
+    "filter": "ninguno",
+    "stop": 0,
+    "sizing": "completo"
+   },
+   "params": {
+    "fast": 10,
+    "slow": 200
+   },
+   "regla": {
+    "entry": [
+     [
+      "hch_invertido",
+      30,
+      0.02
+     ]
+    ],
+    "exit": [
+     [
+      "hch",
+      30,
+      0.05
+     ]
+    ],
+    "stop": 0,
+    "tp": 0,
+    "hold": 0,
+    "sizing": "riesgo",
+    "trail": 0,
+    "frac": 0.4,
+    "be": 0,
+    "stall": 0,
+    "pyr": 0.02,
+    "shrink": false,
+    "min_net": 0.01,
+    "escalera": 0
+   },
+   "firma": "0abce210cbcd",
+   "label": "Estrategia propia",
+   "desc": "Entra si completa un hombro-cabeza-hombro invertido en las últimas 30 velas. Sale si completa un hombro-cabeza-hombro en las últimas 30 velas. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: empieza con media posición y la completa si gana un 2 %. Usa el 40 % del fondo en cada operación. Ajusta la posición a la volatilidad.",
+   "exam": {
+    "final": 132.41,
+    "ret": 0.3241,
+    "fees": 0.1,
+    "maxdd": 0.2001,
+    "dead": false,
+    "trades": 9,
+    "closed": 0,
+    "wins": 0,
+    "avg_trade": 0.0,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": -0.08,
+    "examen": -0.21
+   },
+   "motivo": "Aprobó el examen de 2024–25 con +32,4 %. Puede entrar en equipos; la prueba de 2026 se hace en equipo (solo, en 2026 hizo +3,3 %).",
+   "exam2": {
+    "final": 103.29,
+    "ret": 0.0329,
+    "fees": 0.04,
+    "maxdd": 0.1634,
+    "dead": false,
+    "trades": 2,
+    "closed": 0,
+    "wins": 0,
+    "avg_trade": 0.0,
+    "cortos": 0
+   },
+   "firma2026": "7ff01fa7eaac",
+   "exam2_nota": ""
+  },
+  {
+   "id": "f73f467539",
+   "name": "Javi 13",
+   "born": "2026-12-22",
+   "tf": "1h",
+   "tf_label": "velas de 1 hora",
+   "activo": "XRP-EUR",
+   "personalidad": "equilibrado",
+   "status": "suspendido",
+   "ideas_internet": [
+    "XRP 4 h: retroceso en tendencia y vela fuerte de vuelta sobre la EMA de 50 (Amitrading, aproximado)",
+    "XRP en corto: pérdida de la directriz alcista y retesteo fallido (ScramblerG, corto, aproximado)",
+    "XRP en corto: compresión bajo la media de 200 y cierre por debajo del soporte (tomas_jntx, corto, aproximado)",
+    "XRP en corto: rompe por abajo un triángulo descendente con el flujo de dinero negativo (Ananda Banerjee, BeInCrypto, corto)",
+    "XRP: media de 21 sobre la de 100 con precio sobre la EMA 9, RSI en zona alcista y MACD positivo (CryptoPaily, aproximado)"
+   ],
+   "padres": [],
+   "estilo": "diario",
+   "eleccion": "diario",
+   "regla": {
+    "regimen": {
+     "ma": 100,
+     "er": 3,
+     "x": 0.3
+    },
+    "alcista": {
+     "entry": [
+      [
+       "bandera",
+       120,
+       0.05
+      ],
+      [
+       "cruce_alcista",
+       200,
+       4800
+      ]
+     ],
+     "exit": [
+      [
+       "hch",
+       60,
+       0.02
+      ]
+     ],
+     "stop": 2,
+     "tp": 0.015,
+     "trail": 0,
+     "hold": 2,
+     "sizing": "completo",
+     "frac": 1.0,
+     "be": 0.03,
+     "stall": 3,
+     "pyr": 0,
+     "shrink": true,
+     "min_net": 0.01
+    },
+    "lateral": {
+     "escalera": 0,
+     "entry": [
+      [
+       "z_bajo",
+       20,
+       2.5
+      ]
+     ],
+     "exit": [
+      [
+       "ema_bajo_vwap",
+       21
+      ]
+     ],
+     "stop": 3,
+     "tp": 0.015,
+     "trail": 0.01,
+     "hold": 5,
+     "sizing": "riesgo",
+     "frac": 0.5,
+     "be": 0,
+     "stall": 0,
+     "pyr": 0,
+     "shrink": true,
+     "min_net": 0.01,
+     "lado": "largo"
+    },
+    "bajista": {
+     "escalera": 0,
+     "entry": [
+      [
+       "vol_baja",
+       20,
+       0.9
+      ]
+     ],
+     "exit": [
+      [
+       "pierde_soporte",
+       60,
+       0.02
+      ],
+      [
+       "delta_venta",
+       20,
+       0.05
+      ]
+     ],
+     "stop": 0,
+     "tp": 0.01,
+     "trail": 0.015,
+     "hold": 1,
+     "sizing": "riesgo",
+     "frac": 1.0,
+     "be": 0.02,
+     "stall": 1,
+     "pyr": 0,
+     "shrink": false,
+     "min_net": 0.007,
+     "lado": "corto"
+    }
+   },
+   "firma": "51784d045584",
+   "label": "Operador diario",
+   "usa_cortos": true,
+   "desc": "Detecta el mercado con la media de 100 días y la tendencia de los últimos 3 días. En mercado alcista: entra si completa una bandera alcista (patrón N) tras subir más de un 5 % y la media de 200 velas está por encima de la de 200 días. Sale si completa un hombro-cabeza-hombro en las últimas 60 velas o salta un stop dinámico a 2 ATR o gana un 2 % o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 3 % sube el stop al precio de entrada; si en 3 días no avanza, acerca el stop a un 1,5 %. En mercado lateral: entra si el precio cae 2,5 desviaciones bajo su media de 20 velas. Sale si la EMA de 21 velas está por debajo del VWAP del día o salta un stop dinámico a 3 ATR o el precio cae un 1 % desde el máximo alcanzado (stop que sube con el precio) o gana un 2 % o pasan 5 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: cuanto más gana, más ajusta el stop. Usa el 50 % del fondo en cada operación. Ajusta la posición a la volatilidad. En mercado bajista: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si la volatilidad de 20 velas está por debajo del 90 %. Sale si pierde un soporte de las últimas 60 velas o dominan las ventas agresivas durante 20 velas (delta de menos del -5 %) o el precio cae un 2 % desde el máximo alcanzado (stop que sube con el precio) o gana un 1 % o pasan 1 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 0,7 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada; si en 1 día no avanza, acerca el stop a un 1,5 %. Ajusta la posición a la volatilidad.",
+   "invento": {
+    "desc": "Detecta el mercado con la media de 100 días y la tendencia de los últimos 3 días. En mercado alcista: entra si completa una bandera alcista (patrón N) tras subir más de un 5 % y la media de 200 velas está por encima de la de 200 días. Sale si completa un hombro-cabeza-hombro en las últimas 60 velas o salta un stop dinámico a 2 ATR o gana un 2 % o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 3 % sube el stop al precio de entrada; si en 3 días no avanza, acerca el stop a un 1,5 %. En mercado lateral: entra si el precio cae 2,5 desviaciones bajo su media de 20 velas. Sale si la EMA de 21 velas está por debajo del VWAP del día o salta un stop dinámico a 3 ATR o el precio cae un 1 % desde el máximo alcanzado (stop que sube con el precio) o gana un 2 % o pasan 5 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: cuanto más gana, más ajusta el stop. Usa el 50 % del fondo en cada operación. Ajusta la posición a la volatilidad. En mercado bajista: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si la volatilidad de 20 velas está por debajo del 90 %. Sale si pierde un soporte de las últimas 60 velas o dominan las ventas agresivas durante 20 velas (delta de menos del -5 %) o el precio cae un 2 % desde el máximo alcanzado (stop que sube con el precio) o gana un 1 % o pasan 1 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 0,7 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada; si en 1 día no avanza, acerca el stop a un 1,5 %. Ajusta la posición a la volatilidad.",
+    "entreno": {
+     "final": 152.84,
+     "ret": 0.5284,
+     "fees": 20.67,
+     "maxdd": 0.1925,
+     "dead": false,
+     "trades": 487,
+     "closed": 476,
+     "wins": 229,
+     "avg_trade": 0.0008,
+     "cortos": 39
+    },
+    "validacion": {
+     "final": 77.17,
+     "ret": -0.2283,
+     "fees": 10.4,
+     "maxdd": 0.281,
+     "dead": false,
+     "trades": 247,
+     "closed": 243,
+     "wins": 94,
+     "avg_trade": -0.0012,
+     "cortos": 33
+    },
+    "generaciones": [
+     -0.1497,
+     0.3269,
+     -0.0876,
+     -0.0895,
+     -0.0577,
+     0.4414,
+     0.3122,
+     0.4835,
+     0.453,
+     0.453,
+     0.4837,
+     0.4849,
+     0.4595,
+     0.4608,
+     0.4608
+    ],
+    "semanas_entreno": {
+     "semanas": 209,
+     "sem_pos": 0.5215311004784688,
+     "sem_objetivo": 0.22488038277511962,
+     "sem_neg": 0.4354066985645933,
+     "media_sem": 0.0022261824638945766,
+     "peor_sem": -0.047341808789685746,
+     "ops_sem": 2.3301435406698565,
+     "dias_sem": 2.138755980861244
+    },
+    "semanas_validacion": {
+     "semanas": 105,
+     "sem_pos": 0.47619047619047616,
+     "sem_objetivo": 0.17142857142857143,
+     "sem_neg": 0.5142857142857142,
+     "media_sem": -0.002315909973183532,
+     "peor_sem": -0.055588363666998375,
+     "ops_sem": 2.3523809523809525,
+     "dias_sem": 2.1523809523809523
+    }
+   },
+   "suerte": {
+    "variantes": 6,
+    "siguen_ganando": 0
+   },
+   "exam": {
+    "final": 103.87,
+    "ret": 0.0387,
+    "fees": 13.81,
+    "maxdd": 0.2653,
+    "dead": false,
+    "trades": 265,
+    "closed": 261,
+    "wins": 110,
+    "avg_trade": 0.0005,
+    "cortos": 30
+   },
+   "exam_semanas": {
+    "semanas": 105,
+    "sem_pos": 0.4666666666666667,
+    "sem_objetivo": 0.17142857142857143,
+    "sem_neg": 0.5142857142857142,
+    "media_sem": 0.0006260727338840887,
+    "peor_sem": -0.044621401676512185,
+    "ops_sem": 2.5238095238095237,
+    "dias_sem": 2.2095238095238097
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": -0.78,
+    "examen": 2.66
+   },
+   "motivo": "No aprobó: puede ser suerte: con pequeños cambios solo 0 de 6 versiones siguen ganando en 2022–23; en 2022–23 perdió un 22,8 % (mínimo +0 %); en 2022–23 de media gana un -0,12 % por operación tras comisiones (mínimo 0 %); solo acabó en positivo el 47 % de las semanas (mínimo 55 %); llegó a caer un 27 % (máximo 20 %); de media gana un 0,05 % por operación tras comisiones (mínimo 0,2 %)."
+  },
+  {
+   "id": "c150f8a364",
+   "name": "Leire 13",
+   "born": "2026-12-22",
+   "tf": "4h",
+   "tf_label": "velas de 4 horas",
+   "activo": "BTC-EUR",
+   "personalidad": "atrevido",
+   "status": "suspendido",
+   "ideas_internet": [
+    "1 h: ruptura de tipo Camarilla H4 (máximo del día con subida fuerte y volumen) con objetivo amplio (Camarilla, aproximado)",
+    "Ruptura de rango con riesgo 1:2",
+    "BTC y ETH en corto: RSI(3) sobre 77 tras dos cierres al alza, objetivo del 3 % y 2 días (Bensdorp, Short RSI Thrust)",
+    "BTC diario: cruza la media de 200 y se mantiene unas 13 semanas, sin vender en el primer retroceso (Coinpaprika, backtest de la media de 200)",
+    "BTC 4 h: retest de la ruptura con volumen sobre la EMA de 50, máximo 14 días (TradeAlgo)"
+   ],
+   "padres": [
+    "Diego",
+    "Marcos 3"
+   ],
+   "estudio": {
+    "probadas": 117,
+    "familia": "sma",
+    "label": "Cruce de medias móviles",
+    "desc": "media 10 / 100 velas; stop dinámico a 2,5 ATR",
+    "entreno": {
+     "final": 1035.06,
+     "ret": 9.3506,
+     "fees": 33.3,
+     "maxdd": 0.2981,
+     "dead": false,
+     "trades": 69,
+     "closed": 69,
+     "wins": 29,
+     "avg_trade": 0.0416,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 190.7,
+     "ret": 0.907,
+     "fees": 5.45,
+     "maxdd": 0.1711,
+     "dead": false,
+     "trades": 38,
+     "closed": 38,
+     "wins": 17,
+     "avg_trade": 0.0196,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si la media de 20 velas está por encima de la de 200 velas y sube más de un 5 % en 20 velas y rebota en un soporte de las últimas 100 velas. Sale si cae más de un 5 % en 30 días o cae más de un 10 % en 10 días o salta un stop dinámico a 4 ATR o gana un 20 %. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre).",
+    "entreno": {
+     "final": 2446.56,
+     "ret": 23.4656,
+     "fees": 41.67,
+     "maxdd": 0.1985,
+     "dead": false,
+     "trades": 50,
+     "closed": 50,
+     "wins": 33,
+     "avg_trade": 0.0705,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 122.74,
+     "ret": 0.2274,
+     "fees": 2.11,
+     "maxdd": 0.309,
+     "dead": false,
+     "trades": 18,
+     "closed": 18,
+     "wins": 6,
+     "avg_trade": 0.0141,
+     "cortos": 0
+    },
+    "generaciones": [
+     12.5671,
+     13.0905,
+     13.0905,
+     20.8755,
+     20.8755,
+     21.8799,
+     21.8799,
+     21.8799,
+     21.8799,
+     21.8799,
+     24.0227,
+     24.0227,
+     24.0227,
+     23.4656,
+     23.4656
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": true,
+   "usa_cortos": false,
+   "genome": {
+    "family": "sma",
+    "filter": "ninguno",
+    "stop": 2.5,
+    "sizing": "completo"
+   },
+   "params": {
+    "fast": 10,
+    "slow": 100
+   },
+   "regla": {
+    "entry": [
+     [
+      "cruce_alcista",
+      20,
+      200
+     ],
+     [
+      "impulso_sube",
+      20,
+      0.05
+     ],
+     [
+      "rebote_soporte",
+      100,
+      0.05
+     ]
+    ],
+    "exit": [
+     [
+      "impulso_baja",
+      180,
+      0.05
+     ],
+     [
+      "impulso_baja",
+      60,
+      0.1
+     ]
+    ],
+    "stop": 4,
+    "tp": 0.2,
+    "hold": 0,
+    "sizing": "completo",
+    "trail": 0,
+    "frac": 1.0,
+    "be": 0,
+    "stall": 0,
+    "pyr": 0,
+    "shrink": false,
+    "min_net": 0.01,
+    "escalera": 0
+   },
+   "firma": "fe9fa3223dc8",
+   "label": "Estrategia propia",
+   "desc": "Entra si la media de 20 velas está por encima de la de 200 velas y sube más de un 5 % en 20 velas y rebota en un soporte de las últimas 100 velas. Sale si cae más de un 5 % en 30 días o cae más de un 10 % en 10 días o salta un stop dinámico a 4 ATR o gana un 20 %. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre).",
+   "exam": {
+    "final": 103.6,
+    "ret": 0.036,
+    "fees": 2.55,
+    "maxdd": 0.3653,
+    "dead": false,
+    "trades": 21,
+    "closed": 21,
+    "wins": 8,
+    "avg_trade": 0.008,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 0.84,
+    "examen": -0.23
+   },
+   "motivo": "No aprobó: ganó +3,6 % (mínimo +10 %); de media gana un 0,8 % por operación tras comisiones (mínimo 1 %)."
+  },
+  {
+   "id": "dc953832b0",
+   "name": "Marta 13",
+   "born": "2026-12-22",
+   "tf": "4h",
+   "tf_label": "velas de 4 horas",
+   "activo": "SOL-EUR",
+   "personalidad": "prudente",
+   "status": "suspendido",
+   "entreno_con": "ETH-EUR",
+   "ideas_internet": [
+    "ETH y SOL diario: comprar tras el cruce de la muerte 50/200 y aguantar 90 días (24/7 Wall St., historia de los cruces de la muerte)",
+    "SOL diario en corto: rechazo en el techo del canal bajista con stop a coste en el primer objetivo (Rubbz, corto, aproximado)",
+    "SOL diario: rompe la directriz bajista de máximos decrecientes con volumen, bajo la media de 200 (Blockchainreporter vía KuCoin)",
+    "SOL diario en corto: cierre bajo la EMA de 20 tras caer un 12 % desde máximos, todavía sobre la media de 50 (Crypto_Andy_, corto)",
+    "SOL en 4 h: rango lateral, comprar en soporte con RSI bajo 30 y vender con RSI sobre 70 (guía Solana, rango)"
+   ],
+   "padres": [],
+   "estudio": {
+    "probadas": 111,
+    "familia": "sma",
+    "label": "Cruce de medias móviles",
+    "desc": "media 10 / 50 velas; solo opera por encima de la media de 200 velas",
+    "entreno": {
+     "final": 3665.86,
+     "ret": 35.6586,
+     "fees": 127.44,
+     "maxdd": 0.3103,
+     "dead": false,
+     "trades": 94,
+     "closed": 94,
+     "wins": 39,
+     "avg_trade": 0.0483,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 202.71,
+     "ret": 1.0271,
+     "fees": 5.5,
+     "maxdd": 0.6483,
+     "dead": false,
+     "trades": 60,
+     "closed": 60,
+     "wins": 12,
+     "avg_trade": 0.0262,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si la EMA de 13 velas cruza hacia arriba el VWAP del día. Sale si la media de 100 velas está por debajo de la de 50 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada; si en 1 día no avanza, acerca el stop a un 1,5 %.",
+    "entreno": {
+     "final": 618.62,
+     "ret": 5.1862,
+     "fees": 3.2,
+     "maxdd": 0.4083,
+     "dead": false,
+     "trades": 5,
+     "closed": 5,
+     "wins": 5,
+     "avg_trade": 0.8652,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 73.25,
+     "ret": -0.2675,
+     "fees": 2.03,
+     "maxdd": 0.9366,
+     "dead": false,
+     "trades": 23,
+     "closed": 22,
+     "wins": 13,
+     "avg_trade": -0.0132,
+     "cortos": 0
+    },
+    "generaciones": [
+     0.742,
+     4.4629,
+     4.4629,
+     4.4629,
+     4.4629,
+     4.5633,
+     4.2854,
+     4.2854,
+     4.6794,
+     5.1747,
+     5.1747,
+     5.1747,
+     5.1747,
+     5.1862,
+     5.1862
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": true,
+   "usa_cortos": false,
+   "genome": {
+    "family": "sma",
+    "filter": "tendencia",
+    "stop": 0,
+    "sizing": "completo"
+   },
+   "params": {
+    "fast": 10,
+    "slow": 50
+   },
+   "regla": {
+    "entry": [
+     [
+      "ema_cruza_vwap",
+      13
+     ]
+    ],
+    "exit": [
+     [
+      "cruce_bajista",
+      100,
+      300
+     ]
+    ],
+    "stop": 0,
+    "tp": 0,
+    "hold": 0,
+    "sizing": "completo",
+    "trail": 0,
+    "frac": 1.0,
+    "be": 0.02,
+    "stall": 1,
+    "pyr": 0,
+    "shrink": true,
+    "min_net": 0.01,
+    "escalera": 0
+   },
+   "firma": "c1ca6c7527df",
+   "label": "Estrategia propia",
+   "desc": "Entra si la EMA de 13 velas cruza hacia arriba el VWAP del día. Sale si la media de 100 velas está por debajo de la de 50 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada; si en 1 día no avanza, acerca el stop a un 1,5 %.",
+   "exam": {
+    "final": 119.18,
+    "ret": 0.1918,
+    "fees": 12.99,
+    "maxdd": 0.6407,
+    "dead": false,
+    "trades": 91,
+    "closed": 91,
+    "wins": 59,
+    "avg_trade": 0.0043,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 0.17,
+    "examen": 0.48
+   },
+   "motivo": "No aprobó: llegó a caer un 64 % (máximo 40 %); de media gana un 0,4 % por operación tras comisiones (mínimo 1 %)."
+  },
+  {
+   "id": "859df9a399",
+   "name": "Nico 13",
+   "born": "2026-12-22",
+   "tf": "1d",
+   "tf_label": "velas diarias",
+   "activo": "SOL-EUR",
+   "personalidad": "prudente",
+   "status": "suspendido",
+   "entreno_con": "ETH-EUR",
+   "ideas_internet": [
+    "SOL diario en corto: rotura de cuña ascendente con volumen en velas rojas (MoriartyTrading, corto, aproximado)",
+    "SOL diario: aguanta la media de Bollinger y cierra sobre la EMA de 20 bajo la de 50, objetivo en la EMA de 50 (Coin Edition, diciembre de 2026)",
+    "SOL 1 h en corto: bajo las EMAs 20, 50 y 200 horarias con MACD negativo y RSI sin sobreventa, al perder el pivote (Cryptonomist, 10/12/2026, corto)",
+    "SOL: cierre muy por debajo de la banda de volatilidad con RSI extremo, objetivo la media (WoelfTrader)",
+    "SOL: rebote en el soporte del canal alcista con objetivo del 12 % (DeGRAM, aproximado)"
+   ],
+   "padres": [],
+   "estudio": {
+    "probadas": 111,
+    "familia": "voltgt",
+    "label": "Tendencia con control de riesgo",
+    "desc": "volatilidad objetivo 40 % anual; solo opera si la volatilidad reciente está por debajo del 80 % anual",
+    "entreno": {
+     "final": 501.14,
+     "ret": 4.0114,
+     "fees": 4.28,
+     "maxdd": 0.1624,
+     "dead": false,
+     "trades": 38,
+     "closed": 19,
+     "wins": 11,
+     "avg_trade": 0.1004,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 100.62,
+     "ret": 0.0062,
+     "fees": 0.91,
+     "maxdd": 0.3508,
+     "dead": false,
+     "trades": 19,
+     "closed": 13,
+     "wins": 2,
+     "avg_trade": 0.0026,
+     "cortos": 0
+    }
+   },
+   "invento": {
+    "desc": "Entra si sube más de un 2 % en 5 días y sube más de un 2 % en 10 días. Sale si el MACD gira a la baja o salta un stop dinámico a 3 ATR o pasan 3 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 3 % sube el stop al precio de entrada; si en 3 días no avanza, acerca el stop a un 1,5 %.",
+    "entreno": {
+     "final": 319.42,
+     "ret": 2.1942,
+     "fees": 6.5,
+     "maxdd": 0.3856,
+     "dead": false,
+     "trades": 17,
+     "closed": 17,
+     "wins": 10,
+     "avg_trade": 0.0818,
+     "cortos": 0
+    },
+    "validacion": {
+     "final": 287.67,
+     "ret": 1.8767,
+     "fees": 8.12,
+     "maxdd": 0.5235,
+     "dead": false,
+     "trades": 66,
+     "closed": 66,
+     "wins": 34,
+     "avg_trade": 0.0226,
+     "cortos": 0
+    },
+    "generaciones": [
+     0.1891,
+     0.3452,
+     0.3452,
+     0.4297,
+     0.5431,
+     0.579,
+     1.0104,
+     1.0104,
+     1.0104,
+     1.1996,
+     1.1996,
+     1.1996,
+     1.1996,
+     1.1996,
+     2.1942
+    ]
+   },
+   "eleccion": "propia",
+   "cambio_por_copia": true,
+   "usa_cortos": false,
+   "genome": {
+    "family": "voltgt",
+    "filter": "calma",
+    "stop": 0,
+    "sizing": "completo"
+   },
+   "params": {
+    "target": 0.4
+   },
+   "regla": {
+    "entry": [
+     [
+      "impulso_sube",
+      5,
+      0.02
+     ],
+     [
+      "impulso_sube",
+      10,
+      0.02
+     ]
+    ],
+    "exit": [
+     [
+      "macd_neg"
+     ]
+    ],
+    "stop": 3,
+    "tp": 0,
+    "hold": 3,
+    "sizing": "completo",
+    "trail": 0,
+    "frac": 1.0,
+    "be": 0.03,
+    "stall": 3,
+    "pyr": 0,
+    "shrink": true,
+    "min_net": 0.01,
+    "escalera": 0
+   },
+   "firma": "25f1947d4f4a",
+   "label": "Estrategia propia",
+   "desc": "Entra si sube más de un 2 % en 5 días y sube más de un 2 % en 10 días. Sale si el MACD gira a la baja o salta un stop dinámico a 3 ATR o pasan 3 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 3 % sube el stop al precio de entrada; si en 3 días no avanza, acerca el stop a un 1,5 %.",
+   "exam": {
+    "final": 105.98,
+    "ret": 0.0598,
+    "fees": 11.36,
+    "maxdd": 0.4788,
+    "dead": false,
+    "trades": 79,
+    "closed": 79,
+    "wins": 39,
+    "avg_trade": 0.0041,
+    "cortos": 0
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 2.29,
+    "examen": 0.31
+   },
+   "motivo": "No aprobó: ganó +6,0 % (mínimo +10 %); llegó a caer un 48 % (máximo 40 %); de media gana un 0,4 % por operación tras comisiones (mínimo 1 %)."
+  },
+  {
+   "id": "99baa8f323",
+   "name": "Olga 13",
+   "born": "2026-12-22",
+   "tf": "4h",
+   "tf_label": "velas de 4 horas",
+   "activo": "BTC-EUR",
+   "personalidad": "equilibrado",
+   "status": "suspendido",
+   "ideas_internet": [
+    "BTC en 1 h: rebote local cuando la estructura horaria gira al alza bajo la tendencia bajista de 4 h (igorek_ek10, TradingView)",
+    "Seis filtros de tendencia con EMA 63 y salida al perderla (Supertrend TradingConToto, aproximado)",
+    "Cruce del precio sobre la media de 20 con el oscilador sin tendencia (DPO) positivo, objetivo 3 veces el riesgo (Mohamed Abdelmaaboud, MQL5, aproximado)",
+    "Retroceso al VWAP en tendencia alcista (Mudrex)",
+    "Delta acumulado vendedor a favor de la tendencia bajista (CVD, corto)"
+   ],
+   "padres": [],
+   "estilo": "diario",
+   "eleccion": "diario",
+   "regla": {
+    "regimen": {
+     "ma": 50,
+     "er": 7,
+     "x": 0.15
+    },
+    "alcista": {
+     "entry": [
+      [
+       "cruce_alcista",
+       20,
+       50
+      ],
+      [
+       "ema_cruza_vwap",
+       3
+      ]
+     ],
+     "exit": [
+      [
+       "rsi_alto",
+       14,
+       70
+      ]
+     ],
+     "stop": 2,
+     "tp": 0,
+     "trail": 0,
+     "hold": 2,
+     "sizing": "riesgo",
+     "frac": 0.5,
+     "be": 0.01,
+     "stall": 0,
+     "pyr": 0,
+     "shrink": false,
+     "min_net": 0.01
+    },
+    "lateral": {
+     "escalera": 0,
+     "entry": [
+      [
+       "doble_suelo",
+       60,
+       0.02
+      ],
+      [
+       "delta_compra",
+       6,
+       0.1
+      ]
+     ],
+     "exit": [
+      [
+       "llega_vah",
+       0.001
+      ],
+      [
+       "kronos_bajista"
+      ]
+     ],
+     "stop": 3,
+     "tp": 0.05,
+     "trail": 0,
+     "hold": 2,
+     "sizing": "completo",
+     "frac": 1.0,
+     "be": 0.02,
+     "stall": 3,
+     "pyr": 0,
+     "shrink": false,
+     "min_net": 0.015,
+     "lado": "corto"
+    },
+    "bajista": {
+     "escalera": 0,
+     "entry": [
+      [
+       "bajo_media",
+       200
+      ],
+      [
+       "franja_horaria",
+       14,
+       12
+      ]
+     ],
+     "exit": [
+      [
+       "z_alto",
+       20,
+       1.0
+      ]
+     ],
+     "stop": 4,
+     "tp": 0.02,
+     "trail": 0,
+     "hold": 1,
+     "sizing": "riesgo",
+     "frac": 1.0,
+     "be": 0.05,
+     "stall": 0,
+     "pyr": 0,
+     "shrink": true,
+     "min_net": 0.015,
+     "lado": "corto"
+    }
+   },
+   "firma": "9390388c1110",
+   "label": "Operador diario",
+   "usa_cortos": true,
+   "desc": "Detecta el mercado con la media de 50 días y la tendencia de los últimos 7 días. En mercado alcista: entra si la media de 20 velas está por encima de la de 50 velas y la EMA de 3 velas cruza hacia arriba el VWAP del día. Sale si el RSI-14 supera 70 o salta un stop dinámico a 2 ATR o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 1 % sube el stop al precio de entrada. Usa el 50 % del fondo en cada operación. Ajusta la posición a la volatilidad. En mercado lateral: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si completa un doble suelo (W) en las últimas 10 días y dominan las compras agresivas en el último día (delta de más del 10 %). Sale si llega al techo de la zona de valor (VAH) de la sesión anterior o Kronos prevé una bajada o salta un stop dinámico a 3 ATR o gana un 5 % o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada; si en 3 días no avanza, acerca el stop a un 1,5 %. En mercado bajista: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si el precio está bajo su media de 200 velas y es entre las 14:00 y las 2:00 (hora UTC; en España, 1 o 2 horas más). Sale si el precio sube 1 desviaciones sobre su media de 20 velas o salta un stop dinámico a 4 ATR o gana un 2 % o pasan 1 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 5 % sube el stop al precio de entrada. Ajusta la posición a la volatilidad.",
+   "invento": {
+    "desc": "Detecta el mercado con la media de 50 días y la tendencia de los últimos 7 días. En mercado alcista: entra si la media de 20 velas está por encima de la de 50 velas y la EMA de 3 velas cruza hacia arriba el VWAP del día. Sale si el RSI-14 supera 70 o salta un stop dinámico a 2 ATR o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 1 % sube el stop al precio de entrada. Usa el 50 % del fondo en cada operación. Ajusta la posición a la volatilidad. En mercado lateral: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si completa un doble suelo (W) en las últimas 10 días y dominan las compras agresivas en el último día (delta de más del 10 %). Sale si llega al techo de la zona de valor (VAH) de la sesión anterior o Kronos prevé una bajada o salta un stop dinámico a 3 ATR o gana un 5 % o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 2 % sube el stop al precio de entrada; si en 3 días no avanza, acerca el stop a un 1,5 %. En mercado bajista: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si el precio está bajo su media de 200 velas y es entre las 14:00 y las 2:00 (hora UTC; en España, 1 o 2 horas más). Sale si el precio sube 1 desviaciones sobre su media de 20 velas o salta un stop dinámico a 4 ATR o gana un 2 % o pasan 1 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 5 % sube el stop al precio de entrada. Ajusta la posición a la volatilidad.",
+    "entreno": {
+     "final": 253.13,
+     "ret": 1.5313,
+     "fees": 26.84,
+     "maxdd": 0.1418,
+     "dead": false,
+     "trades": 259,
+     "closed": 253,
+     "wins": 165,
+     "avg_trade": 0.0036,
+     "cortos": 64
+    },
+    "validacion": {
+     "final": 86.09,
+     "ret": -0.1391,
+     "fees": 6.47,
+     "maxdd": 0.2117,
+     "dead": false,
+     "trades": 100,
+     "closed": 94,
+     "wins": 46,
+     "avg_trade": -0.0018,
+     "cortos": 24
+    },
+    "generaciones": [
+     1.4064,
+     1.4229,
+     1.4229,
+     1.2289,
+     1.2289,
+     1.2289,
+     1.331,
+     1.3809,
+     1.3809,
+     1.4088,
+     1.4228,
+     1.4743,
+     1.4743,
+     1.4743,
+     1.5398
+    ],
+    "semanas_entreno": {
+     "semanas": 209,
+     "sem_pos": 0.6028708133971292,
+     "sem_objetivo": 0.32057416267942584,
+     "sem_neg": 0.37799043062200954,
+     "media_sem": 0.004619499015410651,
+     "peor_sem": -0.06709674779946051,
+     "ops_sem": 1.2392344497607655,
+     "dias_sem": 1.200956937799043
+    },
+    "semanas_validacion": {
+     "semanas": 105,
+     "sem_pos": 0.5142857142857142,
+     "sem_objetivo": 0.2571428571428571,
+     "sem_neg": 0.4380952380952381,
+     "media_sem": -0.0012046067259689967,
+     "peor_sem": -0.06194669597276392,
+     "ops_sem": 0.9523809523809523,
+     "dias_sem": 0.9142857142857143
+    }
+   },
+   "suerte": {
+    "variantes": 6,
+    "siguen_ganando": 0
+   },
+   "exam": {
+    "final": 94.23,
+    "ret": -0.0577,
+    "fees": 8.36,
+    "maxdd": 0.1751,
+    "dead": false,
+    "trades": 117,
+    "closed": 105,
+    "wins": 61,
+    "avg_trade": 0.0001,
+    "cortos": 23
+   },
+   "exam_semanas": {
+    "semanas": 105,
+    "sem_pos": 0.4,
+    "sem_objetivo": 0.17142857142857143,
+    "sem_neg": 0.580952380952381,
+    "media_sem": -0.0004228507876072038,
+    "peor_sem": -0.04123646960865934,
+    "ops_sem": 1.1142857142857143,
+    "dias_sem": 1.0666666666666667
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": -0.62,
+    "examen": 0.37
+   },
+   "motivo": "No aprobó: puede ser suerte: con pequeños cambios solo 0 de 6 versiones siguen ganando en 2022–23; en 2022–23 perdió un 13,9 % (mínimo +0 %); en 2022–23 operó 0,9 días por semana (mínimo 1,5); en 2022–23 de media gana un -0,18 % por operación tras comisiones (mínimo 0 %); perdió un 5,8 % (mínimo +0 %); operó 1,1 días por semana (mínimo 2); solo acabó en positivo el 40 % de las semanas (mínimo 55 %); de media gana un 0,01 % por operación tras comisiones (mínimo 0,2 %)."
+  },
+  {
+   "id": "886d2a90a2",
+   "name": "Pau 13",
+   "born": "2026-12-22",
+   "tf": "4h",
+   "tf_label": "velas de 4 horas",
+   "activo": "ETH-EUR",
+   "personalidad": "atrevido",
+   "status": "suspendido",
+   "ideas_internet": [
+    "ETH diario en corto: banderín bajista tras una caída fuerte, bajo las EMAs de 20 y 200 con RSI cerca de 36 (Rony Roy, Invezz, corto)",
+    "ETH diario en corto: pierde el mínimo del mes tras una semana bajista bajo la media de 50, objetivo del 13 % (Coinpaper, diciembre de 2026, corto)",
+    "ETH 1 h en corto: medias de 5, 20 y 60 hacia abajo con MACD negativo (Clarke_analysis, corto, aproximado)",
+    "ETH y SOL 4 h: ruptura con volumen y retroceso a la antigua resistencia (TradeAlgo, breakout pullback)",
+    "ETH diario en corto: tendencia bajista eficiente bajo la media de 200 con RSI entre 30 y 45, sin vender en sobreventa (Jose Antonio Lanz, Decrypt, corto)"
+   ],
+   "padres": [],
+   "estilo": "diario",
+   "eleccion": "diario",
+   "regla": {
+    "regimen": {
+     "ma": 50,
+     "er": 3,
+     "x": 0.2
+    },
+    "alcista": {
+     "escalera": 0.03,
+     "entry": [
+      [
+       "franja_horaria",
+       6,
+       12
+      ],
+      [
+       "impulso_sube",
+       42,
+       0.02
+      ]
+     ],
+     "exit": [
+      [
+       "impulso_baja",
+       180,
+       0.0
+      ],
+      [
+       "hch",
+       120,
+       0.05
+      ]
+     ],
+     "stop": 4,
+     "tp": 0.05,
+     "trail": 0.03,
+     "hold": 2,
+     "sizing": "riesgo",
+     "frac": 1.0,
+     "be": 0.05,
+     "stall": 7,
+     "pyr": 0,
+     "shrink": false,
+     "min_net": 0.01,
+     "lado": "largo"
+    },
+    "lateral": {
+     "escalera": 0.05,
+     "entry": [
+      [
+       "franja_horaria",
+       0,
+       4
+      ],
+      [
+       "dia_semana",
+       [
+        0,
+        1,
+        2,
+        3,
+        4
+       ]
+      ]
+     ],
+     "exit": [
+      [
+       "bajo_ema",
+       13
+      ],
+      [
+       "pierde_poc",
+       0.001
+      ]
+     ],
+     "stop": 2,
+     "tp": 0,
+     "trail": 0,
+     "hold": 3,
+     "sizing": "completo",
+     "frac": 1.0,
+     "be": 0,
+     "stall": 0,
+     "pyr": 0,
+     "shrink": true,
+     "min_net": 0.015,
+     "lado": "largo"
+    },
+    "bajista": {
+     "escalera": 0.05,
+     "entry": [
+      [
+       "ema_cruza_vwap",
+       5
+      ]
+     ],
+     "exit": [
+      [
+       "vol_alta",
+       20,
+       0.3
+      ],
+      [
+       "pierde_minimo",
+       1200
+      ]
+     ],
+     "stop": 3,
+     "tp": 0.01,
+     "trail": 0.05,
+     "hold": 3,
+     "sizing": "completo",
+     "frac": 1.0,
+     "be": 0.05,
+     "stall": 0,
+     "pyr": 0,
+     "shrink": false,
+     "min_net": 0.01,
+     "lado": "corto"
+    }
+   },
+   "firma": "29488598dfd2",
+   "label": "Operador diario",
+   "usa_cortos": true,
+   "desc": "Detecta el mercado con la media de 50 días y la tendencia de los últimos 3 días. En mercado alcista: entra si es entre las 6:00 y las 18:00 (hora UTC; en España, 1 o 2 horas más) y sube más de un 2 % en 7 días. Sale si está más bajo que hace 30 días o completa un hombro-cabeza-hombro en las últimas 20 días o salta un stop dinámico a 4 ATR o el precio cae un 3 % desde el máximo alcanzado (stop que sube con el precio) o gana un 5 % o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 5 % sube el stop al precio de entrada; si en 7 días no avanza, acerca el stop a un 1,5 %. Escalera: empieza con stop a −3 % y objetivo a +6 %; cada vez que el precio sube un 3 %, stop y objetivo suben otro 3 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado), Ajusta la posición a la volatilidad. En mercado lateral: entra si es entre las 0:00 y las 4:00 (hora UTC; en España, 1 o 2 horas más) y es entre semana. Sale si una vela cierra por debajo de la EMA de 13 velas o una vela cierra por debajo del POC de la sesión anterior o salta un stop dinámico a 2 ATR o pasan 3 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Escalera: empieza con stop a −5 % y objetivo a +10 %; cada vez que el precio sube un 5 %, stop y objetivo suben otro 5 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado), En mercado bajista: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si la EMA de 5 velas cruza hacia arriba el VWAP del día. Sale si la volatilidad de 20 velas supera el 30 % o pierde el mínimo de 200 días o salta un stop dinámico a 3 ATR o el precio cae un 5 % desde el máximo alcanzado (stop que sube con el precio) o gana un 1 % o pasan 3 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 5 % sube el stop al precio de entrada. Escalera: empieza con stop a −5 % y objetivo a +10 %; cada vez que el precio sube un 5 %, stop y objetivo suben otro 5 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado),",
+   "invento": {
+    "desc": "Detecta el mercado con la media de 50 días y la tendencia de los últimos 3 días. En mercado alcista: entra si es entre las 6:00 y las 18:00 (hora UTC; en España, 1 o 2 horas más) y sube más de un 2 % en 7 días. Sale si está más bajo que hace 30 días o completa un hombro-cabeza-hombro en las últimas 20 días o salta un stop dinámico a 4 ATR o el precio cae un 3 % desde el máximo alcanzado (stop que sube con el precio) o gana un 5 % o pasan 2 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 5 % sube el stop al precio de entrada; si en 7 días no avanza, acerca el stop a un 1,5 %. Escalera: empieza con stop a −3 % y objetivo a +6 %; cada vez que el precio sube un 3 %, stop y objetivo suben otro 3 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado), Ajusta la posición a la volatilidad. En mercado lateral: entra si es entre las 0:00 y las 4:00 (hora UTC; en España, 1 o 2 horas más) y es entre semana. Sale si una vela cierra por debajo de la EMA de 13 velas o una vela cierra por debajo del POC de la sesión anterior o salta un stop dinámico a 2 ATR o pasan 3 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,5 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Escalera: empieza con stop a −5 % y objetivo a +10 %; cada vez que el precio sube un 5 %, stop y objetivo suben otro 5 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado), En mercado bajista: VENDE EN CORTO (gana si el precio baja), usando las reglas sobre el gráfico dado la vuelta: vENDE EN CORTO (gana cuando el precio baja), con las reglas aplicadas al gráfico dado la vuelta: entra si la EMA de 5 velas cruza hacia arriba el VWAP del día. Sale si la volatilidad de 20 velas supera el 30 % o pierde el mínimo de 200 días o salta un stop dinámico a 3 ATR o el precio cae un 5 % desde el máximo alcanzado (stop que sube con el precio) o gana un 1 % o pasan 3 días. Solo cierra por su señal de salida si el precio ya ha subido al menos un 1,0 % desde la compra, para cubrir comisiones y ganar (los stops cierran siempre). Gestión: al ganar un 5 % sube el stop al precio de entrada. Escalera: empieza con stop a −5 % y objetivo a +10 %; cada vez que el precio sube un 5 %, stop y objetivo suben otro 5 % (si sigue subiendo, sigue dentro; si se da la vuelta, sale con lo ya asegurado),",
+    "entreno": {
+     "final": 1830.4,
+     "ret": 17.304,
+     "fees": 403.09,
+     "maxdd": 0.4056,
+     "dead": false,
+     "trades": 635,
+     "closed": 576,
+     "wins": 326,
+     "avg_trade": 0.0062,
+     "cortos": 157
+    },
+    "validacion": {
+     "final": 55.12,
+     "ret": -0.4488,
+     "fees": 30.25,
+     "maxdd": 0.662,
+     "dead": false,
+     "trades": 295,
+     "closed": 274,
+     "wins": 144,
+     "avg_trade": -0.0015,
+     "cortos": 88
+    },
+    "generaciones": [
+     5.3976,
+     5.3976,
+     3.956,
+     3.956,
+     4.7376,
+     4.7376,
+     6.9013,
+     6.9013,
+     6.9013,
+     8.6348,
+     8.8846,
+     10.963,
+     12.6235,
+     12.6235,
+     12.6235
+    ],
+    "semanas_entreno": {
+     "semanas": 209,
+     "sem_pos": 0.5885167464114832,
+     "sem_objetivo": 0.5167464114832536,
+     "sem_neg": 0.41148325358851673,
+     "media_sem": 0.017068976758609286,
+     "peor_sem": -0.24870661591727594,
+     "ops_sem": 3.0382775119617227,
+     "dias_sem": 2.9425837320574164
+    },
+    "semanas_validacion": {
+     "semanas": 105,
+     "sem_pos": 0.4095238095238095,
+     "sem_objetivo": 0.3333333333333333,
+     "sem_neg": 0.5904761904761905,
+     "media_sem": -0.0037438955317628747,
+     "peor_sem": -0.13445230743890968,
+     "ops_sem": 2.8095238095238093,
+     "dias_sem": 2.7333333333333334
+    }
+   },
+   "suerte": {
+    "variantes": 6,
+    "siguen_ganando": 0
+   },
+   "exam": {
+    "final": 103.25,
+    "ret": 0.0325,
+    "fees": 42.05,
+    "maxdd": 0.5121,
+    "dead": false,
+    "trades": 305,
+    "closed": 277,
+    "wins": 151,
+    "avg_trade": 0.0012,
+    "cortos": 93
+   },
+   "exam_semanas": {
+    "semanas": 105,
+    "sem_pos": 0.4666666666666667,
+    "sem_objetivo": 0.4095238095238095,
+    "sem_neg": 0.5333333333333333,
+    "media_sem": 0.002669802748434992,
+    "peor_sem": -0.14780435079554344,
+    "ops_sem": 2.9047619047619047,
+    "dias_sem": 2.8380952380952382
+   },
+   "examinado": "2026-12-22",
+   "azar": {
+    "validacion": 0.04,
+    "examen": 1.12
+   },
+   "motivo": "No aprobó: puede ser suerte: con pequeños cambios solo 0 de 6 versiones siguen ganando en 2022–23; en 2022–23 perdió un 44,9 % (mínimo +0 %); en 2022–23 su peor semana perdió un 13,4 % (máximo 12 %); en 2022–23 llegó a caer un 66 % (máximo 30 %); en 2022–23 de media gana un -0,15 % por operación tras comisiones (mínimo 0 %); solo acabó en positivo el 47 % de las semanas (mínimo 55 %); su peor semana perdió un 14,8 % (máximo 8 %); llegó a caer un 51 % (máximo 20 %); de media gana un 0,12 % por operación tras comisiones (mínimo 0,2 %)."
   }
  ],
  "creado": "2026-10-15",
@@ -170514,6 +172505,16 @@
     "Equipo Lobo: Equipo desde el 21/12: Ruptura ETH ↓ (ETH), Alma 10 (SOL), Alba 11 (BTC), Zoe (BTC), Elena 13 (PAXG), Zoe 10 (SOL).",
     "Equipo Tortuga: Equipo desde el 21/12: Ruptura ETH ↓ (ETH), Alma 10 (SOL), Alba 11 (BTC), Zoe (BTC), Zoe 10 (SOL), Quique 8 (ETH)."
    ]
+  },
+  {
+   "fecha": "2026-12-22",
+   "estados": {
+    "suspendido": 761,
+    "simulado": 105,
+    "retirado": 10,
+    "cola": 12
+   },
+   "novedades": []
   }
  ],
  "informes": [
@@ -172699,9 +174700,9 @@
    "generado": "2026-12-01"
   }
  ],
- "actualizado": "2026-12-21",
- "ultimo_dia_con_datos": "2026-12-20",
- "precio_btc_eur": 43446.0,
+ "actualizado": "2026-12-22",
+ "ultimo_dia_con_datos": "2026-12-21",
+ "precio_btc_eur": 42043.0,
  "kronos_cobertura": {
   "1d": 1.0,
   "4h": 1.0
@@ -172801,12 +174802,21 @@
     "pct": 0.00889,
     "ops": 19,
     "dias_con_ops": 5
+   },
+   {
+    "inicio": "2026-12-21",
+    "fin": "2026-12-21",
+    "completa": false,
+    "eur": -55.54,
+    "pct": -0.0052,
+    "ops": 2,
+    "dias_con_ops": 1
    }
   ],
   "ayer": {
-   "fecha": "2026-12-20",
-   "eur": -25.78,
-   "ops": 4
+   "fecha": "2026-12-21",
+   "eur": -55.54,
+   "ops": 2
   }
  },
  "equipos": {
@@ -173472,14 +175482,14 @@
      "cumple": null
     }
    ],
-   "valor": 97.91,
-   "dias": 63,
+   "valor": 97.67,
+   "dias": 64,
    "stats": {
-    "ret": -0.020901713388869148,
-    "verde": 0.4444444444444444,
+    "ret": -0.023306589573411696,
+    "verde": 0.4,
     "peor": -0.03281423250493809,
     "dd": 0.07091738458043884,
-    "semanas": 9
+    "semanas": 10
    },
    "semanas": [
     {
@@ -173535,6 +175545,12 @@
      "completa": true,
      "eur": -1.87,
      "pct": -0.0187
+    },
+    {
+     "inicio": "2026-12-21",
+     "completa": false,
+     "eur": -0.24,
+     "pct": -0.00246
     }
    ],
    "ahora": [
@@ -173562,13 +175578,7 @@
      "prob": 0.0,
      "ganancia": 0.0,
      "contra_tendencia": false,
-     "detalle": {
-      "historial": 0.646,
-      "maquina": 0.466,
-      "objetivo": 0.0644,
-      "stop": 0.0558,
-      "asegurada": false
-     }
+     "detalle": null
     },
     {
      "id": "8e8fa612dc",
@@ -173596,9 +175606,9 @@
      "contra_tendencia": true,
      "detalle": {
       "historial": 0.92,
-      "maquina": 0.226,
+      "maquina": 0.224,
       "objetivo": 0.2771,
-      "stop": 0.0289,
+      "stop": 0.031,
       "asegurada": false
      }
     },
@@ -173662,7 +175672,8 @@
     "8964c7fb37": 0.0,
     "rup_sol_alza_1h": 0.0,
     "3fe39bcd38": 0.0,
-    "68bcc61486": 0.0
+    "68bcc61486": 0.0,
+    "2b2470423a": 0.0
    },
    "curva": [
     99.97,
@@ -173727,7 +175738,8 @@
     97.43,
     98.0,
     98.01,
-    97.91
+    97.91,
+    97.67
    ]
   },
   "lobo": {
@@ -174402,14 +176414,14 @@
      "cumple": null
     }
    ],
-   "valor": 97.45,
-   "dias": 63,
+   "valor": 97.22,
+   "dias": 64,
    "stats": {
-    "ret": -0.025450519880889422,
-    "verde": 0.4444444444444444,
+    "ret": -0.02784422321736313,
+    "verde": 0.4,
     "peor": -0.02645346254342318,
     "dd": 0.07113213368930947,
-    "semanas": 9
+    "semanas": 10
    },
    "semanas": [
     {
@@ -174465,6 +176477,12 @@
      "completa": true,
      "eur": -1.14,
      "pct": -0.01157
+    },
+    {
+     "inicio": "2026-12-21",
+     "completa": false,
+     "eur": -0.24,
+     "pct": -0.00246
     }
    ],
    "ahora": [
@@ -174492,13 +176510,7 @@
      "prob": 0.0,
      "ganancia": 0.0,
      "contra_tendencia": false,
-     "detalle": {
-      "historial": 0.646,
-      "maquina": 0.466,
-      "objetivo": 0.0644,
-      "stop": 0.0558,
-      "asegurada": false
-     }
+     "detalle": null
     },
     {
      "id": "8e8fa612dc",
@@ -174520,10 +176532,10 @@
      "tf": "1h",
      "euros": 0.0,
      "invertido": 0.0,
-     "posicion": 0.95,
+     "posicion": 0.0,
      "prob": 0.0,
-     "ganancia": 0.0451,
-     "contra_tendencia": true,
+     "ganancia": 0.0,
+     "contra_tendencia": false,
      "detalle": null
     },
     {
@@ -174539,7 +176551,7 @@
      "contra_tendencia": true,
      "detalle": {
       "historial": 0.933,
-      "maquina": 0.401,
+      "maquina": 0.388,
       "objetivo": 0.05,
       "stop": 0.0129,
       "asegurada": false
@@ -174597,7 +176609,9 @@
     "rup_eth_corto": -1.99,
     "rup_sol_alza_1h": 0.0,
     "3fe39bcd38": 0.0,
-    "c30f938540": 0.0
+    "c30f938540": 0.0,
+    "1e7e9234d7": 0.0,
+    "2b2470423a": 0.0
    },
    "curva": [
     99.97,
@@ -174662,7 +176676,8 @@
     96.98,
     97.55,
     97.56,
-    97.45
+    97.45,
+    97.22
    ]
   },
   "tortuga": {
@@ -175339,14 +177354,14 @@
      "cumple": null
     }
    ],
-   "valor": 97.91,
-   "dias": 63,
+   "valor": 97.67,
+   "dias": 64,
    "stats": {
-    "ret": -0.02089886978332689,
-    "verde": 0.3333333333333333,
+    "ret": -0.023303752952376744,
+    "verde": 0.3,
     "peor": -0.03264473455531691,
     "dd": 0.07523528897922675,
-    "semanas": 9
+    "semanas": 10
    },
    "semanas": [
     {
@@ -175402,6 +177417,12 @@
      "completa": true,
      "eur": -1.15,
      "pct": -0.01157
+    },
+    {
+     "inicio": "2026-12-21",
+     "completa": false,
+     "eur": -0.24,
+     "pct": -0.00246
     }
    ],
    "ahora": [
@@ -175429,13 +177450,7 @@
      "prob": 0.0,
      "ganancia": 0.0,
      "contra_tendencia": false,
-     "detalle": {
-      "historial": 0.646,
-      "maquina": 0.466,
-      "objetivo": 0.0644,
-      "stop": 0.0558,
-      "asegurada": false
-     }
+     "detalle": null
     },
     {
      "id": "8e8fa612dc",
@@ -175457,10 +177472,10 @@
      "tf": "1h",
      "euros": 0.0,
      "invertido": 0.0,
-     "posicion": 0.95,
+     "posicion": 0.0,
      "prob": 0.0,
-     "ganancia": 0.0451,
-     "contra_tendencia": true,
+     "ganancia": 0.0,
+     "contra_tendencia": false,
      "detalle": null
     },
     {
@@ -175532,7 +177547,8 @@
     "rup_sol_alza_1h": 0.0,
     "8964c7fb37": 0.0,
     "3fe39bcd38": 0.0,
-    "e8f21ff45e": 0.0
+    "e8f21ff45e": 0.0,
+    "2b2470423a": 0.0
    },
    "curva": [
     100.01,
@@ -175597,35 +177613,36 @@
     97.43,
     98.0,
     98.01,
-    97.91
+    97.91,
+    97.67
    ]
   }
  },
  "mercados": {
   "BTC-EUR": {
-   "precio": 43446.0,
-   "semana": -0.0155,
-   "mes": -0.191
+   "precio": 42043.0,
+   "semana": -0.0119,
+   "mes": -0.2341
   },
   "ETH-EUR": {
-   "precio": 1442.61,
-   "semana": 0.0585,
-   "mes": -0.0245
+   "precio": 1388.09,
+   "semana": 0.0775,
+   "mes": -0.0967
   },
   "SOL-EUR": {
-   "precio": 55.672,
-   "semana": 0.0444,
-   "mes": -0.1123
+   "precio": 54.166,
+   "semana": 0.0418,
+   "mes": -0.1548
   },
   "XRP-EUR": {
-   "precio": 0.7285,
-   "semana": -0.0,
-   "mes": -0.1218
+   "precio": 0.7042,
+   "semana": 0.0146,
+   "mes": -0.1711
   },
   "PAXG-EUR": {
-   "precio": 3424.2472,
-   "semana": -0.006,
-   "mes": 0.0594
+   "precio": 3377.7446,
+   "semana": -0.0051,
+   "mes": 0.0404
   }
  }
 }
