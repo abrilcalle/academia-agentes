@@ -1,0 +1,9 @@
+0a1
+> import os
+198a200,205
+>     if os.environ.get("DIARIA") and mk.tf in ("1h", "4h"):  # banco 23/12 15:05: solo se puede actuar una vez al día (al cierre de las 0 h UTC)
+>         wa = np.asarray(w, float); od = np.array([t.toordinal() for t in mk.ts])
+>         dn = np.r_[od[1:], od[-1:]]
+>         first = np.searchsorted(od, dn)  # primera vela del día de la vela siguiente
+>         Lx = np.maximum(first - 1, 0)
+>         w = wa[Lx]
