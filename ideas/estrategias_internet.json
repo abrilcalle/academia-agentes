@@ -70170,6 +70170,1049 @@
         ],
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "ETH y SOL diario: ruptura de líder con las medias de 10 y 20 alcanzando al precio y volatilidad alta, salida al cerrar bajo la de 20 (Marios Stamatoudis, Momentum Leader Breakout)",
+      "fuente": "Marios Stamatoudis (campeón del US Investing Championship 2023), ponencia en la TraderLion Conference 2024 resumida por Retail Traders Repository (https://retailtradersrepository.substack.com/p/marios-stamatoudis-traderlionconference2024-p1): ruptura de un líder con medias de 10 y 20 alcanzando al precio y ADR alto, stop en el mínimo del día de ruptura, parcial a 2,5-3 ADR con stop a break-even y cierre bajo la media de 20. Aquí el ADR se sustituye por la volatilidad realizada.",
+      "idea": "Comprar ETH o SOL en velas diarias cuando rompe el máximo de 20 días con el precio sobre la media de 10, la de 10 sobre la de 20 y volatilidad anualizada de 20 días sobre el 70 %, con break-even al +10 % y salida al cerrar bajo la media de 20.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0.1,
+        "stall": 2,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            20
+          ],
+          [
+            "sobre_media",
+            10
+          ],
+          [
+            "cruce_alcista",
+            10,
+            20
+          ],
+          [
+            "vol_alta",
+            20,
+            0.7
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP 4 h: ruptura con volumen sobre la media de 10 en mercado volátil, venta parcial al perder la media de 10 tras subir un 8 % (Marios Stamatoudis, trailing de la 10)",
+      "fuente": "Marios Stamatoudis, ponencia TraderLion 2024 resumida por Retail Traders Repository (https://retailtradersrepository.substack.com/p/marios-stamatoudis-traderlionconference2024-p1): tras la primera venta parcial sigue el resto con la media de 10 y vende al cerrar bajo ella. Aquí en velas de 4 h y con la salida solo si ya gana un 8 %.",
+      "idea": "Comprar SOL o XRP en velas de 4 h cuando rompe el máximo de 20 velas con 1,5 veces el volumen normal, sobre la media de 10 y con volatilidad sobre el 80 %, recortando posición y saliendo al perder la media de 10 si ya gana un 8 %.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0.04,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": true,
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            1.5
+          ],
+          [
+            "sobre_media",
+            10
+          ],
+          [
+            "vol_alta",
+            20,
+            0.8
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            10
+          ]
+        ],
+        "min_net": 0.08
+      }
+    },
+    {
+      "nombre": "ETH y XRP diario: ruptura tras una base estrecha de baja volatilidad sobre la media de 20, salida bajo la de 10 (Marios Stamatoudis, ruptura de consolidación estrecha)",
+      "fuente": "Marios Stamatoudis, ponencia TraderLion 2024 (https://retailtradersrepository.substack.com/p/marios-stamatoudis-traderlionconference2024-p1) y perfil en TraderLion (https://traderlion.com/profile/marios-stamatoudis/day-trading-to-swing-trading/): rupturas de bases estrechas tras una subida, stop en el mínimo del día de entrada y riesgo pequeño por operación.",
+      "idea": "Comprar ETH o XRP en velas diarias cuando, con la volatilidad de 10 días bajo el 40 % y el precio sobre la media de 20, rompe el máximo de 15 días, saliendo al cerrar bajo la media de 10 con al menos un 5 % de ganancia.",
+      "activos": [
+        "ETH-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0.05,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "vol_baja",
+            10,
+            0.4
+          ],
+          [
+            "rompe_maximo",
+            15
+          ],
+          [
+            "sobre_media",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            10
+          ]
+        ],
+        "min_net": 0.05
+      }
+    },
+    {
+      "nombre": "ETH y SOL 1 h: recuperación del VWAP tras un día de subida fuerte con volumen doble (Marios Stamatoudis, Catalyst Gapper con VWAP reclaim, aproximado)",
+      "fuente": "Marios Stamatoudis, ponencia TraderLion 2024 (https://retailtradersrepository.substack.com/p/marios-stamatoudis-traderlionconference2024-p1): en los 'catalyst gappers', si se pierden los mínimos del día al principio, vuelve a entrar cuando el precio recupera el VWAP. En cripto no hay huecos de apertura: se usa una subida del 5 % en 24 h.",
+      "idea": "Comprar ETH o SOL en velas de 1 h cuando, tras subir más de un 5 % en 24 velas, la EMA de 9 cruza sobre el VWAP del día con el doble de volumen normal, saliendo cuando la EMA de 9 vuelve bajo el VWAP o con un 3 %.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "impulso_sube",
+            24,
+            0.05
+          ],
+          [
+            "ema_cruza_vwap",
+            9
+          ],
+          [
+            "volumen_alto",
+            2
+          ]
+        ],
+        "exit": [
+          [
+            "ema_bajo_vwap",
+            9
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "Oro (PAXG) 1 h: medias 8/21 al alza con stop corto y objetivo del 4,5 % (1:3), sin salida por indicador (Backtrex, EMA 8/21 en oro)",
+      "fuente": "Backtrex, 'Does the 8/21 EMA crossover strategy work on gold?' (https://backtrex.com/en/backtests/ema-8-21-crossover-gold): en XAU/USD de 1 h (2016-2026), compra al cruzar la EMA 8 sobre la 21, stop del 1,5 % y objetivo del 4,5 %; +118,7 % con caída máxima del 16,7 % y 34 % de aciertos. Aquí el stop es de 2 ATR y la salida por cruce solo si ya gana un 4 %.",
+      "idea": "Comprar oro (PAXG) en velas de 1 h cuando la media de 8 está sobre la de 21 y el precio sobre la EMA de 8, con objetivo del 4,5 %, stop de 2 ATR y salida por cruce bajista solo con un 4 % de ganancia.",
+      "activos": [
+        "PAXG-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.045,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "cruce_alcista",
+            8,
+            21
+          ],
+          [
+            "sobre_ema",
+            8
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            8,
+            21
+          ]
+        ],
+        "min_net": 0.04
+      }
+    },
+    {
+      "nombre": "SOL y XRP 4 h: bot de rupturas con volatilidad alta y tendencia confirmada que busca movimientos del 20-30 % (Altcoin Psycho, swing bot de 12 h, aproximado)",
+      "fuente": "Entrevista a 'Altcoin Psycho' en The Daily Hodl (https://dailyhodl.com/2021/03/11/top-crypto-investor-details-trading-strategy-says-one-new-altcoin-is-already-showing-strength): bot de rupturas de impulso en velas de 12 h que mira la volatilidad y la tendencia en dos marcos temporales y busca movimientos del 20-30 %, no del 1-2 %. Aquí en 4 h con stop móvil amplio.",
+      "idea": "Comprar SOL o XRP en velas de 4 h cuando rompe el máximo de 30 velas con volatilidad sobre el 90 %, eficiencia de tendencia de 30 velas sobre 0,3 y precio sobre la media de 100, con stop móvil del 20 % y salida al perder la media de 30.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            30
+          ],
+          [
+            "vol_alta",
+            30,
+            0.9
+          ],
+          [
+            "en_tendencia",
+            30,
+            0.3
+          ],
+          [
+            "sobre_media",
+            100
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            30
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH 1 h: ruptura con volumen en la hora de más actividad del día (16-17 h UTC, 'tea time'), cierre en el día (aproximado)",
+      "fuente": "Paper 'The crypto world trades at tea time: intraday evidence from centralized exchanges across the globe', Review of Quantitative Finance and Accounting 64 (2025) (https://ideas.repec.org/a/kap/rqfnac/v64y2025i1d10.1007_s11156-024-01304-1.html): el volumen y la volatilidad de las cripto alcanzan su máximo entre las 16:00 y las 17:00 UTC. La regla de ruptura es una adaptación propia.",
+      "idea": "Comprar BTC o ETH en velas de 1 h solo entre las 16 y las 17 h UTC cuando rompe el máximo de 24 velas con 1,5 veces el volumen normal sobre la media de 50, vendiendo con un 1,5 %, al perder la media de 24 o al día siguiente.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.015,
+        "trail": 0,
+        "hold": 1,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "franja_horaria",
+            16,
+            1
+          ],
+          [
+            "ruptura_volumen",
+            24,
+            1.5
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            24
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC y ETH en corto: venta en el retesteo desde abajo de un soporte perdido, recompra si la estructura vuelve a ser alcista (CoinMarketCap Academy, corto)",
+      "fuente": "CoinMarketCap Academy, 'How to Safely Short the Crypto Market' (https://coinmarketcap.com/academy/article/how-to-safely-short-the-crypto-market): vender en estructura bajista cuando el precio pierde un soporte y lo retestea desde abajo; stop si la estructura se vuelve alcista y objetivo en el siguiente soporte claro.",
+      "idea": "Vender BTC o ETH en corto cuando, tras caer más de un 8 % en 10 velas y bajo la media de 50, rebota sobre la media de 10 hacia el soporte perdido, recomprando con un 15 % o si supera el máximo de 20 velas.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "impulso_sube",
+            10,
+            0.08
+          ],
+          [
+            "bajo_media",
+            10
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y XRP: compra en soporte dentro de un rango lateral de 4 h o diario, objetivo en el techo del rango (OKX Learn, range-bound trading)",
+      "fuente": "OKX Learn, 'Guide to swing trading' (https://www.okx.com/en-us/learn/guide-to-swing-trading): buscar rangos en 4 h y diario, comprar cerca del soporte con objetivo en el borde contrario y salir si el precio rompe el rango.",
+      "idea": "Comprar ETH o XRP cuando, con eficiencia de 30 velas bajo 0,2 (mercado lateral), rebota en un soporte de 30 velas con 1 % de tolerancia, vendiendo con RSI(14) sobre 65 o un 6 %.",
+      "activos": [
+        "ETH-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "mercado_lateral",
+            30,
+            0.2
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "SOL y XRP en corto: venta en el techo de un rango lateral, recompra en el suelo (OKX Learn, range-bound trading, corto)",
+      "fuente": "OKX Learn, 'Guide to swing trading' (https://www.okx.com/en-us/learn/guide-to-swing-trading): en un rango claro se vende en corto cerca de la resistencia con objetivo en el soporte.",
+      "idea": "Vender SOL o XRP en corto cuando, en mercado lateral (eficiencia de 30 velas bajo 0,2), el precio es rechazado en la resistencia de 30 velas, recomprando con RSI(14) bajo 35 o un 6 %.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "mercado_lateral",
+            30,
+            0.2
+          ],
+          [
+            "rebote_soporte",
+            30,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ],
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "ETH 4 h: compra en la parte baja de un canal ascendente (z-score bajo en tendencia sobre la media de 100), venta en la parte alta (OKX Learn, channel trading)",
+      "fuente": "OKX Learn, 'Guide to swing trading' (https://www.okx.com/en-us/learn/guide-to-swing-trading): en un canal ascendente se compra cerca de su borde inferior a favor de la tendencia (ejemplo con ETH/USDT en 4 h) y se apunta al borde superior.",
+      "idea": "Comprar ETH en velas de 4 h cuando, con eficiencia de 50 velas sobre 0,3 y precio sobre la media de 100, el z-score de 20 velas baja de -1,5, vendiendo cuando supera +1,5.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "en_tendencia",
+            50,
+            0.3
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "z_bajo",
+            20,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "ETH y SOL 4 h en corto: venta en la parte alta de un canal descendente, recompra en la parte baja (OKX Learn, channel trading, corto)",
+      "fuente": "OKX Learn, 'Guide to swing trading' (https://www.okx.com/en-us/learn/guide-to-swing-trading): en un canal descendente se vende en corto cerca del borde superior, a favor de la tendencia bajista.",
+      "idea": "Vender ETH o SOL en corto en velas de 4 h cuando, con eficiencia de 50 velas sobre 0,3 y precio bajo la media de 100, el z-score de 20 velas supera +1,5, recomprando cuando baja de -1,5.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "en_tendencia",
+            50,
+            0.3
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "z_bajo",
+            20,
+            1.5
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            1.5
+          ]
+        ],
+        "lado": "corto"
+      }
+    },
+    {
+      "nombre": "BTC 4 h: falsa ruptura del suelo de un rango con doble suelo y RSI bajo, objetivo 1:3 (OKX Learn, fakeout con divergencia del RSI, aproximado)",
+      "fuente": "OKX Learn, 'Guide to swing trading' (https://www.okx.com/en-us/learn/guide-to-swing-trading): el precio perfora el rango y vuelve dentro mientras el RSI marca un mínimo más alto (ejemplo con BTC/USDT en 4 h); la guía usa una relación riesgo/beneficio de 1:3. La divergencia se aproxima con un doble suelo y RSI bajo.",
+      "idea": "Comprar BTC en velas de 4 h cuando, en mercado lateral (eficiencia de 40 velas bajo 0,25), forma un doble suelo de 40 velas con 3 % de tolerancia y RSI(14) bajo 45, vendiendo con un 9 % o RSI sobre 65.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.09,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "mercado_lateral",
+            40,
+            0.25
+          ],
+          [
+            "doble_suelo",
+            40,
+            0.03
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "BTC y ETH: comprar en soporte cuando la caída se frena, sin perseguir subidas, con objetivo fijo del 8 % puesto de antemano (The Defiant, swing trading)",
+      "fuente": "The Defiant, 'Swing Trading Crypto: A Calmer Way to Trade the Latest Recovery' (https://thedefiant.io/news/markets/swing-trading-crypto-a-calmer-way-to-trade-the-latest-recovery): en monedas grandes y líquidas, comprar cuando el precio vuelve a un soporte o la caída se frena, no tras una subida brusca, con objetivo (6-10 %) y stop fijados al abrir.",
+      "idea": "Comprar BTC o ETH cuando rebota en un soporte de 50 velas con 1,5 % de tolerancia y RSI(14) bajo 50, con objetivo del 8 %, stop de 2 ATR y salida con RSI sobre 70.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rebote_soporte",
+            50,
+            0.015
+          ],
+          [
+            "rsi_bajo",
+            14,
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "BTC 1 h: medias de 25 y 175, el centro de la zona rentable del mapa de calor de cruces (Chainslayer, Medium)",
+      "fuente": "Chainslayer, 'Finding the Best Moving Average Crossover Strategy for Bitcoin' en Medium (https://medium.com/chainslayer/finding-the-best-moving-average-crossover-strategy-for-bitcoin-f0a959b846c7): en BTC/USDT de 1 h, la mejor pareja fue 15/150, pero el mapa de calor mostró una zona rentable de 15-40 para la corta y 125-205 para la larga. Aquí se toma el centro de esa zona para no sobreajustar.",
+      "idea": "Comprar BTC en velas de 1 h mientras la media de 25 está sobre la de 175, saliendo cuando cruza por debajo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "cruce_alcista",
+            25,
+            175
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            25,
+            175
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "XRP y SOL diario: rotura de la línea bajista tras una caída del 25 % en 50 días, salida al perder la media de 20 (Cryptonews Academy, trend lines)",
+      "fuente": "Cryptonews Academy, 'Introduction to Swing Trading in Crypto' (https://cryptonews.com/academy/crypto-swing-trading/): una rotura sobre la línea de tendencia bajista puede ser señal de compra; la rotura bajo la alcista, de recoger beneficios. La línea se aproxima con la ruptura del máximo de 15 días tras una caída fuerte.",
+      "idea": "Comprar XRP o SOL en velas diarias cuando, tras caer más de un 25 % en 50 días, rompe el máximo de 15 días, con stop móvil del 15 % y salida al cerrar bajo la media de 20.",
+      "activos": [
+        "XRP-EUR",
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "impulso_baja",
+            50,
+            0.25
+          ],
+          [
+            "rompe_maximo",
+            15
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario: primer retroceso a la media de 10 de un líder que subió un 25 % en 20 días (Marios Stamatoudis, pullback en líderes)",
+      "fuente": "Marios Stamatoudis en TraderLion (https://traderlion.com/profile/marios-stamatoudis/day-trading-to-swing-trading/): comprar el primer retroceso a una media clave de un líder probado, con stop en el mínimo del día de entrada.",
+      "idea": "Comprar ETH, SOL o XRP en velas diarias cuando, tras subir más de un 25 % en 20 días y sobre la media de 50, cierra bajo la media de 10 pero sobre la de 20, saliendo al cerrar bajo la media de 20.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0.12,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "impulso_sube",
+            20,
+            0.25
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "bajo_media",
+            10
+          ],
+          [
+            "sobre_media",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH y XRP diario: Donchian 50/20 sobre la media de 200 (Gate Learn, pareja 50/20)",
+      "fuente": "Gate Learn, 'How to Backtest Donchian Channel Periods for Crypto Breakouts' (https://www.gate.com/learn/articles/donchian-channel-backtest-crypto-breakouts): los periodos de 30-50 siguen tendencias más amplias; entre las parejas a probar está 50/20.",
+      "idea": "Comprar ETH o XRP en velas diarias cuando cierra sobre el máximo de 50 días con el precio sobre la media de 200, vendiendo al perder el mínimo de 20 días.",
+      "activos": [
+        "ETH-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            50
+          ],
+          [
+            "sobre_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC 4 h: comprar el retesteo tras una ruptura (subida del 10 % y vuelta bajo la media de 5 sobre la de 50) (OKX Learn, buying the pullback)",
+      "fuente": "OKX Learn, 'Guide to swing trading' (https://www.okx.com/en-us/learn/guide-to-swing-trading): tras romper una resistencia, poner órdenes cerca de la antigua resistencia para comprar el retesteo.",
+      "idea": "Comprar BTC en velas de 4 h cuando, tras subir más de un 10 % en 10 velas y sobre la media de 50, cierra bajo la media de 5, vendiendo con un 6 % o al perder el mínimo de 10 velas.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.06,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "impulso_sube",
+            10,
+            0.1
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "bajo_media",
+            5
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP 4 h: Donchian rápido 10/5 solo sobre la media de 50 (Gate Learn, pareja 10/5)",
+      "fuente": "Gate Learn, 'How to Backtest Donchian Channel Periods for Crypto Breakouts' (https://www.gate.com/learn/articles/donchian-channel-backtest-crypto-breakouts): periodos de 5-10 dan señales rápidas con más rupturas falsas; propone probar la pareja 10/5 con ejecución en la apertura siguiente. Aquí se filtra con la media de 50.",
+      "idea": "Comprar SOL o XRP en velas de 4 h cuando cierra sobre el máximo de 10 velas con el precio sobre la media de 50, vendiendo al perder el mínimo de 5 velas.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            5
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP 4 h en corto: Donchian rápido 10/5 bajo la media de 50 (Gate Learn, pareja 10/5, corto)",
+      "fuente": "Gate Learn, 'How to Backtest Donchian Channel Periods for Crypto Breakouts' (https://www.gate.com/learn/articles/donchian-channel-backtest-crypto-breakouts): entrada en corto al cerrar bajo el mínimo de las N velas anteriores, con la pareja rápida 10/5.",
+      "idea": "Vender SOL o XRP en corto en velas de 4 h cuando cierra bajo el mínimo de 10 velas con el precio bajo la media de 50, recomprando al superar el máximo de 5 velas.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "sobre_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            5
+          ]
+        ],
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "ETH, SOL y XRP diario en corto: Donchian 55/20 con tendencia bajista eficiente (Gate Learn, pareja 55/20, corto)",
+      "fuente": "Gate Learn, 'How to Backtest Donchian Channel Periods for Crypto Breakouts' (https://www.gate.com/learn/articles/donchian-channel-backtest-crypto-breakouts): periodos de 55-100 filtran a largo plazo con menos operaciones; la pareja 55/20 es una de las propuestas, y en corto se entra al cerrar bajo el mínimo de 55.",
+      "idea": "Vender ETH, SOL o XRP en corto en velas diarias cuando cierra bajo el mínimo de 55 días con eficiencia de tendencia de 55 días sobre 0,3, recomprando al superar el máximo de 20 días.",
+      "activos": [
+        "ETH-EUR",
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            55
+          ],
+          [
+            "en_tendencia",
+            55,
+            0.3
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            20
+          ]
+        ],
+        "lado": "corto",
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC 1 h: medias lentas de 141 y 781 horas, la mejor pareja por Sharpe en 2011-2019 (Glucksmann, A Decade of Evidence of Trend Following in Cryptocurrencies)",
+      "fuente": "Paper 'A Decade of Evidence of Trend Following Investing in Cryptocurrencies' (arXiv 2009.12155, https://ar5iv.labs.arxiv.org/html/2009.12155): cruces de medias en BTC/USD horario de Bitstamp con ventanas de 1 a 1.000 horas; la mejor pareja de medias simples fue 141/781 horas (Sharpe 1,09).",
+      "idea": "Comprar BTC en velas de 1 h mientras la media de 141 velas está sobre la de 781, vendiendo cuando cruza por debajo.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "cruce_alcista",
+            141,
+            781
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            141,
+            781
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "BTC 1 h: medias de 721 y 951 horas, la pareja de EMAs con mejor Sharpe en 2011-2019 (A Decade of Evidence of Trend Following in Cryptocurrencies, aproximado con medias simples)",
+      "fuente": "Paper 'A Decade of Evidence of Trend Following Investing in Cryptocurrencies' (arXiv 2009.12155, https://ar5iv.labs.arxiv.org/html/2009.12155): en BTC/USD horario la mejor pareja de medias exponenciales fue 721/951 horas (Sharpe 1,35). Aquí se usan medias simples de esas longitudes y un precio sobre la EMA de 721.",
+      "idea": "Comprar BTC en velas de 1 h mientras la media de 721 velas está sobre la de 951 y el precio sobre la EMA de 721, vendiendo cuando la media de 721 cruza bajo la de 951, con stop móvil del 20 %.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 4,
+        "tp": 0,
+        "trail": 0.2,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.4,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "cruce_alcista",
+            721,
+            951
+          ],
+          [
+            "sobre_ema",
+            721
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            721,
+            951
+          ]
+        ],
+        "salida_siempre": true
+      }
+    },
+    {
+      "nombre": "SOL y XRP diario: ruptura de 10 días en moneda muy volátil que se cierra si al día siguiente no avanza (Marios Stamatoudis, cerrar las que quedan en rojo el primer día)",
+      "fuente": "Marios Stamatoudis, ponencia TraderLion 2024 (https://retailtradersrepository.substack.com/p/marios-stamatoudis-traderlionconference2024-p1): solo opera valores con recorrido diario (ADR) sobre el 3,5 %, cierra las posiciones que quedan cerca de la entrada o en rojo el primer día y sigue el resto con la media de 10.",
+      "idea": "Comprar SOL o XRP en velas diarias cuando rompe el máximo de 10 días sobre la media de 50 con volatilidad anualizada de 20 días sobre el 100 %, cerrando si a 1 día no ha avanzado y saliendo al cerrar bajo la media de 10.",
+      "activos": [
+        "SOL-EUR",
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 1,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "vol_alta",
+            20,
+            1.0
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            10
+          ]
+        ],
+        "salida_siempre": true
+      }
     }
   ]
 }
