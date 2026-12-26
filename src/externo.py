@@ -29,6 +29,8 @@ ventaja de 1-4 días con 2018-23. Todavía no los usa ningún agente ni equipo.
     cm_<activo>_<métrica>.csv (date,value).
   * DefiLlama: dinero total en stablecoins (USD) por día desde 2017: llama_stables.csv (date,value).
 
+- Volatilidad implícita (26/12/2026): índice DVOL de Deribit (BTC, ETH; diario desde 03/2021): dvol_<activo>.csv.
+
 - Atención del público (11/12/2026, sustituto de GDELT mientras GDELT dé 429): visitas diarias a los artículos de
   Wikipedia (API de Wikimedia, gratis, sin clave, desde 07/2015; una petición por artículo): wiki_<artículo>.csv
   (date,value) para Bitcoin, Ethereum, XRP (antes "Ripple (payment protocol)"), Solana y Cryptocurrency, en inglés.
@@ -59,6 +61,12 @@ BINANCE_DESDE = {"btc": (2020, 1), "eth": (2020, 1), "xrp": (2020, 1), "sol": (2
 DERIBIT = ("https://www.deribit.com/api/v2/public/get_funding_rate_history"
            "?instrument_name={sym}&start_timestamp={a}&end_timestamp={b}")
 DERIBIT_SYMS = {"btc": "BTC-PERPETUAL", "eth": "ETH-PERPETUAL"}
+# Volatilidad implícita de las opciones de Deribit (índice DVOL a 30 días, como el VIX de las cripto; BTC y ETH desde
+# 03/2021), velas diarias: dvol_<activo>.csv (date,close). Añadido el 26/12/2026 para probar si los picos de miedo en
+# las opciones avisan de suelos/rebotes (lo que faltó en el rebote del 19-25/12).
+DVOL = ("https://www.deribit.com/api/v2/public/get_volatility_index_data"
+        "?currency={cur}&start_timestamp={a}&end_timestamp={b}&resolution=1D")
+DVOL_DESDE = dt.date(2021, 3, 1)
 
 
 def _raw(url, timeout=30):
@@ -516,6 +524,46 @@ def update_deribit(folder, asset, deadline, today, log=print, since=dt.date(2018
     return rows
 
 
+def parse_dvol(payload):
+    """Respuesta de get_volatility_index_data -> ({AAAA-MM-DD: cierre}, continuation)."""
+    res = payload.get("result") or {}
+    out = {}
+    for it in res.get("data") or []:
+        if len(it) < 5 or it[4] is None:
+            continue
+        day = dt.datetime.fromtimestamp(int(it[0]) / 1000, dt.timezone.utc).date().isoformat()
+        out[day] = repr(float(it[4]))
+    return out, res.get("continuation")
+
+
+def update_dvol(folder, asset, deadline, today, log=print):
+    path = os.path.join(folder, f"dvol_{asset}.csv")
+    rows = _load(path)
+    start = (dt.date.fromisoformat(max(rows)) - dt.timedelta(days=3)) if rows else DVOL_DESDE
+    end = today + dt.timedelta(days=1)
+    n = 0
+    step = dt.timedelta(days=300)  # una vela por día: muy por debajo del máximo por petición
+    while start < end and time.time() < deadline:
+        b = min(start + step, end)
+        a_ms = int(dt.datetime.combine(start, dt.time(), dt.timezone.utc).timestamp() * 1000)
+        b_ms = int(dt.datetime.combine(b, dt.time(), dt.timezone.utc).timestamp() * 1000)
+        for _ in range(20):  # si Deribit corta la respuesta, "continuation" dice hasta dónde seguir
+            got, cont = parse_dvol(json.loads(_raw(DVOL.format(cur=asset.upper(), a=a_ms, b=b_ms)).decode()))
+            rows.update(got)
+            n += len(got)
+            if not cont or not got or int(cont) <= a_ms or int(cont) >= b_ms:
+                break
+            b_ms = int(cont)
+            time.sleep(0.2)
+        start = b
+        time.sleep(0.2)
+    if not rows:
+        raise RuntimeError(f"Deribit DVOL sin datos para {asset}")
+    _save(path, rows, ["date", "close"])
+    log(f"Volatilidad implícita DVOL {asset.upper()}: +{n} ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 # Noticias: GDELT DOC 2.0 (timelinetone = tono medio; timelinevolraw = número de artículos). GDELT pide no más de
 # una petición cada 5 s. Se baja por trozos de 6 meses (para que la resolución sea diaria) y solo lo que falta.
 GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode={mode}&format=csv"
@@ -728,6 +776,8 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
         tareas.append((f"bitmex_{a}", lambda a=a: update_bitmex(folder, a, deadline, log)))
     for a in DERIBIT_SYMS:
         tareas.append((f"deribit_{a}", lambda a=a: update_deribit(folder, a, deadline, today, log)))
+    for a in ("btc", "eth"):
+        tareas.append((f"dvol_{a}", lambda a=a: update_dvol(folder, a, deadline, today, log)))
     for a in BINANCE_SYMS:
         tareas.append((f"binance_{a}", lambda a=a: update_binance(folder, a, deadline, today, log)))
     tareas.append(("oro_paxg", lambda: update_paxg(folder, deadline, today, log)))
