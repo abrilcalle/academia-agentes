@@ -71213,6 +71213,1019 @@
         ],
         "salida_siempre": true
       }
+    },
+    {
+      "nombre": "Corto ETH diario: estrella vespertina en la media de 20 tras un rebote del 7 % bajo la de 50, objetivo el soporte anterior (FinanceFeeds, 21/12/2026)",
+      "fuente": "FinanceFeeds, 'Ethereum Reverses From 1540 Resistance, 1340 Back in Focus' (21/12/2026, https://financefeeds.com/ethereum-reverses-from-1540-resistance-1340-back-in-focus-21-december-2026/): estrella vespertina diaria en la zona de la media de 20 días y el 50 % de Fibonacci, con objetivo bajista en el soporte de 1340 (un 13 % más abajo).",
+      "idea": "Vender ETH en corto en velas diarias cuando, tras rebotar un 7 % en 10 días por debajo de la media de 50, vuelve a cerrar bajo la media de 20, buscando un 12 % de caída y recomprando si el RSI baja de 35.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 20,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "impulso_baja",
+            10,
+            0.07
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            65
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "XRP diario: recuperar la banda central de Bollinger con el MACD girando al alza bajo la media de 50, objetivo la banda superior (CoinEdition, diciembre de 2026)",
+      "fuente": "CoinEdition, 'XRP Price Analysis for December 2026: Can XRP Reclaim $1.01?' (https://coinedition.com/xrp-price-analysis-for-december-2026-can-xrp-reclaim-1-01/): escenario alcista si cierra el día sobre la banda central de Bollinger (media de 20) con el histograma del MACD ya positivo, objetivo la banda superior.",
+      "idea": "Comprar XRP en velas diarias cuando cierra sobre la media de 20 con el MACD girando al alza y el precio aún bajo la media de 50, vendiendo al llegar a 2 desviaciones sobre la media de 20 (banda superior).",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "macd_pos"
+          ],
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            20,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "XRP diario: comprar el suelo del rango de 30 días bajo la media de 20 y añadir si gana un 5 %, objetivo un 10 % (TradingNews, zona 0,90–0,93)",
+      "fuente": "TradingNews, 'XRP Holds $0.9461 Below $1 as ETFs Keep Buying; $1.03 Upside Target Needs a Break of $0.985' (https://www.tradingnews.com/news/xrp-holds-09461-below-1-as-etfs-keep-buying-103-usd-upside-target-needs-a-break-of-0985): zona de compra 0,90–0,93 con stop bajo el mínimo del rango, añadir al cerrar sobre 0,985 y objetivo 1,03.",
+      "idea": "Comprar XRP en velas diarias cuando rebota en el soporte de 30 días con el precio bajo la media de 20, completando la posición si sube un 5 % y vendiendo con un 10 % o en la parte alta del rango.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.1,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.05,
+        "shrink": false,
+        "entry": [
+          [
+            "rebote_soporte",
+            30,
+            0.02
+          ],
+          [
+            "bajo_media",
+            20
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            30,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "SOL diario: compra sobre la banda central con RSI bajo 45 que ya rebota un 3 % en 5 días, objetivo un 8 % y añadir en la ruptura (TradingNews, Solana en 72 $)",
+      "fuente": "TradingNews, 'Solana Holds $72.62 After a 26% November; $78 Upside Target Rides on Tokenized Stocks' (https://www.tradingnews.com/news/solana-holds-7262-after-a-26-november-78-usd-upside-target-rides-on-tokenized-stocks): RSI de 39 subiendo desde sobreventa, precio sobre la banda central de Bollinger, zona de compra 70–72 con stop bajo 69 y objetivos 76–78.",
+      "idea": "Comprar SOL en velas diarias cuando está sobre la media de 20 con el RSI aún bajo 45 pero subiendo un 3 % en 5 días, completando la posición si gana un 4 %, con objetivo del 8 % y salida al perder la media de 20.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.08,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0.04,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "rsi_bajo",
+            14,
+            45
+          ],
+          [
+            "impulso_sube",
+            5,
+            0.03
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "SOL diario: rebote de sobreventa al recuperar la media de 21 tras caer un 15 % en 20 días con RSI aún bajo 40, objetivo un 11 % (CoinCentral)",
+      "fuente": "CoinCentral, 'Solana (SOL) Price Drops Into Oversold Zone as Fed Hike Meets Post-Quantum Progress' (https://coincentral.com/solana-sol-price-drops-into-oversold-zone-as-fed-hike-meets-post-quantum-progress/): RSI diario de 28,8 en sobreventa; escenario alcista si SOL recupera la media de 21 y se mantiene sobre 63, con camino hacia 70.",
+      "idea": "Comprar SOL en velas diarias cuando, tras caer un 15 % en 20 días y con el RSI aún bajo 40, cierra sobre la media de 21, vendiendo con un 11 % o al volver a perder esa media.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.11,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "impulso_baja",
+            20,
+            0.15
+          ],
+          [
+            "rsi_bajo",
+            14,
+            40
+          ],
+          [
+            "sobre_media",
+            21
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "ETH 1 h: comprar el soporte del rango de 48 horas en mercado lateral y vender en la resistencia hasta que rompa (investingLive, Giuseppe Dellamotta)",
+      "fuente": "investingLive, Giuseppe Dellamotta, 'Ethereum's rebound lacks fundamental backing as macro headwinds persist' (https://investinglive.com/cryptocurrency/ethereum-s-rebound-lacks-fundamental-backing-as-macro-headwinds-persist-what-s-next/): en el gráfico de 1 h ETH se mueve en un rango 1610–1750; se compra en el soporte y se vende en la resistencia hasta que haya ruptura.",
+      "idea": "Comprar ETH en velas de 1 h cuando, con el mercado lateral en las últimas 48 horas, rebota en el soporte del rango, vendiendo en la parte alta (1,5 desviaciones sobre la media de 48) o con un 7 %, y cerrando a los 3 días.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.07,
+        "trail": 0,
+        "hold": 3,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "mercado_lateral",
+            48,
+            0.2
+          ],
+          [
+            "rebote_soporte",
+            48,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "z_alto",
+            48,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto ETH 4 h: vender en la resistencia de 40 velas en tendencia bajista bajo la media de 100, objetivo un 18 % (investingLive, vendedores en 1870)",
+      "fuente": "investingLive, Giuseppe Dellamotta (https://investinglive.com/cryptocurrency/ethereum-s-rebound-lacks-fundamental-backing-as-macro-headwinds-persist-what-s-next/): en 4 h los vendedores esperan en la resistencia de 1870 bajo la línea bajista, con stop encima y objetivo 1500.",
+      "idea": "Vender ETH en corto en velas de 4 h cuando, en tendencia bajista eficiente de 50 velas y bajo la media de 100, el precio es rechazado en la resistencia de 40 velas, buscando un 18 % y recomprando si el RSI baja de 30.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.18,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "entry": [
+          [
+            "en_tendencia",
+            50,
+            0.25
+          ],
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "rebote_soporte",
+            40,
+            0.015
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "ETH 4 h: cierre sobre la resistencia de 20 velas con 1,5 veces el volumen y RSI de 4 h sobre 52, aún bajo la media diaria de 50 (Binance Square, 18/12/2026)",
+      "fuente": "Binance Square, '$ETH Market update · 18 December 2026' (https://www.binance.com/en/square/post/400126294687789): RSI de 4 h en 52,8 mientras el diario sigue débil bajo las medias de 50 y 200 días; escenario alcista solo con un cierre de 4 h sobre la resistencia con volumen fuerte.",
+      "idea": "Comprar ETH en velas de 4 h cuando rompe el máximo de 20 velas con 1,5 veces el volumen y el RSI sobre 52, aunque siga bajo la media de 300 velas (unos 50 días), buscando un 3 % y saliendo al perder el mínimo de 10 velas.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.03,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "ruptura_volumen",
+            20,
+            1.5
+          ],
+          [
+            "rsi_alto",
+            14,
+            52
+          ],
+          [
+            "bajo_media",
+            300
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "XRP diario: ruptura del techo de 10 días tras caer un 15 % en 50 días con RSI aún bajo 55 (divergencia alcista de Navidad, BeInCrypto)",
+      "fuente": "BeInCrypto, 'XRP price Christmas bounce test' (https://beincrypto.com/xrp-price-christmas-bounce-test): divergencias alcistas del RSI y del MFI tras mínimos decrecientes; el rebote solo se confirma si supera con fuerza la resistencia que lo frena desde hace dos semanas, y falla con un cierre bajo el soporte.",
+      "idea": "Comprar XRP en velas diarias cuando, tras caer un 15 % en 50 días, rompe el máximo de 10 días con el RSI aún bajo 55, vendiendo con un 12 % o al perder el mínimo de 10 días.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0.12,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "impulso_baja",
+            50,
+            0.15
+          ],
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "rsi_bajo",
+            14,
+            55
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto BTC 1 h: cierre en mínimo de 12 horas por debajo de las medias de 100 y 200 horas tras fallar el rally del fin de semana (investingLive, Greg Michalowski)",
+      "fuente": "investingLive, Greg Michalowski, 'Bitcoin technicals: Weekend rally fails as sellers take back control below the 100 and 200-hour MAs' (https://investinglive.com/cryptocurrency/bitcoin-technicals-weekend-rally-fails-as-sellers-take-back-control-below-the-100-and-200-hour-mas): mientras el precio esté bajo las medias de 100 y 200 horas mandan los vendedores, con objetivos un 5–8 % más abajo.",
+      "idea": "Vender BTC en corto en velas de 1 h cuando cierra en el mínimo de 12 horas por debajo de las medias de 100 y 200 horas, buscando un 5 % y recomprando al recuperar la media de 100.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rompe_maximo",
+            12
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "BTC 1 h: recuperar el máximo de 24 horas por encima de las medias de 100 y 200 horas, objetivo un 5 % (investingLive, Greg Michalowski, puntos de ruptura)",
+      "fuente": "investingLive, Greg Michalowski, 'Bitcoin retraces yesterday's gains. Can buyers hold the break points?' (https://investinglive.com/cryptocurrency/bitcoin-retraces-yesterday-s-gains-can-buyers-hold-the-break-points/): sobre las medias de 100 y 200 horas los compradores siguen al mando; volver sobre el máximo anterior apunta al 38,2 % de Fibonacci y a 50.000 (un 5–7 % más arriba).",
+      "idea": "Comprar BTC en velas de 1 h cuando rompe el máximo de 24 horas estando sobre las medias de 100 y 200 horas, vendiendo con un 5 % o al perder la media de 200 horas.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.05,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "sobre_media",
+            100
+          ],
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "rompe_maximo",
+            24
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            200
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto SOL diario: los rebotes se venden bajo la EMA de 20; vender al marcar mínimo de 30 días bajo la EMA de 20 y la media de 50 (Cointelegraph, Rakesh Upadhyay, 24/12)",
+      "fuente": "Cointelegraph, Rakesh Upadhyay, 'Price predictions 12/24: BTC, ETH, BNB, XRP, SOL, DOGE, ADA, BCH, LINK, HYPE' (https://cointelegraph.com/news/price-predictions-12-24-btc-eth-bnb-xrp-sol-doge-ada-bch-link-hype): SOL no logra superar la EMA de 20, señal de que se venden los rebotes; perder el soporte abriría la caída hacia los siguientes niveles.",
+      "idea": "Vender SOL en corto en velas diarias cuando marca un mínimo de 30 días por debajo de la EMA de 20 y la media de 50, siguiendo la tendencia bajista hasta que el precio recupera la EMA de 20.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Diario: ruptura del cierre máximo de 60 días con salida al perder la media de 60, una pata del conjunto de rupturas de seguimiento de tendencia en cripto (CXO Advisory)",
+      "fuente": "CXO Advisory, 'Crypto-asset Trend Following Strategies' (https://www.cxoadvisory.com/technical-trading/crypto-asset-trend-following-strategies/): resumen de un estudio que compra cuando el cierre diario supera el máximo de N días (5 a 360) con stop móvil en el punto medio entre máximo y mínimo del periodo. Aquí una sola pata de 60 días, con la media de 60 como salida aproximada.",
+      "idea": "Comprar en velas diarias cuando el cierre supera el máximo de 60 días, manteniendo la tendencia hasta que el precio cierra bajo la media de 60 días.",
+      "regla": {
+        "stop": 4,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "rompe_maximo",
+            60
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            60
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "BTC y ETH 1 h: ruptura de la banda superior tras volatilidad baja sobre la EMA de 200 con impulso de 3 velas positivo (Momentum Squeeze Breakout Engine, TradingView)",
+      "fuente": "TradingView, script 'Momentum Squeeze Breakout Engine' (https://de.tradingview.com/script/bN8jxMy5-Momentum-Squeeze-Breakout-Engine/): en 1 h, tras un estrechamiento (Bollinger dentro de Keltner) compra cuando el precio supera la banda superior de Bollinger, sobre la EMA de 200 y con ROC de 3 velas positivo; sale al perder la banda inferior. Aquí el estrechamiento se aproxima con volatilidad de 50 velas baja.",
+      "idea": "Comprar BTC o ETH en velas de 1 h cuando, con volatilidad de 50 velas bajo el 50 %, el precio sube 2 desviaciones sobre su media de 20, está sobre la EMA de 200 y más alto que hace 3 velas, vendiendo al caer 2 desviaciones bajo esa media.",
+      "activos": [
+        "BTC-EUR",
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "vol_baja",
+            50,
+            0.5
+          ],
+          [
+            "z_alto",
+            20,
+            2
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "impulso_sube",
+            3,
+            0
+          ]
+        ],
+        "exit": [
+          [
+            "z_bajo",
+            20,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto BTC 4 h: dominan las ventas agresivas (ratio de compras y ventas del taker bajo neutral) y cierra en mínimo de 10 velas bajo la media de 50 (CryptoPotato, Shayan Markets)",
+      "fuente": "CryptoPotato, Shayan Markets, 'Bitcoin Price Analysis: What's the Most Likely BTC Scenario Over Christmas?' (https://cryptopotato.com/bitcoin-price-analysis-whats-the-most-likely-btc-scenario-over-christmas/): en 4 h falla la ruptura y siguen máximos decrecientes, mientras el ratio de compras y ventas del taker sigue por debajo de neutral (dominan las órdenes de venta).",
+      "idea": "Vender BTC en corto en velas de 4 h cuando el delta de 20 velas muestra dominio de las ventas agresivas y el precio cierra en el mínimo de 10 velas bajo la media de 50, recomprando al recuperar la media de 50.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto",
+        "entry": [
+          [
+            "delta_compra",
+            20,
+            0.03
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rompe_maximo",
+            10
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            50
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto diario: vender el rally fallido (sube un 5 % en 5 días bajo la media de 200 y el MACD gira a la baja), con salida por tiempo a las 5 semanas (Phemex, cómo operar en mercado bajista)",
+      "fuente": "Phemex Blog, 'How to trade crypto in a bear market' (https://phemex.com/blogs/how-to-trade-crypto-in-a-bear-market): abrir cortos solo en tendencia bajista confirmada tras un rally fallido contra la resistencia, no tras caídas en cascada; stop sobre la resistencia y arriesgar un 1–2 % del capital. Sin apalancamiento aquí.",
+      "idea": "Vender en corto en velas diarias cuando, por debajo de la media de 200, el precio ha rebotado un 5 % en 5 días y el MACD gira a la baja, recomprando si el RSI baja de 30 o a los 35 días.",
+      "regla": {
+        "stop": 2,
+        "tp": 0,
+        "trail": 0,
+        "hold": 35,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "impulso_baja",
+            5,
+            0.05
+          ],
+          [
+            "macd_pos"
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "SOL diario: superar la EMA de 20 y la media de 50 con máximo de 40 días, tendencia hasta perder la EMA de 20 (Cointelegraph, Rakesh Upadhyay, cambio de tendencia)",
+      "fuente": "Cointelegraph, Rakesh Upadhyay (https://cointelegraph.com/news/price-predictions-12-24-btc-eth-bnb-xrp-sol-doge-ada-bch-link-hype): para SOL, subir sobre las medias y luego sobre la resistencia señalaría un cambio de tendencia a corto plazo.",
+      "idea": "Comprar SOL en velas diarias cuando rompe el máximo de 40 días estando sobre la EMA de 20 y la media de 50, siguiendo la tendencia con stop móvil del 15 % hasta cerrar bajo la EMA de 20.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0.15,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "sobre_media",
+            50
+          ],
+          [
+            "rompe_maximo",
+            40
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "XRP diario: medias semanales de 5 y 10 semanas (35 y 70 días) al alza sobre la de 30 semanas (210 días), tendencia hasta que se cruzan a la baja (CoinEdition)",
+      "fuente": "CoinEdition (https://coinedition.com/xrp-price-analysis-for-december-2026-can-xrp-reclaim-1-01/): lee la tendencia de XRP con las medias semanales de 5, 10, 30 y 60 semanas, todas sobre el precio en diciembre de 2026 (tendencia bajista). Aquí se usan en días.",
+      "idea": "Comprar XRP en velas diarias cuando la media de 35 días cruza sobre la de 70 con el precio sobre la media de 210 días, vendiendo cuando la de 35 cruza bajo la de 70, con stop móvil del 25 %.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 4,
+        "tp": 0,
+        "trail": 0.25,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.3,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "cruce_alcista",
+            35,
+            70
+          ],
+          [
+            "sobre_media",
+            210
+          ]
+        ],
+        "exit": [
+          [
+            "cruce_bajista",
+            35,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "ETH 4 h: ruptura del triángulo de 60 velas sobre la media de 120 (unos 20 días), tendencia hasta perder la EMA de 120 (Cointelegraph, triángulo simétrico de ETH)",
+      "fuente": "Cointelegraph, Rakesh Upadhyay (https://cointelegraph.com/news/price-predictions-12-24-btc-eth-bnb-xrp-sol-doge-ada-bch-link-hype): ETH forma un triángulo simétrico; un cierre sobre su línea de resistencia y sobre las medias daría ventaja a los compradores.",
+      "idea": "Comprar ETH en velas de 4 h cuando rompe un triángulo de las últimas 60 velas con el precio sobre la media de 120, siguiendo la tendencia hasta cerrar bajo la EMA de 120.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "triangulo",
+            60,
+            0.02
+          ],
+          [
+            "sobre_media",
+            120
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto XRP diario: cierre en mínimo de 30 días bajo las EMAs de 20, 50 y 200 (tendencia bajista confirmada), hasta recuperar la EMA de 20 (TradingNews, invalidación bajo 0,8895)",
+      "fuente": "TradingNews (https://www.tradingnews.com/news/xrp-holds-09461-below-1-as-etfs-keep-buying-103-usd-upside-target-needs-a-break-of-0985): las EMAs de 20, 50 y 200 días están sobre el precio (tendencia bajista); un cierre diario bajo el mínimo de noviembre abre el camino a nuevos mínimos.",
+      "idea": "Vender XRP en corto en velas diarias cuando cierra en el mínimo de 30 días por debajo de las EMAs de 20, 50 y 200, siguiendo la tendencia bajista hasta que recupera la EMA de 20.",
+      "activos": [
+        "XRP-EUR"
+      ],
+      "regla": {
+        "stop": 3,
+        "tp": 0,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_ema",
+            20
+          ],
+          [
+            "sobre_ema",
+            50
+          ],
+          [
+            "sobre_ema",
+            200
+          ],
+          [
+            "rompe_maximo",
+            30
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_ema",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto SOL diario: perder el mínimo de 10 días bajo la banda central con volumen de liquidaciones, objetivo un 9 % (TradingNews, soporte de 71,50)",
+      "fuente": "TradingNews (https://www.tradingnews.com/news/solana-holds-7262-after-a-26-november-78-usd-upside-target-rides-on-tokenized-stocks): perder 71,50, donde hay un grupo de liquidaciones de largos, podría llevar a SOL hacia 65 (un 9 % más abajo).",
+      "idea": "Vender SOL en corto en velas diarias cuando cierra en el mínimo de 10 días bajo la media de 20 con 1,3 veces el volumen normal, buscando un 9 % de caída y recomprando al recuperar la media de 20.",
+      "activos": [
+        "SOL-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.09,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_media",
+            20
+          ],
+          [
+            "rompe_maximo",
+            10
+          ],
+          [
+            "volumen_alto",
+            1.3
+          ]
+        ],
+        "exit": [
+          [
+            "bajo_media",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "BTC 1 h: ruptura al alza del triángulo simétrico de 48 horas, objetivo amplio del 15 % (Ali Martinez en crypto.news, 24/12/2026)",
+      "fuente": "crypto.news, Olivia Stephanie, 'Bitcoin price: $47,000 breakout, $56,000 and $37,000 targets' (24/12/2026, https://crypto.news/bitcoin-price-47000-breakout-56000-37000-targets/): Ali Martinez ve un triángulo simétrico en 1 h; un cierre horario sobre el techo apunta a un +18,5 %.",
+      "idea": "Comprar BTC en velas de 1 h cuando rompe un triángulo de las últimas 48 velas, buscando un 15 % con stop móvil del 6 % y saliendo si pierde el mínimo de 24 horas o a los 14 días.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0.06,
+        "hold": 14,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "entry": [
+          [
+            "triangulo",
+            48,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto BTC 1 h: ruptura a la baja del triángulo simétrico de 48 horas, objetivo amplio del 15 % (Ali Martinez en crypto.news, 24/12/2026)",
+      "fuente": "crypto.news (https://crypto.news/bitcoin-price-47000-breakout-56000-37000-targets/): según Ali Martinez, perder la base del triángulo simétrico de 1 h apunta a una caída del 21,7 %.",
+      "idea": "Vender BTC en corto en velas de 1 h cuando rompe a la baja un triángulo de las últimas 48 velas, buscando un 15 % con stop móvil del 6 % y recomprando si supera el máximo de 24 horas o a los 14 días.",
+      "activos": [
+        "BTC-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.15,
+        "trail": 0.06,
+        "hold": 14,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "salida_siempre": true,
+        "lado": "corto",
+        "entry": [
+          [
+            "triangulo",
+            48,
+            0.01
+          ]
+        ],
+        "exit": [
+          [
+            "pierde_minimo",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "Corto ETH 4 h: vender el rebote hasta la media de 50 por debajo de la de 200, objetivo un 4 % (Babypips Chart Art, Pippo)",
+      "fuente": "Babypips, Pippo, 'Chart Art: ETH struggles below moving averages' (https://www.babypips.com/trading/chart-art-eth-struggles-below-moving-averages-2025-12-25): en 4 h ETH bajo las medias de 50 y 200; escenario más probable: vender los rebotes hacia la media de 50 con stop justo encima, objetivo el soporte un 3–5 % más abajo.",
+      "idea": "Vender ETH en corto en velas de 4 h cuando el precio ha subido por encima de la media de 50 pero sigue bajo la de 200, buscando un 4 % y cerrando a los 5 días.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.04,
+        "trail": 0,
+        "hold": 5,
+        "sizing": "riesgo",
+        "frac": 0.2,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "lado": "corto",
+        "entry": [
+          [
+            "sobre_media",
+            200
+          ],
+          [
+            "bajo_media",
+            50
+          ]
+        ],
+        "exit": [
+          [
+            "rsi_alto",
+            14,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "nombre": "ETH 4 h: doble suelo tras la limpieza de mínimos bajo la media de 200, objetivo un 7 % (Babypips Chart Art, Pippo, escenario de giro)",
+      "fuente": "Babypips, Pippo (https://www.babypips.com/trading/chart-art-eth-struggles-below-moving-averages-2025-12-25): alternativa alcista: esperar una barrida hacia el soporte que aguante y forme un giro, con objetivo la resistencia de la media de 200.",
+      "idea": "Comprar ETH en velas de 4 h cuando completa un doble suelo de las últimas 40 velas por debajo de la media de 200, vendiendo con un 7 % o al llegar a la media de 200.",
+      "activos": [
+        "ETH-EUR"
+      ],
+      "regla": {
+        "stop": 2,
+        "tp": 0.07,
+        "trail": 0,
+        "hold": 0,
+        "sizing": "riesgo",
+        "frac": 0.25,
+        "be": 0,
+        "stall": 0,
+        "pyr": 0,
+        "shrink": false,
+        "entry": [
+          [
+            "doble_suelo",
+            40,
+            0.015
+          ],
+          [
+            "bajo_media",
+            200
+          ]
+        ],
+        "exit": [
+          [
+            "sobre_media",
+            200
+          ]
+        ]
+      }
     }
   ]
 }
