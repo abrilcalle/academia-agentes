@@ -202,5 +202,9 @@
  {
   "fecha": "2026-12-25",
   "texto": "Probado hoy sin éxito (no se cambia nada): una parte fija comprada cuando el precio supera su media de 20 días, quitar el filtro de tendencia a los agentes de ruptura y las ≈ 180 ideas de internet de la última semana tal cual (algunas de rebote y de corto): ganan en un año de 2022–23 y pierden en el otro o en otros mercados."
+ },
+ {
+  "fecha": "2026-12-26",
+  "texto": "Cada noche se descarga también la volatilidad implícita de las opciones de bitcoin y ether (índice DVOL de Deribit, desde 2021), para ver si el miedo en las opciones avisa de los suelos y rebotes. Probado hoy: no avisa mejor que el azar, así que ningún agente lo usa todavía."
  }
 ]
