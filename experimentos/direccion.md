@@ -124,3 +124,4 @@ Se mantienen solo estos límites, porque protegen el objetivo en vez de frenarlo
 - **Sin apalancamiento ni martingala:** una racha mala lo puede llevar todo a cero, y la caída máxima del 25 % dejaría de tener sentido.
 - **Nada pasa a dinero real ni se conectan claves de Bitvavo** sin que Abril lo decida.
 - Todo tiene que poder hacerse por la API de Bitvavo (los cortos, en simulación, aunque aún no estén en la API).
+- ❌ **(27/12 15:05) Comité v2 con TODOS los datos externos nuevos (prima de Coinbase, DVOL, GDELT, Wikipedia, macro…) + patrones, logística y árboles:** ningún lado/plazo gana en 2022, 2023 y 2024–25 a la vez; aprende el tipo de año, como el filtro de tendencia. No se integra. El comité queda cerrado salvo dato realmente distinto (interés abierto, liquidaciones, libro de órdenes).
