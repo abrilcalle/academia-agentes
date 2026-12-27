@@ -564,6 +564,113 @@ def update_dvol(folder, asset, deadline, today, log=print):
     return rows
 
 
+# Prima de Coinbase (27/12/2026): precio horario de BTC/ETH en Coinbase (USD) y en Binance (USDT). La diferencia
+# (Coinbase / Binance - 1) mide si compran más los inversores de EE. UU. (CryptoQuant la usa como señal de suelos).
+# cb_<a>_1h.csv y bn_<a>_1h.csv (ts,close), ts = AAAA-MM-DDTHH:00 UTC (apertura de la vela). Desde 2018.
+CB_CANDLES = "https://api.exchange.coinbase.com/products/{sym}/candles?granularity=3600&start={a}&end={b}"
+CB_SYMS = {"btc": "BTC-USD", "eth": "ETH-USD"}
+BN_1H_ZIP = "https://data.binance.vision/data/spot/monthly/klines/{sym}/1h/{sym}-1h-{ym}.zip"
+BN_1H_DAY_ZIP = "https://data.binance.vision/data/spot/daily/klines/{sym}/1h/{sym}-1h-{d}.zip"
+BN_SYMS = {"btc": "BTCUSDT", "eth": "ETHUSDT"}
+PRIMA_DESDE = dt.date(2018, 1, 1)
+
+
+def parse_cb(payload):
+    out = {}
+    for it in payload or []:
+        if len(it) < 5:
+            continue
+        ts = dt.datetime.fromtimestamp(int(it[0]), dt.timezone.utc)
+        out[ts.strftime("%Y-%m-%dT%H:%M")] = repr(float(it[4]))
+    return out
+
+
+def update_coinbase(folder, asset, deadline, today, log=print):
+    path = os.path.join(folder, f"cb_{asset}_1h.csv")
+    rows = _load(path)
+    start = (dt.datetime.fromisoformat(max(rows)) - dt.timedelta(hours=6)) if rows else \
+        dt.datetime.combine(PRIMA_DESDE, dt.time())
+    end = dt.datetime.combine(today + dt.timedelta(days=1), dt.time())
+    n, vacios = 0, 0
+    step = dt.timedelta(hours=300)  # máximo de Coinbase por petición
+    while start < end and time.time() < deadline:
+        b = min(start + step, end)
+        url = CB_CANDLES.format(sym=CB_SYMS[asset], a=start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                b=b.strftime("%Y-%m-%dT%H:%M:%SZ"))
+        got = {}
+        for intento in range(3):
+            try:
+                got = parse_cb(json.loads(_raw(url).decode()))
+                break
+            except urllib.error.HTTPError as e:
+                if e.code != 429 or intento == 2:
+                    raise
+                time.sleep(2)
+        if got:
+            rows.update(got)
+            n += len(got)
+        else:
+            vacios += 1
+            if vacios >= 30 and not rows:
+                raise RuntimeError(f"Coinbase sin datos para {CB_SYMS[asset]}")
+        start = b
+        time.sleep(0.15)
+    if rows:
+        _save(path, rows, ["ts", "close"])
+        log(f"Coinbase {CB_SYMS[asset]} 1h: +{n} ({min(rows)} -> {max(rows)})")
+    return rows
+
+
+def parse_klines_1h_zip(blob):
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            for row in csv.reader(io.StringIO(z.read(name).decode())):
+                if len(row) < 5 or not row[0].strip().isdigit():
+                    continue
+                t = int(row[0])
+                t = t / 1e6 if t > 1e14 else t / 1e3
+                out[dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")] = repr(float(row[4]))
+    return out
+
+
+def update_binance_1h(folder, asset, deadline, today, log=print):
+    sym = BN_SYMS[asset]
+    path = os.path.join(folder, f"bn_{asset}_1h.csv")
+    rows = _load(path)
+    have = {}
+    for k in rows:
+        have[k[:7]] = have.get(k[:7], 0) + 1
+    y, m, n = PRIMA_DESDE.year, PRIMA_DESDE.month, 0
+    while (y, m) < (today.year, today.month) and time.time() < deadline:
+        ym = f"{y}-{m:02d}"
+        if have.get(ym, 0) < 600:  # mes incompleto o sin bajar
+            try:
+                got = parse_klines_1h_zip(_raw(BN_1H_ZIP.format(sym=sym, ym=ym), timeout=60))
+                rows.update(got)
+                n += len(got)
+            except Exception:  # noqa: BLE001  (el mes recién cerrado puede tardar en publicarse)
+                pass
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    d = dt.date(today.year, today.month, 1)  # mes en curso: ficheros diarios
+    while d < today and time.time() < deadline:
+        if not any(k.startswith(d.isoformat()) for k in rows):
+            try:
+                got = parse_klines_1h_zip(_raw(BN_1H_DAY_ZIP.format(sym=sym, d=d.isoformat())))
+                rows.update(got)
+                n += len(got)
+            except Exception:  # noqa: BLE001
+                pass
+        d += dt.timedelta(days=1)
+    if not rows:
+        raise RuntimeError(f"data.binance.vision sin {sym} 1h")
+    _save(path, rows, ["ts", "close"])
+    log(f"Binance {sym} 1h: +{n} ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 # Noticias: GDELT DOC 2.0 (timelinetone = tono medio; timelinevolraw = número de artículos). GDELT pide no más de
 # una petición cada 5 s. Se baja por trozos de 6 meses (para que la resolución sea diaria) y solo lo que falta.
 GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode={mode}&format=csv"
@@ -781,6 +888,9 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
     for a in BINANCE_SYMS:
         tareas.append((f"binance_{a}", lambda a=a: update_binance(folder, a, deadline, today, log)))
     tareas.append(("oro_paxg", lambda: update_paxg(folder, deadline, today, log)))
+    for a in CB_SYMS:
+        tareas.append((f"prima_cb_{a}", lambda a=a: update_coinbase(folder, a, deadline, today, log)))
+        tareas.append((f"prima_bn_{a}", lambda a=a: update_binance_1h(folder, a, deadline, today, log)))
     for sid in FRED_SERIES:
         tareas.append((f"fred_{sid}", lambda sid=sid: update_fred(folder, sid, log)))
     tareas.append(("cboe_vix", lambda: update_cboe_vix(folder, log)))
