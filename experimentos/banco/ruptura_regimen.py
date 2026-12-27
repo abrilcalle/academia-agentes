@@ -1,72 +1,66 @@
-"""(24/12/2026 21:05) ¿El corto de ruptura de 4 h gana solo en años bajistas porque el filtro del equipo (media de 50 días
-bajando) es demasiado blando? Pista de las 10:05: Ruptura 4h ↓ gana claro en 2022 y pierde en 2023 y 2024-25.
-Hipótesis general: exigir un régimen bajista más largo y claro (bajo la media de 100/200, media de 50 bajando 30 días,
-caída de 60/90 días, BTC también bajista, la mayoría de las 4 cripto bajistas) quita los cortos de los años de subida.
-Base = regla en vivo (20 velas, 2,5x volumen, 3 días, stop 5 %) CON el filtro del equipo (cierre del día anterior bajo su
-media de 50 y la media bajando en 10 días). Familias fijas; se elige SOLO con 2018-21 (media x raíz de n, n >= 40 y que
-supere a la base); 2022, 2023 validación; 2024-25 informativo. Azar 200 veces (z) y 4 h tarde. Uso: python3 ruptura_regimen.py"""
+"""(27/12/2026 21:05) ¿Funcionan mejor las rupturas cuando el mercado está en RÉGIMEN DE TENDENCIA (persistente) y peor en
+régimen de vaivén (anti-persistente)? Medidas de régimen nunca usadas como filtro de las rupturas (los filtros de vela,
+compresión, impulso, amplitud y hora ya se probaron; el ratio de eficiencia solo como puerta del equipo, 12/11):
+  vr6_30 / vr6_90 = razón de varianzas (Lo-MacKinlay) de 6 velas de 4 h frente a 1 vela, en los últimos 30 / 90 días
+                    (> 1: los movimientos se encadenan; < 1: se deshacen)
+  vr24_90         = igual con 24 velas (4 días) en 90 días
+  ac1_30          = autocorrelación de primer orden de los rendimientos de 4 h (o 1 h) en 30 días
+  hurst_90        = exponente de Hurst (pendiente log-log de la desviación de sumas a 1..32 velas) en 90 días
+  er_30           = ratio de eficiencia de Kaufman del precio diario en 30 días (|cambio neto| / suma de |cambios|)
+Mismo método que ruptura_filtro / ruptura_compresion / ruptura_amplitud: umbral (33/50/67 % alto o bajo) elegido SOLO con
+2018-21, medido en 2022, 2023 y 2024-25 con permutaciones dentro de cada año. 2026 no se usa."""
 import sys, numpy as np, pandas as pd
-sys.argv = sys.argv[:1] + ['/home/claude/academia-agentes/data']
-import ruptura_agente as ra
-N, V, HD, STOP, LADO = 20, 2.5, 3, 0.05, -1
-
-def diario(df):
+sys.path.insert(0, '.')
+from ruptura_filtro import load, REGLAS, PER
+from ruptura_amplitud import señales, operaciones
+AS = ('btc', 'eth', 'xrp', 'sol')
+def vr(r, q, w):
+    v1 = r.rolling(w).var(); rq = r.rolling(q).sum(); vq = rq.rolling(w).var()
+    return vq / (q * v1)
+def rasgos(df, bpd):
+    r = np.log(df.close).diff()
+    f = pd.DataFrame(index=df.index)
+    f['vr6_30'] = vr(r, 6, 30 * bpd); f['vr6_90'] = vr(r, 6, 90 * bpd); f['vr24_90'] = vr(r, 24, 90 * bpd)
+    f['ac1_30'] = r.rolling(30 * bpd).corr(r.shift(1))
+    # Hurst simple: var de sumas de k velas ~ k^(2H), k = 1,2,4,8,16,32, ventana 90 días
+    ks = [1, 2, 4, 8, 16, 32]; lv = []
+    for k in ks: lv.append(np.log(r.rolling(k).sum().rolling(90 * bpd).var()))
+    L = np.vstack([x.values for x in lv]); lk = np.log(ks); lk = lk - lk.mean()
+    f['hurst_90'] = (lk[:, None] * (L - L.mean(0))).sum(0) / (lk ** 2).sum() / 2
     d = df.close.resample('1D').last().dropna()
-    out = pd.DataFrame(index=d.index)
-    for k in (50, 100, 200): out[f'ma{k}'] = d.rolling(k).mean()
-    out['c'] = d
-    out['eq'] = (d < out.ma50) & (out.ma50 < out.ma50.shift(10))          # filtro actual del equipo (bajista)
-    out['ma100'] = d < out.ma100; out['ma200'] = d < out.ma200
-    out['pend30'] = out.ma50 < out.ma50.shift(30)
-    out['r60'] = d / d.shift(60) - 1 < 0; out['r90'] = d / d.shift(90) - 1 < 0
-    out['r60_10'] = d / d.shift(60) - 1 < -0.10
-    out['ma50_200'] = out.ma50 < out.ma200
-    return out.shift(1)  # dato del día anterior (sin mirar el futuro)
-D1 = {a: diario(df) for a, df in ra.DATA.items()}
-mayoria = sum(D1[a]['eq'].astype(float).reindex(D1['btc'].index).fillna(0) for a in D1) >= 3
-FAMS = ['ma100', 'ma200', 'pend30', 'r60', 'r90', 'r60_10', 'ma50_200', 'btc_eq', 'mayoria3']
-def mask(a, df, fam):
-    dd = df.index.normalize()
-    m = D1[a]['eq'].reindex(dd).fillna(False).values.astype(bool)
-    if fam is None: return m
-    if fam == 'btc_eq': g = D1['btc']['eq']
-    elif fam == 'mayoria3': g = mayoria
-    else: g = D1[a][fam]
-    return m & g.reindex(dd).fillna(False).values.astype(bool)
-def evalf(fam, delay=0, rng=None, NS=0, sin_filtro=False):
-    res = {}
-    for pn, (y0, y1) in ra.PER.items():
-        allr, rnd = [], []
-        for a, df in ra.DATA.items():
-            yr = df.index.year.values; m = (yr >= y0) & (yr <= y1)
-            if m.sum() < 500: continue
-            s = ra.signal(df, N, V, LADO) & m
-            if not sin_filtro: s = s & mask(a, df, fam)
-            c = df.close.values
-            r = ra.trades(c, np.where(s)[0], HD * 6, STOP, LADO, delay); allr.append(r)
-            if NS and len(r):
-                pool_ = np.where(m)[0]; k = len(r)
-                rnd.append([ra.trades(c, np.sort(rng.choice(pool_, k, replace=False)), HD * 6, STOP, LADO, delay)[:k].mean() for _ in range(NS)])
-        r = np.concatenate(allr) if allr else np.array([])
-        row = dict(n=len(r), hit=(r > 0).mean() if len(r) else np.nan, media=r.mean() if len(r) else np.nan, suma=r.sum())
-        if NS and rnd:
-            w = np.array([len(x) for x in allr if len(x)], float); rb = (np.array(rnd) * w[:, None]).sum(0) / w.sum()
-            row['z'] = (row['media'] - rb.mean()) / (rb.std() + 1e-12)
-        res[pn] = row
-    return res
-fmt = lambda e: ' | '.join(f"{p}: n {e[p]['n']} hit {e[p]['hit']:.2f} media {100*e[p]['media']:+.2f}% suma {100*e[p]['suma']:+.0f}%" + (f" z {e[p]['z']:+.1f}" if 'z' in e[p] else '') for p in e)
-rng = np.random.default_rng(0)
-print('SIN FILTRO      ', fmt(evalf(None, 0, rng, 200, sin_filtro=True)))
-base = evalf(None, 0, rng, 200); sb = base['entreno']['media'] * np.sqrt(base['entreno']['n'])
-print(f'BASE equipo (score {sb:.3f})', fmt(base))
-rows = []
-for fam in FAMS:
-    e = evalf(fam); t = e['entreno']; sc = t['media'] * np.sqrt(t['n']) if t['n'] >= 40 else -9
-    rows.append((sc, fam)); print(f'  {sc:+.3f} {fam:10s}', fmt(e))
-rows.sort(key=lambda x: -x[0]); sc, fam = rows[0]
-if sc <= sb: print('NINGUNA mejora a la base en el entreno')
-else:
-    print('ELEGIDA (solo 2018-21):', fam)
-    print('  al cierre:', fmt(evalf(fam, 0, rng, 200)))
-    print('  4 h tarde:', fmt(evalf(fam, 1, rng, 200)))
-print('base 4 h tarde:', fmt(evalf(None, 1, rng, 200)))
+    er = (d - d.shift(30)).abs() / d.diff().abs().rolling(30).sum()
+    f['er_30'] = er.shift(1).reindex(df.index.normalize()).values  # día anterior completo
+    return f
+if __name__ == '__main__':
+    rng = np.random.default_rng(5)
+    for nombre, R in REGLAS.items():
+        bpd = 6 if R['tf'] == '4h' else 24
+        Ts = []
+        for a in AS:
+            df = load(a, R['tf']); sig, _ = señales(df, R)
+            T = operaciones(df, sig, R, bpd); F = rasgos(df, bpd)
+            for c in F: T[c] = F[c].reindex(T.ts).values
+            T['a'] = a; Ts.append(T)
+        T = pd.concat(Ts, ignore_index=True); T['y'] = T.ts.dt.year
+        def per(p): y0, y1 = PER[p]; return T[(T.y >= y0) & (T.y <= y1)]
+        print(f'\n===== {nombre}: base ' + ' | '.join(f'{p} {len(per(p))} op {100*per(p).r.mean():+.2f} %' for p in PER), flush=True)
+        for f in ('vr6_30', 'vr6_90', 'vr24_90', 'ac1_30', 'hurst_90', 'er_30'):
+            tr = per('entreno').dropna(subset=[f]); best = None
+            for q in (0.33, 0.5, 0.67):
+                th = tr[f].quantile(q)
+                for d in ('alto', 'bajo'):
+                    keep = tr[f] >= th if d == 'alto' else tr[f] <= th
+                    if keep.sum() < 20: continue
+                    sc = tr.r[keep].mean() * np.sqrt(keep.sum())
+                    if best is None or sc > best[0]: best = (sc, th, d)
+            _, th, d = best; out, gains = [], []
+            rho = []
+            for p in ('entreno', '2022', '2023', '2024-25'):
+                P = per(p).dropna(subset=[f]); k = P[f] >= th if d == 'alto' else P[f] <= th
+                rho.append(f"{P[f].corr(P.r, method='spearman'):+.2f}")
+                out.append(f"{p}: {int(k.sum())}/{len(P)} {100*P.r[k].mean():+.2f} (resto {100*P.r[~k].mean():+.2f}; total {100*P.r[k].sum():.0f} de {100*P.r.sum():.0f})")
+                if p != 'entreno' and 0 < k.sum() < len(P):
+                    obs = P.r[k].mean() - P.r.mean()
+                    null = [P.r.values[rng.permutation(k.values)].mean() - P.r.mean() for _ in range(1000)]
+                    gains.append(f"{p} {100*obs:+.2f} (p {(np.array(null) >= obs).mean():.2f})")
+            print(f'  {f:8s} {d} {th:.3g} -> ' + ' | '.join(out) + f' || rho {"/".join(rho)} || mejora: ' + ', '.join(gains), flush=True)
