@@ -1,0 +1,270 @@
+{
+"fecha": "2026-12-28 21:05",
+"nota": "Reglas de Bitfinex elegidas SOLO con 2018-21 (exceso > 0 al cierre y un día tarde, >= 20 op., y en 2018-19 y 2020-21 por separado). Se validan sin tocar en 2022, 2023 y 2024-25.",
+"reglas": [
+{
+"activo": "btc",
+"H": 1,
+"lado": "alza",
+"regla": "z90 ratio largos<-1.5"
+},
+{
+"activo": "btc",
+"H": 1,
+"lado": "corto",
+"regla": "cortos suben 7d (10% alto)"
+},
+{
+"activo": "btc",
+"H": 1,
+"lado": "alza",
+"regla": "cortos bajan 7d (10% bajo)"
+},
+{
+"activo": "btc",
+"H": 1,
+"lado": "alza",
+"regla": "largos suben 7d (10% alto)"
+},
+{
+"activo": "btc",
+"H": 1,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "btc",
+"H": 1,
+"lado": "corto",
+"regla": "cortos p365>0.9"
+},
+{
+"activo": "btc",
+"H": 1,
+"lado": "corto",
+"regla": "largos p365>0.9"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "corto",
+"regla": "z90 ratio largos>1.5"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "alza",
+"regla": "z90 ratio largos<-1.5"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "corto",
+"regla": "p365 ratio largos>0.9"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "corto",
+"regla": "cortos suben 7d (10% alto)"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "alza",
+"regla": "cortos bajan 7d (10% bajo)"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "alza",
+"regla": "largos suben 7d (10% alto)"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "corto",
+"regla": "cortos p365>0.9"
+},
+{
+"activo": "btc",
+"H": 3,
+"lado": "corto",
+"regla": "largos p365>0.9"
+},
+{
+"activo": "btc",
+"H": 7,
+"lado": "corto",
+"regla": "z90 ratio largos>1.5"
+},
+{
+"activo": "btc",
+"H": 7,
+"lado": "alza",
+"regla": "cortos bajan 7d (10% bajo)"
+},
+{
+"activo": "btc",
+"H": 7,
+"lado": "alza",
+"regla": "largos suben 7d (10% alto)"
+},
+{
+"activo": "btc",
+"H": 7,
+"lado": "corto",
+"regla": "cortos p365>0.9"
+},
+{
+"activo": "btc",
+"H": 7,
+"lado": "corto",
+"regla": "largos p365>0.9"
+},
+{
+"activo": "eth",
+"H": 1,
+"lado": "alza",
+"regla": "cortos bajan 7d (10% bajo)"
+},
+{
+"activo": "eth",
+"H": 1,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "eth",
+"H": 3,
+"lado": "alza",
+"regla": "z90 ratio largos<-1.5"
+},
+{
+"activo": "eth",
+"H": 3,
+"lado": "corto",
+"regla": "cortos suben 7d (10% alto)"
+},
+{
+"activo": "eth",
+"H": 3,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "eth",
+"H": 7,
+"lado": "alza",
+"regla": "z90 ratio largos<-1.5"
+},
+{
+"activo": "eth",
+"H": 7,
+"lado": "alza",
+"regla": "cortos bajan 7d (10% bajo)"
+},
+{
+"activo": "eth",
+"H": 7,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "xrp",
+"H": 1,
+"lado": "corto",
+"regla": "z90 ratio largos>1.5"
+},
+{
+"activo": "xrp",
+"H": 1,
+"lado": "corto",
+"regla": "cortos suben 7d (10% alto)"
+},
+{
+"activo": "xrp",
+"H": 1,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "xrp",
+"H": 1,
+"lado": "corto",
+"regla": "largos p365>0.9"
+},
+{
+"activo": "xrp",
+"H": 3,
+"lado": "corto",
+"regla": "z90 ratio largos>1.5"
+},
+{
+"activo": "xrp",
+"H": 3,
+"lado": "alza",
+"regla": "z90 ratio largos<-1.5"
+},
+{
+"activo": "xrp",
+"H": 3,
+"lado": "corto",
+"regla": "cortos suben 7d (10% alto)"
+},
+{
+"activo": "xrp",
+"H": 3,
+"lado": "alza",
+"regla": "cortos bajan 7d (10% bajo)"
+},
+{
+"activo": "xrp",
+"H": 3,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "xrp",
+"H": 3,
+"lado": "corto",
+"regla": "largos p365>0.9"
+},
+{
+"activo": "xrp",
+"H": 7,
+"lado": "corto",
+"regla": "z90 ratio largos>1.5"
+},
+{
+"activo": "xrp",
+"H": 7,
+"lado": "alza",
+"regla": "z90 ratio largos<-1.5"
+},
+{
+"activo": "xrp",
+"H": 7,
+"lado": "corto",
+"regla": "cortos suben 7d (10% alto)"
+},
+{
+"activo": "xrp",
+"H": 7,
+"lado": "alza",
+"regla": "largos bajan 7d (10% bajo)"
+},
+{
+"activo": "xrp",
+"H": 7,
+"lado": "corto",
+"regla": "largos p365>0.9"
+}
+]
+}

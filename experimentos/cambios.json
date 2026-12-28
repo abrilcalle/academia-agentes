@@ -226,5 +226,9 @@
  {
   "fecha": "2026-12-28",
   "texto": "La descarga de posiciones de Bitfinex va ahora antes que las noticias, más despacio y esperando más cuando Bitfinex bloquea, para tener antes el historial y poder probar si los largos y cortos abiertos avisan de rebotes y caídas."
+ },
+ {
+  "fecha": "2026-12-28",
+  "texto": "Probado hoy sin éxito (no se cambia nada): las posiciones al alza y a la baja de los operadores de Bitfinex. Las reglas que acertaban en 2018–21 (muchos apostando al alza → bajada; cierran en masa → rebote) fallan en 2022, así que ningún agente las usa."
  }
 ]
