@@ -621,6 +621,66 @@ def update_coinbase(folder, asset, deadline, today, log=print):
     return rows
 
 
+# Posiciones con margen de Bitfinex (28/12/2026): tamaño total de los largos y de los cortos abiertos con margen
+# (pos.size, en BTC/ETH), dato de POSICIONAMIENTO con historial gratis (el único: interés abierto y liquidaciones no lo
+# son). API pública, solo resolución de 1 minuto (10.000 por petición ≈ 7 días): se guarda el valor de cada hora en
+# bfx_<activo>_<long|short>_1h.csv (ts,size), incremental.
+BFX = ("https://api-pub.bitfinex.com/v2/stats1/pos.size:1m:{sym}:{lado}/hist"
+       "?sort=1&limit=10000&start={a}")
+BFX_SYMS = {"btc": "tBTCUSD", "eth": "tETHUSD"}
+BFX_DESDE = dt.date(2018, 1, 1)
+
+
+def parse_bfx(payload):
+    out = {}
+    for it in payload or []:
+        if len(it) < 2 or it[1] is None:
+            continue
+        ts = dt.datetime.fromtimestamp(int(it[0]) / 1000, dt.timezone.utc)
+        k = ts.strftime("%Y-%m-%dT%H:00")
+        if k not in out:  # primer minuto de cada hora
+            out[k] = repr(float(it[1]))
+    return out
+
+
+def update_bitfinex(folder, asset, lado, deadline, today, log=print):
+    path = os.path.join(folder, f"bfx_{asset}_{lado}_1h.csv")
+    rows = _load(path)
+    start = (dt.datetime.fromisoformat(max(rows)) + dt.timedelta(hours=1)) if rows else \
+        dt.datetime.combine(BFX_DESDE, dt.time())
+    start = start.replace(tzinfo=dt.timezone.utc)
+    end = dt.datetime.combine(today + dt.timedelta(days=1), dt.time(), dt.timezone.utc)
+    n, pet = 0, 0
+    while start < end and time.time() < deadline:
+        url = BFX.format(sym=BFX_SYMS[asset], lado=lado, a=int(start.timestamp() * 1000))
+        payload = None
+        for intento in range(4):
+            try:
+                payload = json.loads(_raw(url).decode())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code not in (429, 500, 502, 503) or intento == 3:
+                    raise
+                time.sleep(20 * (intento + 1))
+        pet += 1
+        if not payload:
+            start += dt.timedelta(days=7)
+            continue
+        got = parse_bfx(payload)
+        for k, v in got.items():
+            rows.setdefault(k, v)
+        n += len(got)
+        last = dt.datetime.fromtimestamp(int(payload[-1][0]) / 1000, dt.timezone.utc)
+        start = max(last + dt.timedelta(minutes=1), start + dt.timedelta(hours=1))
+        if pet % 50 == 0 and rows:
+            _save(path, rows, ["ts", "size"])
+        time.sleep(1.0)
+    if rows:
+        _save(path, rows, ["ts", "size"])
+        log(f"Bitfinex {BFX_SYMS[asset]} {lado}: +{n} horas ({min(rows)} -> {max(rows)}, {pet} peticiones)")
+    return rows
+
+
 def parse_klines_1h_zip(blob):
     out = {}
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
@@ -913,6 +973,10 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
         for tema in GDELT_TEMAS:
             tareas.append((f"gdelt_{modo}_{tema}",
                            lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
+    for a in BFX_SYMS:
+        for lado in ("long", "short"):
+            tareas.append((f"bitfinex_{a}_{lado}",
+                           lambda a=a, lado=lado: update_bitfinex(folder, a, lado, deadline, today, log)))
     if solo:
         tareas = [t for t in tareas if t[0].startswith(solo)]
     for name, fn in tareas:
