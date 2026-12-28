@@ -11,7 +11,7 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: "15 * * * *"   # noticias GDELT por trozos (GitHub recibe 429 si se pregunta mucho; GitHub salta muchas programadas: cada hora desde el 11/12/2026); al estar al día tarda 1-2 min
+    - cron: "15 * * * *"   # noticias GDELT y posiciones de Bitfinex (28/12/2026) por trozos (GitHub recibe 429 si se pregunta mucho; GitHub salta muchas programadas: cada hora desde el 11/12/2026); al estar al día tarda 1-2 min
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then SOLO='"gdelt"'; elif [ -n "${{ github.event.inputs.solo }}" ]; then SOLO='"${{ github.event.inputs.solo }}"'; else SOLO=None; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then SOLO='("gdelt", "bitfinex")'; elif [ -n "${{ github.event.inputs.solo }}" ]; then SOLO='"${{ github.event.inputs.solo }}"'; else SOLO=None; fi
           python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=1800, solo=$SOLO)"
       - name: Guardar
         run: |

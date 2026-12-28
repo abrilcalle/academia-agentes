@@ -624,7 +624,8 @@ def update_coinbase(folder, asset, deadline, today, log=print):
 # Posiciones con margen de Bitfinex (28/12/2026): tamaño total de los largos y de los cortos abiertos con margen
 # (pos.size, en BTC/ETH), dato de POSICIONAMIENTO con historial gratis (el único: interés abierto y liquidaciones no lo
 # son). API pública, solo resolución de 1 minuto (10.000 por petición ≈ 7 días): se guarda el valor de cada hora en
-# bfx_<activo>_<long|short>_1h.csv (ts,size), incremental.
+# bfx_<activo>_<long|short>_1h.csv (ts,size), incremental. Bitfinex da 429 tras ~20 peticiones seguidas por serie, así
+# que el historial (≈ 420 peticiones por serie) se completa con el flujo datos-externos de cada hora.
 BFX = ("https://api-pub.bitfinex.com/v2/stats1/pos.size:1m:{sym}:{lado}/hist"
        "?sort=1&limit=10000&start={a}")
 BFX_SYMS = {"btc": "tBTCUSD", "eth": "tETHUSD"}
@@ -654,7 +655,7 @@ def update_bitfinex(folder, asset, lado, deadline, today, log=print):
     while start < end and time.time() < deadline:
         url = BFX.format(sym=BFX_SYMS[asset], lado=lado, a=int(start.timestamp() * 1000))
         payload, err = None, None
-        for intento in range(4):
+        for intento in range(2):  # Bitfinex corta tras ~20 peticiones seguidas: se sigue en la próxima ejecución
             try:
                 payload = json.loads(_raw(url).decode())
                 err = None
