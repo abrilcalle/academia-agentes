@@ -3090,3 +3090,10 @@ Regla: se ajusta solo con entreno (2018–21) y validación (2022–23); 2026 y 
 - **Datos:** ninguno todavía (el historial no llega a 2022). 2026 no se usará.
 - **Conclusión:** sin resultado hoy; no se integra nada en cómo operan los equipos. Se lanza cuando `bfx_*` llegue a 12/2025.
 - **Para próximas vueltas:** lanzar `bfx_prev.py` (comprobar antes que no hay huecos grandes en las series). No repetir lo del filtro y los cortos de esta semana.
+
+## 2026-12-28 15:05 (hora de Madrid) — Desbloquear el historial de Bitfinex (paso siguiente del plan, `bfx_prev.py`, esperaba datos) → **arreglada la descarga; la prueba sigue esperando**
+- **Comprobación técnica:** `main` al día, sin incidencias. GitHub no lanzó ninguna ejecución programada de `datos-externos` desde las 09:54 UTC (salta muchas). Además, en las programadas **GDELT iba antes que Bitfinex** y se comía los 30 min: las series de ETH ni existían.
+- **Lanzado a mano** (`workflow_dispatch`, solo bitfinex, 14:04 UTC): BTC largos 2018-07 → 2018-12 (23 peticiones), ETH largos 2018-01 → 2018-04 (15), cortos 0. Tras ~20 peticiones Bitfinex bloquea **más de 65 s** (dos reintentos con 65 s fallaban).
+- **Qué cambié (infraestructura, se queda):** `src/externo.py` → Bitfinex antes que GDELT (GDELT está descartado desde el 20/12), el tiempo restante se reparte entre las 4 series pendientes (avanzan todas), hasta 6 reintentos con espera creciente (65 → 180 s) y 4 s entre peticiones (antes 2,5). `datos-externos.yml` programado: `("bitfinex", "gdelt")`. Probado en local con una API simulada (4 ficheros, reparto correcto).
+- **Datos:** ninguno de precios; nada de 2026.
+- **Conclusión:** sin resultado de previsión hoy. Para próximas vueltas: mirar cuántas peticiones por ejecución salen ahora; si siguen ≈ 40 por hora, lanzar a mano en cada vuelta; lanzar `bfx_prev.py` cuando las 4 series lleguen a 12/2025.

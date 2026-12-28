@@ -35,7 +35,7 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then SOLO='("gdelt", "bitfinex")'; elif [ -n "${{ github.event.inputs.solo }}" ]; then SOLO='"${{ github.event.inputs.solo }}"'; else SOLO=None; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then SOLO='("bitfinex", "gdelt")'; elif [ -n "${{ github.event.inputs.solo }}" ]; then SOLO='"${{ github.event.inputs.solo }}"'; else SOLO=None; fi
           python3 -c "import sys; sys.path.insert(0, 'src'); import externo; externo.update_all('.', budget_s=1800, solo=$SOLO)"
       - name: Guardar
         run: |

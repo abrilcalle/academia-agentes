@@ -655,16 +655,17 @@ def update_bitfinex(folder, asset, lado, deadline, today, log=print):
     while start < end and time.time() < deadline:
         url = BFX.format(sym=BFX_SYMS[asset], lado=lado, a=int(start.timestamp() * 1000))
         payload, err = None, None
-        for intento in range(2):  # Bitfinex corta tras ~20 peticiones seguidas: se sigue en la próxima ejecución
+        for intento in range(6):  # Bitfinex corta tras ~20 peticiones seguidas: esperar 65 s y seguir (28/12 15:05)
             try:
                 payload = json.loads(_raw(url).decode())
                 err = None
                 break
             except urllib.error.HTTPError as e:
                 err = e
-                if e.code not in (429, 500, 502, 503) or time.time() + 70 > deadline:
+                espera = min(65 * (intento + 1), 180)  # 28/12: el bloqueo dura más de 65 s (14:04 UTC: 2 intentos, nada)
+                if e.code not in (429, 500, 502, 503) or time.time() + espera + 5 > deadline:
                     break
-                time.sleep(65)  # Bitfinex: límite por minuto
+                time.sleep(espera)
         if err is not None:
             if rows:
                 _save(path, rows, ["ts", "size"])
@@ -681,7 +682,7 @@ def update_bitfinex(folder, asset, lado, deadline, today, log=print):
         start = max(last + dt.timedelta(minutes=1), start + dt.timedelta(hours=1))
         if pet % 50 == 0 and rows:
             _save(path, rows, ["ts", "size"])
-        time.sleep(2.5)
+        time.sleep(4)  # 28/12 15:05: más despacio (con 2,5 s bloquea tras ~20)
     if rows:
         _save(path, rows, ["ts", "size"])
         log(f"Bitfinex {BFX_SYMS[asset]} {lado}: +{n} horas ({min(rows)} -> {max(rows)}, {pet} peticiones)")
@@ -976,14 +977,17 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
         tareas.append((f"stooq_{name}", lambda name=name: update_stooq(folder, name, log)))
     for name in YAHOO_SYMS:
         tareas.append((f"yahoo_{name}", lambda name=name: update_yahoo(folder, name, today, log)))
+    # 28/12/2026 15:05: Bitfinex ANTES que GDELT (GDELT descartado el 20/12 se comía los 30 min y ETH no bajaba nunca),
+    # repartiendo el tiempo que queda entre las series pendientes para que avancen las cuatro.
+    bfx = [(a, lado) for a in BFX_SYMS for lado in ("long", "short")]
+    for i, (a, lado) in enumerate(bfx):
+        tareas.append((f"bitfinex_{a}_{lado}",
+                       lambda a=a, lado=lado, k=len(bfx) - i: update_bitfinex(
+                           folder, a, lado, min(deadline, time.time() + (deadline - time.time()) / k), today, log)))
     for modo in ("vol", "tono"):  # 20/12/2026: primero el número de artículos (historial a medias), luego el tono
         for tema in GDELT_TEMAS:
             tareas.append((f"gdelt_{modo}_{tema}",
                            lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
-    for a in BFX_SYMS:
-        for lado in ("long", "short"):
-            tareas.append((f"bitfinex_{a}_{lado}",
-                           lambda a=a, lado=lado: update_bitfinex(folder, a, lado, deadline, today, log)))
     if solo:
         tareas = [t for t in tareas if t[0].startswith(solo)]
     for name, fn in tareas:
