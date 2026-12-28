@@ -653,15 +653,21 @@ def update_bitfinex(folder, asset, lado, deadline, today, log=print):
     n, pet = 0, 0
     while start < end and time.time() < deadline:
         url = BFX.format(sym=BFX_SYMS[asset], lado=lado, a=int(start.timestamp() * 1000))
-        payload = None
+        payload, err = None, None
         for intento in range(4):
             try:
                 payload = json.loads(_raw(url).decode())
+                err = None
                 break
             except urllib.error.HTTPError as e:
-                if e.code not in (429, 500, 502, 503) or intento == 3:
-                    raise
-                time.sleep(20 * (intento + 1))
+                err = e
+                if e.code not in (429, 500, 502, 503) or time.time() + 70 > deadline:
+                    break
+                time.sleep(65)  # Bitfinex: límite por minuto
+        if err is not None:
+            if rows:
+                _save(path, rows, ["ts", "size"])
+            raise RuntimeError(f"Bitfinex {lado}: {err} tras {pet} peticiones correctas (+{n} horas)")
         pet += 1
         if not payload:
             start += dt.timedelta(days=7)
@@ -674,7 +680,7 @@ def update_bitfinex(folder, asset, lado, deadline, today, log=print):
         start = max(last + dt.timedelta(minutes=1), start + dt.timedelta(hours=1))
         if pet % 50 == 0 and rows:
             _save(path, rows, ["ts", "size"])
-        time.sleep(1.0)
+        time.sleep(2.5)
     if rows:
         _save(path, rows, ["ts", "size"])
         log(f"Bitfinex {BFX_SYMS[asset]} {lado}: +{n} horas ({min(rows)} -> {max(rows)}, {pet} peticiones)")
