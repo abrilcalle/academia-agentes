@@ -739,6 +739,65 @@ def update_binance_1h(folder, asset, deadline, today, log=print):
     return rows
 
 
+# 30/12/2026 (laboratorio): velas de 1 h COMPLETAS (apertura, máximo, mínimo, cierre, volumen) de otras cripto
+# líquidas que Bitvavo también tiene en EUR, desde data.binance.vision (par USDT; solo como DATO de prueba): ¿la regla
+# de ruptura con volumen, elegida con BTC/ETH/XRP/SOL, gana también en mercados que nunca se usaron para elegirla?
+# Solo se descargan si se pide (flujo datos-externos con solo=otras): no alargan la ejecución diaria.
+OTRAS_SYMS = {"ada": "ADAUSDT", "ltc": "LTCUSDT", "link": "LINKUSDT", "doge": "DOGEUSDT", "trx": "TRXUSDT",
+              "xlm": "XLMUSDT", "etc": "ETCUSDT", "dot": "DOTUSDT", "avax": "AVAXUSDT", "atom": "ATOMUSDT"}
+
+
+def parse_klines_ohlcv_zip(blob):
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            for row in csv.reader(io.StringIO(z.read(name).decode())):
+                if len(row) < 6 or not row[0].strip().isdigit():
+                    continue
+                t = int(row[0])
+                t = t / 1e6 if t > 1e14 else t / 1e3
+                k = dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+                out[k] = ",".join(repr(float(x)) for x in row[1:6])
+    return out
+
+
+def update_otras_1h(folder, asset, deadline, today, log=print):
+    sym = OTRAS_SYMS[asset]
+    path = os.path.join(folder, f"otras_{asset}_1h.csv")
+    rows = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            next(f, None)
+            for line in f:
+                k, _, v = line.strip().partition(",")
+                if k and v:
+                    rows[k] = v
+    have = {}
+    for k in rows:
+        have[k[:7]] = have.get(k[:7], 0) + 1
+    y, m, n = PRIMA_DESDE.year, PRIMA_DESDE.month, 0
+    while (y, m) < (today.year, today.month) and time.time() < deadline:
+        ym = f"{y}-{m:02d}"
+        if have.get(ym, 0) < 600 :
+            try:
+                got = parse_klines_ohlcv_zip(_raw(BN_1H_ZIP.format(sym=sym, ym=ym), timeout=60))
+                rows.update(got)
+                n += len(got)
+            except Exception:  # noqa: BLE001  (antes de que el par existiera no hay fichero)
+                pass
+        m += 1
+        if m == 13:
+            y, m = y + 1, 1
+    if not rows:
+        raise RuntimeError(f"data.binance.vision sin {sym} 1h")
+    with open(path, "w") as f:
+        f.write("ts,open,high,low,close,volume\n")
+        for k in sorted(rows):
+            f.write(f"{k},{rows[k]}\n")
+    log(f"Binance {sym} 1h OHLCV: +{n} ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 # Noticias: GDELT DOC 2.0 (timelinetone = tono medio; timelinevolraw = número de artículos). GDELT pide no más de
 # una petición cada 5 s. Se baja por trozos de 6 meses (para que la resolución sea diaria) y solo lo que falta.
 GDELT = ("https://api.gdeltproject.org/api/v2/doc/doc?query={q}&mode={mode}&format=csv"
@@ -988,6 +1047,9 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
         for tema in GDELT_TEMAS:
             tareas.append((f"gdelt_{modo}_{tema}",
                            lambda t=tema, m=modo: update_gdelt(folder, t, m, deadline, today, log)))
+    if solo and any(str(x).startswith("otras") for x in (solo if isinstance(solo, tuple) else (solo,))):
+        for a in OTRAS_SYMS:  # 30/12/2026: solo a petición (no en la ejecución diaria)
+            tareas.append((f"otras_{a}", lambda a=a: update_otras_1h(folder, a, deadline, today, log)))
     if solo:
         tareas = [t for t in tareas if t[0].startswith(solo)]
     for name, fn in tareas:
