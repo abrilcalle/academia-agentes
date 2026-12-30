@@ -3180,3 +3180,18 @@ Regla: se ajusta solo con entreno (2018–21) y validación (2022–23); 2026 y 
   - **Corto 4 h, 10 nuevos:** −1,07 % (z −1,0, 2/10 en positivo) / **+1,73 % (z +2,3, 8/10)** / −0,46 % (+0,7) / **−0,93 % (z −2,5, 2/10)**; una vela tarde gana solo en 2022 (z +0,4). En los 4 de siempre también pierde en 2023 y 2024–25.
 - **Conclusión:** la ruptura de **alza** es una ventaja real que se repite en mercados no vistos (todos los periodos por encima del azar, aunque 2022–23 con z 1–2: ventaja pequeña por operación). El **corto** de ruptura solo gana en caídas fuertes como 2022: no es una ventaja general sino «vender en un año bajista». **No se integra todavía** nada en los equipos: falta (1) comprobar que Bitvavo tiene esos mercados en EUR con liquidez y bajar sus velas, y (2) medirlo en el banco de equipos a fecha 2019–23. La descarga se queda (a petición).
 - **Para próximas vueltas:** probado «reglas de ruptura tal cual en 10 cripto nuevas». No repetir. Siguiente (direccion.md): llevar las rupturas de alza a más mercados (velas de Bitvavo, banco de equipos) y revisar el corto de ruptura de los equipos.
+
+## 2026-12-30 15:05 (hora de Madrid) — **¿Deben los equipos quedarse con el CORTO de ruptura?** (paso 3 del plan: a las 10:05 el corto de ruptura no se generalizó a 10 cripto nuevas) → **sí: sin él 2022 y 2023 ganan mucho menos; se queda**
+- **Comprobación técnica:** `main` al día (vuelta de las 10:05 y «Datos externos»), sin incidencias. Copia local en HEAD suelto: vuelta a `main`. Contenedor nuevo: banco rehecho en `/home/claude/b` (`lab/` = `git archive`, `loc/` enlaces a `data/`), matriz `m1side.py` (918 agentes, 2019–23; la base reproduce la de 29/12: 75 de 90). Intenté leer `api.bitvavo.com/v2/markets` para el paso 1 (¿tiene Bitvavo esos 10 mercados?) y la petición no se pudo hacer desde aquí; queda para otra vuelta.
+- **Hipótesis:** si el corto de ruptura solo gana en años bajistas (no es una ventaja general), quitar los 4 agentes «Ruptura X ↓» de los candidatos dejaría sitio a otros cortos y no costaría nada fuera de 2022, o incluso mejoraría.
+- **Qué probé (`banco/sinrupc_mat.py` + `banco/run30.sh`; salida en `banco/sinrupc.txt`):** la misma matriz sin las 4 filas de corto de ruptura (quedan 7 cortos), equipos formados a fecha cada 4 lunes con ventana de 3 años y plazo 4 (`wf_form.py`, `wf_run.py`), 6 formas de rehacer × 3 prudencias = 18 equipo-años por año.
+- **Datos:** 2019–21 entreno, 2022–23 validación. 2026 no se usó.
+- **Resultado (cumplen de 18 · rentabilidad media · semanas verdes · meses verdes · peor caída; base → sin corto de ruptura):**
+  - 2019: 8 → 2 · +23 → +32 % · 50 → 49 % · 7,3 → 7,9 · 15 → 17 %.
+  - 2020: 18 → 18 · +75 → +96 %. 2021: 18 → 18 · +63 → +59 %.
+  - **2022: 13 → 16 · +51 → +25 % · 52 → 53 % · meses verdes 10,0 → 7,8 · caída 14 → 20 %.**
+  - **2023: 18 → 18 · +51 → +39 %** · 59 → 59 % · 7,8 → 7,6 · caída 17 → 18 %.
+  - En total cumplen 75 → 72 de 90.
+- **Por qué:** aunque en mercados nuevos el corto de ruptura no gana en general, dentro de los equipos solo se usa con el filtro de tendencia (precio bajo la media de 50 días), y ahí es lo que hace ganar 2022; también ayuda en 2023 (cubre los tramos bajistas cortos). Los otros 7 cortos no lo sustituyen: con ellos 2022 gana la mitad, con 2 meses verdes menos y más caída.
+- **Conclusión: no se integra; el corto de ruptura se queda en los equipos.** El paso 3 del plan queda resuelto.
+- **Para próximas vueltas:** probado «equipos sin los cortos de ruptura». No repetir. Siguiente: (1) comprobar los 10 mercados nuevos en Bitvavo y bajar sus velas; (2) añadir «Ruptura 1h/4h X ↑» de esos mercados al banco de equipos.
