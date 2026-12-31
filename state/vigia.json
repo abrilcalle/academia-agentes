@@ -1,0 +1,26 @@
+{
+ "inicio": "2026-12-31 20:27",
+ "capital": 100.0,
+ "caja": 100.0,
+ "abiertas": [],
+ "cerradas": [],
+ "regla": "caída > 15 % en 24 h con el cierre de ayer bajo la media de 50 días → comprar y vender a las 24 h; 5 % por señal, tope 30 %",
+ "valor": 100.0,
+ "ultima_mirada": "2026-12-31 20:27",
+ "mercados": {
+  "BTC": "24 h +2.5 % · bajo la media",
+  "ETH": "24 h +2.5 %",
+  "XRP": "24 h -0.1 % · bajo la media",
+  "SOL": "24 h +1.6 % · bajo la media",
+  "ADA": "24 h +1.5 % · bajo la media",
+  "ATOM": "24 h +6.0 % · bajo la media",
+  "AVAX": "24 h +0.4 % · bajo la media",
+  "DOGE": "24 h +1.1 % · bajo la media",
+  "DOT": "24 h +0.5 % · bajo la media",
+  "ETC": "24 h +0.9 % · bajo la media",
+  "LINK": "24 h +1.3 % · bajo la media",
+  "LTC": "24 h +1.9 % · bajo la media",
+  "TRX": "24 h +0.7 %",
+  "XLM": "24 h +0.6 % · bajo la media"
+ }
+}
