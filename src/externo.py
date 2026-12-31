@@ -998,6 +998,74 @@ def update_wiki(folder, tema, today, log=print, proyecto="en"):
     return rows
 
 
+# 31/12/2026 (laboratorio): POSICIONAMIENTO de los futuros de Binance (USDⓈ-M) desde data.binance.vision «metrics»
+# (ficheros diarios, una fila cada 5 min): interés abierto (contratos y USD), ratio largos/cortos de las mejores cuentas
+# (por cuentas y por posición), ratio largos/cortos de todas las cuentas y ratio compras/ventas del tomador. Es el único
+# dato de posicionamiento con historial gratis (Coin Metrics 403, Binance API 30 días, Bybit bloqueado). Se guarda una
+# fila por hora (la de las HH:00). Solo a petición (flujo datos-externos con solo=bnmetrics): no alarga la diaria.
+BNM_SYMS = {"btc": "BTCUSDT", "eth": "ETHUSDT", "sol": "SOLUSDT", "xrp": "XRPUSDT"}
+BNM_ZIP = "https://data.binance.vision/data/futures/um/daily/metrics/{sym}/{sym}-metrics-{d}.zip"
+BNM_DESDE = dt.date(2020, 9, 1)
+
+
+def _bnm_day(sym, d):
+    try:
+        blob = _raw(BNM_ZIP.format(sym=sym, d=d.isoformat()), timeout=40)
+    except Exception:  # noqa: BLE001  (404 antes de que exista)
+        return d, None
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for name in z.namelist():
+            for row in csv.reader(io.StringIO(z.read(name).decode())):
+                if len(row) < 8 or not row[0][:2].isdigit():
+                    continue
+                t = row[0].strip()
+                if t.isdigit():
+                    t = dt.datetime.fromtimestamp(int(t) / 1e3, dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+                if t[14:16] != "00":
+                    continue
+                out[t[:10] + "T" + t[11:13] + ":00"] = ",".join(x.strip() for x in row[2:8])
+    return d, out
+
+
+def update_bn_metrics(folder, asset, deadline, today, log=print):
+    from concurrent.futures import ThreadPoolExecutor
+    sym = BNM_SYMS[asset]
+    path = os.path.join(folder, f"bnm_{asset}_1h.csv")
+    rows = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            next(f, None)
+            for line in f:
+                k, _, v = line.strip().partition(",")
+                if k and v:
+                    rows[k] = v
+    have = {k[:10] for k in rows}
+    dias = []
+    d = BNM_DESDE
+    while d < today:
+        if d.isoformat() not in have:
+            dias.append(d)
+        d += dt.timedelta(days=1)
+    n = 0
+    with ThreadPoolExecutor(8) as ex:
+        for i in range(0, len(dias), 64):
+            if time.time() > deadline:
+                break
+            for d, got in ex.map(lambda x: _bnm_day(sym, x), dias[i:i + 64]):
+                if got:
+                    rows.update(got)
+                    n += len(got)
+    if not rows:
+        raise RuntimeError(f"data.binance.vision sin metrics de {sym}")
+    with open(path, "w") as f:
+        f.write("ts,oi,oi_usd,top_cuentas,top_posicion,todas_cuentas,tomador\n")
+        for k in sorted(rows):
+            f.write(f"{k},{rows[k]}\n")
+    log(f"Binance {sym} metrics: +{n} horas ({min(rows)} -> {max(rows)})")
+    return rows
+
+
 def update_all(root, today=None, budget_s=600, log=print, solo=None):
     """Descarga lo que falte. Nunca lanza excepción: devuelve la lista de fuentes que fallaron.
     solo="gdelt": solo las noticias (el flujo datos-externos lo lanza cada 4 h hasta tener todo el historial)."""
@@ -1050,6 +1118,9 @@ def update_all(root, today=None, budget_s=600, log=print, solo=None):
     if solo and any(str(x).startswith("otras") for x in (solo if isinstance(solo, tuple) else (solo,))):
         for a in OTRAS_SYMS:  # 30/12/2026: solo a petición (no en la ejecución diaria)
             tareas.append((f"otras_{a}", lambda a=a: update_otras_1h(folder, a, deadline, today, log)))
+    if solo and any(str(x).startswith("bnm") for x in (solo if isinstance(solo, tuple) else (solo,))):
+        for a in BNM_SYMS:  # 31/12/2026: solo a petición (no en la ejecución diaria)
+            tareas.append((f"bnmetrics_{a}", lambda a=a: update_bn_metrics(folder, a, deadline, today, log)))
     if solo:
         tareas = [t for t in tareas if t[0].startswith(solo)]
     for name, fn in tareas:
