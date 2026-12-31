@@ -20,7 +20,7 @@
     },
     "PAXG-EUR": {
       "_nota": "Oro (PAXG/USDT de Binance desde 09/2020; el precio se pasa a euros con el cambio USDC/EUR). Entrena con su propia historia (09/2020–2021): ninguna cripto se le parece. Comisiones de Binance spot nivel normal: 0,10 % maker y taker (0,075 % pagando en BNB, no contado); deslizamiento 0,05 %. Los cortos irían por margen de Binance: se cobra el mismo interés por hora que en Bitvavo.",
-      "peso": 2,
+      "peso": 0,
       "desde": "2020-09-01",
       "entreno_con": "propio",
       "fuente": "binance",
