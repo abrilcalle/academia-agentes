@@ -1,0 +1,48 @@
+mercados: ['btc', 'eth', 'xrp', 'sol', 'ada', 'atom', 'avax', 'doge', 'dot', 'etc', 'link', 'ltc', 'trx', 'xlm']
+variantes medidas: 979
+
+===== REBOTE (alza bajo la media de 50): 356 variantes, 185 con >=60 % de mercados en positivo en 2018-21
+
+-- ('L caida+vol', 6, 0.15, 0) plazo 1 d stop 0: entreno 2018-21 años +3.60 +nan +3.87 +5.12 %/op, 189 op, mercados + 92 %
+   2022: 74 op, acierto 65 %, +2.92 %/op (azar -0.45, z +5.6), mercados + 12/14 | 1 vela tarde +1.22 %/op
+   2023: 8 op, acierto 88 %, +3.70 %/op (azar +0.38, z +2.4), mercados + 7/8 | 1 vela tarde +1.84 %/op
+   2024-25: 68 op, acierto 74 %, +6.46 %/op (azar +0.03, z +11.4), mercados + 13/13 | 1 vela tarde +2.63 %/op
+
+-- ('L ruptura bajo50', 42, 2.5) plazo 2 d stop 0: entreno 2018-21 años +4.33 +2.37 +3.05 +1.29 %/op, 212 op, mercados + 83 %
+   2022: 71 op, acierto 45 %, +0.96 %/op (azar -0.50, z +2.0), mercados + 7/14 | 1 vela tarde +1.33 %/op
+   2023: 94 op, acierto 50 %, +0.57 %/op (azar +0.46, z +0.2), mercados + 9/14 | 1 vela tarde -0.22 %/op
+   2024-25: 156 op, acierto 47 %, -0.15 %/op (azar -0.08, z -0.1), mercados + 6/14 | 1 vela tarde -0.23 %/op
+
+-- ('L rsi<', 14, 20) plazo 1 d stop 0: entreno 2018-21 años +0.76 +1.15 +2.10 +nan %/op, 167 op, mercados + 73 %
+   2022: 89 op, acierto 66 %, +2.84 %/op (azar -0.47, z +6.2), mercados + 10/14 | 1 vela tarde +2.72 %/op
+   2023: 50 op, acierto 56 %, +0.07 %/op (azar +0.07, z -0.0), mercados + 7/14 | 1 vela tarde +0.28 %/op
+   2024-25: 110 op, acierto 78 %, +4.90 %/op (azar -0.09, z +12.2), mercados + 14/14 | 1 vela tarde +3.17 %/op
+
+-- ('L mecha baja', 0.5, 1.5) plazo 1 d stop 0: entreno 2018-21 años +0.90 +0.63 +0.40 +1.97 %/op, 695 op, mercados + 92 %
+   2022: 330 op, acierto 40 %, -1.45 %/op (azar -0.42, z -4.0), mercados + 3/14 | 1 vela tarde -1.20 %/op
+   2023: 294 op, acierto 43 %, -0.57 %/op (azar +0.11, z -3.1), mercados + 2/14 | 1 vela tarde -0.66 %/op
+   2024-25: 706 op, acierto 52 %, -0.00 %/op (azar -0.10, z +0.6), mercados + 8/14 | 1 vela tarde +0.22 %/op
+
+-- ('L ruptura fallida bajo50', 120) plazo 1 d stop 0.05: entreno 2018-21 años +0.42 +0.30 +0.86 +1.63 %/op, 627 op, mercados + 85 %
+   2022: 387 op, acierto 58 %, +0.78 %/op (azar -0.36, z +4.6), mercados + 13/14 | 1 vela tarde +0.20 %/op
+   2023: 200 op, acierto 48 %, -0.85 %/op (azar +0.07, z -3.6), mercados + 2/14 | 1 vela tarde -0.82 %/op
+   2024-25: 508 op, acierto 56 %, +0.09 %/op (azar -0.15, z +1.4), mercados + 7/14 | 1 vela tarde -0.08 %/op
+
+===== CORTO (cualquier tendencia): 405 variantes, 9 con >=60 % de mercados en positivo en 2018-21
+
+-- ('C ruptura baja', 20, 1.5) plazo 5 d stop 0.05: entreno 2018-21 años +3.62 +0.11 +0.44 -1.05 %/op, 972 op, mercados + 71 %
+   2022: 421 op, acierto 42 %, +0.80 %/op (azar +0.71, z +0.2), mercados + 11/14 | 1 vela tarde +0.64 %/op
+   2023: 339 op, acierto 38 %, -1.08 %/op (azar -1.06, z -0.0), mercados + 2/14 | 1 vela tarde -0.91 %/op
+   2024-25: 786 op, acierto 44 %, -0.40 %/op (azar -0.32, z -0.3), mercados + 3/14 | 1 vela tarde -0.49 %/op
+
+===== CORTO bajo la media de 50: 218 variantes, 6 con >=60 % de mercados en positivo en 2018-21
+
+-- ('C subida bajo50', 42, 0.15, 2.0) plazo 1 d stop 0.05: entreno 2018-21 años +0.31 +1.61 +0.33 +0.56 %/op, 150 op, mercados + 69 %
+   2022: 54 op, acierto 54 %, -0.09 %/op (azar +0.05, z -0.2), mercados + 6/14 | 1 vela tarde +0.68 %/op
+   2023: 22 op, acierto 64 %, -1.48 %/op (azar -0.46, z -1.3), mercados + 3/9 | 1 vela tarde +0.43 %/op
+   2024-25: 44 op, acierto 50 %, -0.57 %/op (azar -0.15, z -0.7), mercados + 5/13 | 1 vela tarde +0.92 %/op
+
+-- ('C cruza media bajo50', 60) plazo 5 d stop 0.05: entreno 2018-21 años +1.49 +0.38 -0.53 +0.59 %/op, 632 op, mercados + 77 %
+   2022: 338 op, acierto 49 %, +1.54 %/op (azar +0.80, z +1.6), mercados + 11/14 | 1 vela tarde +1.24 %/op
+   2023: 205 op, acierto 40 %, -1.48 %/op (azar -1.01, z -1.2), mercados + 1/14 | 1 vela tarde -1.36 %/op
+   2024-25: 539 op, acierto 48 %, -0.00 %/op (azar -0.29, z +0.9), mercados + 7/14 | 1 vela tarde +0.04 %/op
