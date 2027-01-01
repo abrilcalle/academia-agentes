@@ -92,6 +92,7 @@ def run(root, ahora=None, log=print, fetch=_velas):
         log(f"Vigía: compra {b} ({100 * caida:+.1f} % en 24 h) por {x:.2f} €")
     st["valor"] = round(_valor(st, precios), 4)
     st["ultima_mirada"] = ahora.strftime("%Y-%m-%d %H:%M")
+    st["miradas"] = (st.get("miradas", []) + [st["ultima_mirada"]])[-48:]   # para comprobar que de verdad mira cada hora
     st["mercados"] = info
     st["cerradas"] = st["cerradas"][-300:]
     os.makedirs(os.path.dirname(path), exist_ok=True)

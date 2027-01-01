@@ -31,12 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Vigía de desplomes (cartera simulada que mira cada hora; 31/12/2026)
-        if: github.event_name == 'schedule' || github.event.inputs.solo == '' || github.event.inputs.solo == 'vigia'
-        continue-on-error: true
-        run: python3 -c "import sys; sys.path.insert(0, 'src'); import vigia; vigia.run('.')"
       - name: Descargar
-        if: github.event.inputs.solo != 'vigia'
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
@@ -46,6 +41,6 @@ jobs:
         run: |
           git config user.name "academia-bot"
           git config user.email "academia-bot@users.noreply.github.com"
-          git add data/externo state/vigia.json 2>/dev/null || git add data/externo
-          git diff --cached --quiet || git commit -m "Datos externos y vigía"
+          git add data/externo   # la vigía va aparte desde el 01/01/2027 (vigia.yml)
+          git diff --cached --quiet || git commit -m "Datos externos"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 15; done

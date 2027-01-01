@@ -1,0 +1,40 @@
+name: Vigía de desplomes
+
+# Cartera simulada que mira 14 cripto cada hora (src/vigia.py). GitHub salta la mayoría de las programadas «cada hora»
+# (del 10/12 al 01/01 solo ≈ 1 de cada 7), así que una sola tarea se queda ~5 h 35 min mirando a las :07 de cada hora y
+# al terminar se vuelve a lanzar (01/01/2027). Las programadas de abajo solo la reanudan si la cadena se corta.
+# Repositorio público: los minutos no cuestan.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "37 */3 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vigia   # solo una cadena a la vez: una programada que llega mientras mira queda en espera y la sustituye la siguiente
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Mirar cada hora
+        run: |
+          git config user.name "academia-bot"
+          git config user.email "academia-bot@users.noreply.github.com"
+          python3 scripts/vigia_bucle.py --minutos 335
+      - name: Volver a lanzarse
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/vigia.yml/dispatches" -f ref=main
