@@ -6,21 +6,28 @@
  "cerradas": [],
  "regla": "caída > 15 % en 24 h con el cierre de ayer bajo la media de 50 días → comprar y vender a las 24 h; 5 % por señal, tope 30 %",
  "valor": 100.0,
- "ultima_mirada": "2027-01-01 02:46",
+ "ultima_mirada": "2027-01-01 13:07",
  "mercados": {
-  "BTC": "24 h -2.7 % · bajo la media",
-  "ETH": "24 h -2.7 %",
-  "XRP": "24 h -2.9 % · bajo la media",
-  "SOL": "24 h -1.6 % · bajo la media",
-  "ADA": "24 h -3.8 % · bajo la media",
-  "ATOM": "24 h +2.5 % · bajo la media",
-  "AVAX": "24 h -4.1 % · bajo la media",
-  "DOGE": "24 h -2.9 % · bajo la media",
-  "DOT": "24 h -4.0 % · bajo la media",
-  "ETC": "24 h -3.3 % · bajo la media",
-  "LINK": "24 h -5.2 % · bajo la media",
-  "LTC": "24 h -2.5 % · bajo la media",
-  "TRX": "24 h +0.3 %",
-  "XLM": "24 h -3.2 % · bajo la media"
- }
+  "BTC": "24 h -2.5 % · bajo la media",
+  "ETH": "24 h -0.8 %",
+  "XRP": "24 h -1.1 % · bajo la media",
+  "SOL": "24 h -2.3 % · bajo la media",
+  "ADA": "24 h -0.8 % · bajo la media",
+  "ATOM": "24 h -0.9 % · bajo la media",
+  "AVAX": "24 h -0.6 % · bajo la media",
+  "DOGE": "24 h -2.7 % · bajo la media",
+  "DOT": "24 h -0.8 % · bajo la media",
+  "ETC": "24 h -0.8 % · bajo la media",
+  "LINK": "24 h -2.8 % · bajo la media",
+  "LTC": "24 h -3.2 % · bajo la media",
+  "TRX": "24 h +1.2 %",
+  "XLM": "24 h -1.5 % · bajo la media"
+ },
+ "miradas": [
+  "2027-01-01 09:09",
+  "2027-01-01 10:07",
+  "2027-01-01 11:07",
+  "2027-01-01 12:07",
+  "2027-01-01 13:07"
+ ]
 }
