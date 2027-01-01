@@ -12,6 +12,7 @@ Uso: python3 scripts/vigia_bucle.py [--minutos 335] [--sin-git]
 """
 import argparse
 import datetime as dt
+import importlib
 import json
 import os
 import subprocess
@@ -64,6 +65,7 @@ def main():
             git("pull", "-q", "--rebase", "--autostash", "origin", "main")  # estado fresco (la diaria y el laboratorio también suben)
         antes = huella(path)
         try:
+            importlib.reload(vigia)  # (01/01 21:05) el código nuevo que suba el laboratorio cuenta desde la mirada siguiente
             vigia.run(RAIZ)
         except Exception as ex:  # noqa: BLE001
             print(f"Vigía: error en la mirada ({ex}); sigue en la próxima", flush=True)
