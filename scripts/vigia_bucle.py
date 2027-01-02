@@ -22,6 +22,7 @@ import time
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "src"))
 import vigia  # noqa: E402
+import libro  # noqa: E402  (02/01/2027: graba el libro de órdenes de Bitvavo en cada mirada)
 
 MINUTO = 7  # las velas de 1 h de Bitvavo cierran a las :00; a las :07 ya están
 
@@ -31,7 +32,7 @@ def git(*args, check=False):
 
 
 def guardar(msg):
-    git("add", "state/vigia.json")
+    git("add", "state/vigia.json", "data/libro")
     if git("diff", "--cached", "--quiet").returncode == 0:
         return True
     git("commit", "-q", "-m", msg)
@@ -69,6 +70,11 @@ def main():
             vigia.run(RAIZ)
         except Exception as ex:  # noqa: BLE001
             print(f"Vigía: error en la mirada ({ex}); sigue en la próxima", flush=True)
+        try:
+            importlib.reload(libro)
+            libro.grabar(RAIZ)
+        except Exception as ex:  # noqa: BLE001
+            print(f"Libro de órdenes: error ({ex}); sigue en la próxima", flush=True)
         cambio = huella(path) != antes
         if not a.sin_git and (cambio or time.time() - ultimo_guardado > 3 * 3600):
             if guardar("Vigía de desplomes" + (" (operación)" if cambio else "")):
